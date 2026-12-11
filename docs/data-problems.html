@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problems with Washington's Public Spending Data | Washington State Waste</title>
+<meta name="description" content="Washington State publishes its payments and contracts as separate datasets with no shared keys, so spending can't be tied exactly to the contract behind it. How the records connect, how we link them, and what that means for the red flags.">
+<meta name="robots" content="index, follow">
+<!--seo-url-->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Washington State Waste">
+<meta property="og:title" content="Problems with Washington's Public Spending Data">
+<meta property="og:description" content="Washington publishes payments and contracts with no shared keys, so spending can't be tied exactly to the contract behind it.">
+<meta name="theme-color" content="#1E2B3C">
+<!--ads-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5EFE2;color:#1E2B3C;font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-size:18px;line-height:1.55}
+a{color:#1F3A68}a:hover{color:#12264A}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
+header.top{background:#1E2B3C;color:#fff}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+header.top .brand{color:#fff;text-decoration:none;font-weight:700;font-size:23px}
+header.top nav{display:flex;flex-wrap:wrap;gap:28px;font-size:19px}
+header.top nav a{color:#CDBFA2;text-decoration:none}
+header.top nav a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid #C2A061;padding-bottom:2px}
+main.wrap{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px}
+.text{max-width:860px}
+h1{margin:0;font-size:52px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:14px 0 0;font-size:23px;line-height:1.5;color:#3A3229}
+.panel{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:24px 26px}
+.problem{border:2px solid #8A1C1C;background:#F4E9D2}
+h2{margin:0 0 10px;font-size:29px;line-height:1.2}
+h3{margin:22px 0 6px;font-size:21px}
+p{margin:0 0 12px;color:#3A3229}
+p:last-child{margin-bottom:0}
+ul{margin:0 0 12px;padding-left:22px;color:#3A3229}li{margin:6px 0}
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0;color:#3A3229}
+code{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:.88em;background:#EEE6D5;padding:1px 5px;border-radius:2px}
+/* diagram */
+.legend{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 16px;font-size:16px;color:#3A3229}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto;border-top:1px solid #DCD0B8;padding-top:18px}
+.canvas{position:relative;width:1040px;margin:0 auto}
+.cols{display:grid;grid-template-columns:240px 1fr 240px;column-gap:150px;position:relative;z-index:1}
+.mid{display:flex;flex-direction:column;gap:32px}
+.side{display:flex;flex-direction:column;justify-content:center}
+.box{background:#fff;border:2px solid #1E2B3C;border-radius:2px;overflow:hidden}
+.box.hub{background:#FAF5EA}
+.box h4{margin:0;padding:9px 14px;background:#1E2B3C;color:#fff;font-size:17px;line-height:1.25}
+.box h4 small{display:block;font-weight:400;font-size:13px;color:#CDBFA2;margin-top:2px}
+.box ul{list-style:none;margin:0;padding:4px 0}
+.box li{display:flex;align-items:baseline;gap:8px;margin:0;padding:5px 14px;font-size:15px;color:#1E2B3C;border-top:1px solid #DCD0B8}
+.box li:first-child{border-top:0}
+.box li.dead{color:#75695A;text-decoration:line-through;text-decoration-color:#B91C1C}
+.k{flex:none;font:600 11px/1.4 'Source Serif 4','Iowan Old Style',Georgia,serif;padding:1px 6px;border-radius:2px;border:1.5px solid currentColor;text-decoration:none;display:inline-block}
+.pk{color:#1E2B3C}.fk{color:#584E42}.nm{color:#8A1C1C}.no{color:#B91C1C}
+.note{font-size:13px;color:#584E42;padding:6px 14px 8px;border-top:1px solid #DCD0B8;line-height:1.45}
+#links{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
+#links text{font:500 13px 'Source Serif 4','Iowan Old Style',Georgia,serif;fill:#584E42}
+.hint{font-size:15px;color:#584E42;text-align:center;margin:8px 0 0}
+@media(min-width:1180px){.hint{display:none}}
+.back{font-size:18px}
+footer{border-top:1px solid #CDBFA2;padding-top:20px;font-size:16px;line-height:1.6;color:#584E42;max-width:1040px}
+footer p{margin:0 0 10px;color:#584E42}
+@media (max-width:640px){body{font-size:17px}h1{font-size:38px}.lede{font-size:19px}.wrap{padding:0 18px}.panel{padding:18px}h2{font-size:24px}}
+/* classical theme */
+h1,h2,h3,h4,.brand,.ghead{font-family:'EB Garamond',Garamond,'Times New Roman',serif}
+h1{font-size:60px;font-weight:500;letter-spacing:0}
+h2,h3{font-weight:600;letter-spacing:.005em}
+.lede{font-style:italic}
+header.top{border-bottom:5px double #C2A061}
+header.top .brand{font-weight:600;font-size:29px;font-variant:small-caps;letter-spacing:.06em}
+header.top nav a{font-variant:small-caps;letter-spacing:.05em}
+.panel{background:#FFFDF7;border-color:#D6C8AA;box-shadow:0 1px 2px rgba(60,40,10,.08)}
+.listtop h2,.lhead h2,.how h2,.panel>h2{font-size:33px;border-bottom:1px solid #D6C8AA;padding-bottom:6px}
+.card h3{font-size:26px}
+.tag,.ct th,.ghead,.tile span:first-child,.fact span:first-child{font-variant:small-caps;letter-spacing:.04em}
+.web-btn,.ev-btn,.more,.view{letter-spacing:.02em}
+footer{border-top:3px double #C2A061;font-style:italic}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Washington State Waste</a>
+  <nav aria-label="Main">
+    <a href="index.html">Red flags</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html" aria-current="page">About the data</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="text">
+    <p class="back"><a href="index.html">← Back to Red flags</a></p>
+    <h1>Problems with the public data</h1>
+    <p class="lede">Washington publishes what it pays and what it contracts for as separate datasets, with no shared key to connect them. So no one outside state government can tie a payment exactly to the contract it was made under. This page explains the problem, how we work around it, and what that means for every flag on this site.</p>
+  </section>
+
+  <section class="panel problem text" aria-labelledby="p1">
+    <h2 id="p1">A major gap in how the state shares information</h2>
+    <p>In any well-run database, a payment record carries the ID of the vendor who was paid and the contract it was paid under. Those IDs, called keys, let anyone join the records exactly: this payment, to this company, under this contract.</p>
+    <p>The state’s public data leaves those keys out:</p>
+    <ul>
+      <li><strong>Open Checkbook</strong>, the state’s record of payments, lists the vendor only by name. It has no vendor ID and no contract number.</li>
+      <li><strong>Agency contracts</strong>, reported to the Department of Enterprise Services, have a contract number and sometimes a statewide vendor number. But since Open Checkbook doesn’t publish either one, there’s nothing to match them to.</li>
+      <li><strong>Master-contract sales</strong>, reported by vendors, name the buying agency in words, not by its agency number.</li>
+    </ul>
+    <p>The statewide vendor number in the contract data shows the state does keep its own vendor IDs. They just aren’t published alongside the payments. The result is that the public can’t answer a basic question with certainty: <strong>was this payment made under a contract, and which one?</strong></p>
+  </section>
+
+  <section class="panel" aria-labelledby="p2">
+    <div class="text">
+      <h2 id="p2">How the records connect</h2>
+      <p>Each box is a dataset. Each line shows the field that links two of them, with a fork on the “many” end: one agency or vendor, many records.</p>
+    </div>
+    <div class="legend">
+      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#1E2B3C" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="14" stroke="#1E2B3C" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#1E2B3C" stroke-width="2" fill="none"/></svg>Linked by a published ID (exact)</span>
+      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#8A1C1C" stroke-width="2" stroke-dasharray="5 4"/><line x1="8" y1="2" x2="8" y2="14" stroke="#8A1C1C" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#8A1C1C" stroke-width="2" fill="none"/></svg>Linked by matching names (best guess)</span>
+      <span><span class="k no">NONE</span> key that can’t be used: missing on one side</span>
+    </div>
+    <div class="scroll">
+      <div class="canvas" id="canvas">
+        <svg id="links" aria-hidden="true"></svg>
+        <div class="cols">
+          <div class="side">
+            <div class="box hub">
+              <h4>Agency<small>List we build from Open Checkbook</small></h4>
+              <ul>
+                <li data-a="ag-id"><span class="k pk">ID</span><strong>Agency number</strong></li>
+                <li data-a="ag-name"><span class="k pk">ID</span>Agency name</li>
+              </ul>
+            </div>
+          </div>
+          <div class="mid">
+            <div class="box">
+              <h4>Agency contract<small>data.wa.gov, reported to DES</small></h4>
+              <ul>
+                <li><span class="k pk">ID</span><strong>Agency contract number</strong></li>
+                <li data-a="c-ag"><span class="k fk">FK</span>Agency number (newer years)</li>
+                <li data-a="c-v"><span class="k nm">NAME</span>Contractor name</li>
+                <li class="dead"><span class="k no">NONE</span>Statewide vendor number</li>
+                <li>Start and end dates, value, how it was bought</li>
+              </ul>
+              <div class="note">Older years give the agency only as a name, matched to the closest agency name.</div>
+            </div>
+            <div class="box">
+              <h4>Payment<small>Open Checkbook, fiscal.wa.gov</small></h4>
+              <ul>
+                <li data-a="p-ag"><span class="k fk">FK</span>Agency number</li>
+                <li data-a="p-v"><span class="k nm">NAME</span>Vendor name</li>
+                <li class="dead"><span class="k no">NONE</span>Contract number: not published</li>
+                <li>Month, spending category, amount</li>
+              </ul>
+              <div class="note">No ID of its own. Each row is a monthly total for one agency, vendor and spending category.</div>
+            </div>
+            <div class="box">
+              <h4>Master-contract sale<small>data.wa.gov, reported by vendors</small></h4>
+              <ul>
+                <li><span class="k pk">ID</span><strong>Master contract number</strong></li>
+                <li data-a="m-ag"><span class="k nm">NAME</span>Customer (agency) name</li>
+                <li data-a="m-v"><span class="k nm">NAME</span>Vendor name</li>
+                <li>Calendar quarter, sales</li>
+              </ul>
+            </div>
+          </div>
+          <div class="side">
+            <div class="box hub">
+              <h4>Vendor<small>List we build from names</small></h4>
+              <ul>
+                <li data-a="v-name"><span class="k pk">ID</span><strong>Cleaned-up vendor name</strong></li>
+              </ul>
+              <div class="note">The only key available on all three datasets.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Scroll sideways to see the whole diagram.</p>
+  </section>
+
+  <section class="panel text" aria-labelledby="p3">
+    <h2 id="p3">How we link the records ourselves</h2>
+    <dl>
+      <dt>Agencies</dt><dd>Matched by the state’s agency number where the record has one: Open Checkbook and newer contract records. Older contract records and master-contract sales give only an agency name, which is matched to the closest Open Checkbook agency name. Matches we can’t be confident about are left out.</dd>
+      <dt>Vendors</dt><dd>Matched by name, after cleaning it up: capital letters, “&amp;” read as “and”, punctuation removed, and words like Inc, LLC, Corp and Company dropped. Two records link only when the cleaned-up names are identical.</dd>
+      <dt>Payments and contracts</dt><dd>With no contract number in Open Checkbook, a payment is linked to a contract when the agency and the vendor are the same. Only spending types where a contract is normally expected are compared: personal service contracts, other contracted services, data processing and software.</dd>
+    </dl>
+  </section>
+
+  <section class="panel text" aria-labelledby="p4">
+    <h2 id="p4">Other limits of the data</h2>
+    <h3>Monthly totals, not single payments</h3>
+    <p>Open Checkbook publishes one total per agency, vendor, spending category and month, not individual payments with dates. That’s why duplicate payments can’t be checked, and why “paid after the contract ended” works month by month.</p>
+    <h3>Records left out</h3>
+    <p>Open Checkbook leaves out salaries, petty cash, purchase-card detail, some higher-education payments and anything exempt from disclosure. A missing payment proves nothing.</p>
+  </section>
+
+  <section class="panel text" aria-labelledby="p5">
+    <h2 id="p5">What this means for the flags</h2>
+    <p>Matching by name can miss a link, for example when a company is spelled differently in two datasets. It can also join two different companies whose names are the same once cleaned up, such as “Acme Inc” and “Acme LLC”. And because payments can only be tied to an agency and vendor, not to a specific contract, a payment may be compared with the wrong contract, or with all of a vendor’s contracts at once.</p>
+    <p>So a flag is a starting point, not a conclusion. Each one shows the records it’s based on and links to the state’s source, so you can check it yourself. If the state published vendor IDs and contract numbers with its payments, these checks could be exact.</p>
+    <p class="back"><a href="index.html">← Back to Red flags</a></p>
+  </section>
+
+  <footer>
+    <p><strong>Sources:</strong> <a href="https://fiscal.wa.gov/Spending/Checkbook">Washington Open Checkbook</a>, <a href="https://data.wa.gov/d/sdx6-a8b8">agency contracts</a> reported to the Department of Enterprise Services, and <a href="https://data.wa.gov/d/n8q6-4twj">master-contract sales</a> reported by vendors.</p>
+    <!--privacy-->
+  </footer>
+</main>
+
+<script>
+{
+const canvas=document.getElementById('canvas'),svg=document.getElementById('links');
+// [one-side anchor, many-side anchor, kind, label]
+const L=[
+ ['ag-id','p-ag','id','agency no.'],
+ ['ag-id','c-ag','id','agency no.'],
+ ['ag-name','m-ag','name',''],
+ ['v-name','c-v','name',''],
+ ['v-name','p-v','name',''],
+ ['v-name','m-v','name','']
+];
+const pt=(id,side)=>{
+ const el=document.querySelector('[data-a="'+id+'"]'),c=canvas.getBoundingClientRect(),r=el.closest('.box').getBoundingClientRect(),e=el.getBoundingClientRect();
+ return{x:(side==='r'?r.right:r.left)-c.left,y:e.top+e.height/2-c.top};
+};
+const draw=()=>{
+ let out='';
+ for(const[a,b,kind,label] of L){
+  const fromLeft=a.startsWith('ag');
+  const p=pt(a,fromLeft?'r':'l'),q=pt(b,fromLeft?'l':'r');
+  const d=fromLeft?1:-1;
+  const col=kind==='id'?'#1E2B3C':'#8A1C1C',dash=kind==='id'?'':' stroke-dasharray="6 5"';
+  const mx=(p.x+q.x)/2;
+  out+='<path d="M'+p.x+' '+p.y+' C'+mx+' '+p.y+' '+mx+' '+q.y+' '+q.x+' '+q.y+'" fill="none" stroke="'+col+'" stroke-width="2"'+dash+'/>';
+  const bx=p.x+d*10;
+  out+='<line x1="'+bx+'" y1="'+(p.y-7)+'" x2="'+bx+'" y2="'+(p.y+7)+'" stroke="'+col+'" stroke-width="2"/>';
+  const fx=q.x-d*14;
+  out+='<path d="M'+fx+' '+q.y+' L'+q.x+' '+(q.y-7)+' M'+fx+' '+q.y+' L'+q.x+' '+q.y+' M'+fx+' '+q.y+' L'+q.x+' '+(q.y+7)+'" stroke="'+col+'" stroke-width="2" fill="none"/>';
+  if(label)out+='<text x="'+(q.x-d*22)+'" y="'+(q.y-9)+'" text-anchor="'+(fromLeft?'end':'start')+'">'+label+'</text>';
+ }
+ svg.innerHTML=out;
+};
+const ro=new ResizeObserver(draw);ro.observe(canvas);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>

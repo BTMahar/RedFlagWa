@@ -1,0 +1,121 @@
+Washington State Waste - Red Flags page
+=======================================
+
+WHAT'S IN THIS FOLDER
+  Update Red Flags.bat Double-click to download fresh state data and rebuild the page data.
+  Check Websites.bat   Double-click to look up vendor websites (see below).
+  red_flags.py         The script that downloads the state data and runs the checks.
+  contract_extras.py   Adds public records officers and agency websites to the flags.
+  cca.py               Downloads the Climate Commitment Act awards.
+  agency_sites.py      Finds agency websites (used by the two scripts above).
+  websites.py          Looks up vendor websites (see below).
+  data                 The downloaded state files. Made the first time you update.
+  docs                 Everything that goes on the web (see below).
+
+THE SITE FOLDER
+  index.html           The Red Flags page. Double-click it to open it in your browser.
+  climate_awards.html  The Climate awards page.
+  data-problems.html   Problems with the state's spending data.
+  flags_data.js        The flagged spending the page shows (built from state data).
+  flags_data.json      The same data as JSON, for a web host or other tools.
+  cca_data.js          The Climate awards the Climate page shows.
+  cca_data.json        The same data as JSON.
+
+USING IT
+  1. Double-click "index.html" in the docs folder. It works without the
+     internet, except for the fonts.
+  2. Change the cut-offs at the top (the big money line starts at $1,000,000).
+     Your settings are remembered in that browser.
+  3. Pick a check in the menu on the left to see how it works, and click
+     "See evidence" on any flag to see the numbers and links to the state's records.
+
+UPDATING THE DATA
+  Double-click "Update Red Flags.bat". It needs Python installed (python.org).
+  It installs the Python packages it needs, downloads the state files into a
+  "data" folder here (about 300 MB), and runs three scripts in order:
+  red_flags.py, contract_extras.py and cca.py. Together they rewrite the data
+  files in the docs folder. Open "docs\index.html" again afterwards.
+  If a step fails, the window says so and stops.
+  The state's Open Checkbook is updated monthly, so once a month is enough.
+
+  To update by hand, open a Command Prompt in this folder and run all three,
+  in this order (contract_extras.py adds to the file red_flags.py just wrote):
+      python red_flags.py --fetch --data data
+      python contract_extras.py
+      python cca.py
+
+PUTTING IT ON THE INTERNET
+  Upload everything in the docs folder to any static web host. index.html is
+  the home page. The "data" folder doesn't need to go up.
+
+SEARCH ENGINES (SEO)
+  The page already has a search-friendly title and description, preview text
+  for links shared on social media, structured data describing it as a public
+  dataset, and a "How the checks work" section that search engines can read.
+  Once you know the page's web address, rebuild with it, for example:
+      python red_flags.py --data data --site-url https://yourdomain.org/
+      python contract_extras.py
+      python cca.py
+  That adds the page's official address to it and writes robots.txt and
+  sitemap.xml into the docs folder. Upload those two files to the top folder
+  of your site, then add
+  the site in Google Search Console and Bing Webmaster Tools and submit
+  sitemap.xml so they find it sooner.
+
+ADS (GOOGLE ADSENSE)
+  Ads can only be added once the site is live on its own web address.
+  1. Put the site online, then apply at https://adsense.google.com (you must be
+     18 or older). Google reviews the site before approving it.
+  2. Rebuild with your publisher id (shown in AdSense, starts with pub-):
+       python red_flags.py --data data --site-url https://yourdomain.org/ --adsense-id pub-XXXXXXXXXXXXXXXX --contact-email you@example.com
+       python contract_extras.py
+       python cca.py
+     That adds Google's ad code to the page, writes ads.txt and a privacy page
+     (privacy.html) into the docs folder, and links the privacy page from the footer.
+  3. Upload everything in the docs folder (including privacy.html, ads.txt,
+     robots.txt and sitemap.xml) to the top folder of the site.
+  4. In AdSense, turn on Auto ads for the site, and turn on Google's consent
+     message under "Privacy & messaging" for visitors from Europe, the UK and
+     Switzerland (Google requires a certified consent tool there).
+  Keep using the same options every month when you rebuild, or the ad code
+  stays as it was but the dates won't update.
+
+THINGS TO KNOW
+  - A flag means "worth a closer look", not proof of wrongdoing.
+  - Payees who are individual people are hidden, and so are payments to other
+    governments and internal state accounts.
+  - Vendors are matched between the payment and contract data by name, so a
+    company spelled differently in the two can look like it has no contract.
+  - The "Contracts" checks look at one contract at a time. Agencies report
+    amendment amounts in different ways, so the page lists each amendment as the
+    agency reported it instead of working out how much a contract grew.
+  - There is no "possible duplicate payments" check, because the state only
+    publishes monthly totals, not single payments.
+  - data.wa.gov dataset agvw-ch2s is Amazon Business purchase data, not agency
+    contracts. The FY2026 agency contracts dataset is sdx6-a8b8.
+  - When the state publishes the FY2027 agency contracts dataset, add its id to
+    CONTRACT_DATASETS in red_flags.py and change CURRENT_FY to 2027.
+
+VENDOR WEBSITES (optional, you start it yourself)
+  This looks up each company's website so the cards can link to it. It visits
+  the internet from your PC: for each company paid at least
+  $100,000 (about 10,800 of them) it tries web addresses made from the name,
+  such as acmeconsulting.com and acme-consulting.org, and reads the page to see
+  if it mentions the company. The first run can take a few hours; later runs
+  only check new vendors. Results are kept in data\websites.csv.
+  To run it, double-click "Check Websites.bat". It also runs contract_extras.py
+  and cca.py afterwards, so all the page data stays up to date. To run it by
+  hand instead, open a Command Prompt in this folder and type:
+      python red_flags.py --websites --data data
+      python contract_extras.py
+      python cca.py
+  A company with no website found is not flagged. Its card just shows a
+  "Search for [company name]" button. If you know a company's website, add it
+  to data\vendor_sites_overrides.csv: one line per company, the name, a comma,
+  then the web address.
+
+SOURCES
+  Open Checkbook: https://fiscal.wa.gov/Spending/Checkbook
+  Agency contracts FY2026: https://data.wa.gov/d/sdx6-a8b8
+  Master-contract sales: https://data.wa.gov/d/n8q6-4twj
+  Direct-buy policy (bidding limits): https://des.wa.gov/sites/default/files/policy-documents/POL-DES-125-03DirectBuy_0.pdf

@@ -1,0 +1,8 @@
+# Downloaded state data: about 1 GB, with files over GitHub's 100 MB limit.
+# "Update Red Flags.bat" (red_flags.py --fetch) downloads it again.
+data/*
+# ...but keep the hand-edited override files the scripts read.
+!data/*_overrides.csv
+
+__pycache__/
+desktop.ini
