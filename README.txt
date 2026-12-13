@@ -2,8 +2,8 @@ Washington State Waste - Red Flags page
 =======================================
 
 WHAT'S IN THIS FOLDER
-  Update Red Flags.bat Double-click to download fresh state data and rebuild the page data.
-  Check Websites.bat   Double-click to look up vendor websites (see below).
+  UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
+  Check_Websites.bat   Double-click to look up vendor websites (see below).
   red_flags.py         The script that downloads the state data and runs the checks.
   contract_extras.py   Adds public records officers and agency websites to the flags.
   cca.py               Downloads the Climate Commitment Act awards.
@@ -30,7 +30,7 @@ USING IT
      "See evidence" on any flag to see the numbers and links to the state's records.
 
 UPDATING THE DATA
-  Double-click "Update Red Flags.bat". It needs Python installed (python.org).
+  Double-click "UpdateRedFlags.bat". It needs Python installed (python.org).
   It installs the Python packages it needs, downloads the state files into a
   "data" folder here (about 300 MB), and runs three scripts in order:
   red_flags.py, contract_extras.py and cca.py. Together they rewrite the data
@@ -103,7 +103,7 @@ VENDOR WEBSITES (optional, you start it yourself)
   such as acmeconsulting.com and acme-consulting.org, and reads the page to see
   if it mentions the company. The first run can take a few hours; later runs
   only check new vendors. Results are kept in data\websites.csv.
-  To run it, double-click "Check Websites.bat". It also runs contract_extras.py
+  To run it, double-click "Check_Websites.bat". It also runs contract_extras.py
   and cca.py afterwards, so all the page data stays up to date. To run it by
   hand instead, open a Command Prompt in this folder and type:
       python red_flags.py --websites --data data

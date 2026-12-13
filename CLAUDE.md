@@ -64,6 +64,9 @@ privacy.html). Reuse the same options on every rebuild.
   lists (field order in `contract_lookup` / `check_amendments`); the page expands them
   on load. Vendors flagged only by check 12 keep 8 contracts per agency, not 15. Only
   fields the page reads go in the file; turn on gzip compression on the web host.
+- Evidence shows "Paid by month": `flags_data.monthly` = {vkey: {agency: [first month,
+  [amount per month]]}} for every flagged vendor since July 2025 (all categories); check 9
+  rows also carry their own category's `months`. Checkbook has monthly totals only.
 - Prefer leaving a link out over guessing (e.g. agency websites only on exact or
   clearly-winning matches).
 - Everything must stay free: no API keys or paid services.

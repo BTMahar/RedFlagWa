@@ -360,6 +360,35 @@ def add_page_extras(out, biz, con, agency_name):
     amend_only = by_check.get("12", set()) - set().union(*[v for k, v in by_check.items() if k != "12"])
     out["contracts"] = contract_lookup(con, flagged, agency_name, small=amend_only)
     out["by_agency"] = by_agency(biz, flagged, agency_name)
+    out["monthly"] = monthly(biz, flagged, agency_name)
+
+
+def monthly(biz, vkeys, agency_name):
+    """What each agency paid each flagged vendor, month by month since July 2025
+    (Checkbook has monthly totals only, no payment dates), all spending categories:
+    {vkey: {agency: [first month, [amount per month from there on]]}}. Months with no
+    payment are 0; trailing zero months are dropped to keep the file small."""
+    b = biz[biz["vkey"].isin(vkeys) & (biz["ym"] >= "2025-07")]
+    s = b.groupby(["vkey", "Agy", "ym"])["Amount"].sum().round()
+    out = {}
+    for (vk, a), g in s.groupby(level=[0, 1]):
+        g = g.droplevel([0, 1])
+        g = g[g != 0]
+        if g.empty:
+            continue
+        first, last = g.index.min(), g.index.max()
+        y, m = map(int, first.split("-"))
+        amounts = []
+        while True:
+            ym = f"{y:04d}-{m:02d}"
+            amounts.append(int(g.get(ym, 0)))
+            if ym >= last:
+                break
+            m += 1
+            if m > 12:
+                y, m = y + 1, 1
+        out.setdefault(vk, {})[agency_name[a]] = [first, amounts]
+    return out
 
 
 def by_agency(biz, vkeys, agency_name):
@@ -511,9 +540,12 @@ def build(data):
     interagency = {"Attorney General Services", "Administrative Hearings Services"}
     vend = vend[~vend["SubCategory"].isin(interagency) & ~vend["SubCategory"].str.startswith("Public Employee Benefit")]
     c9 = vend[(vend["paid"] >= FLOOR) & (vend["share"] >= CONC_FLOOR_SHARE) & (vend["share"] <= 1.0)]
+    mon9 = b26.groupby(["Agy", "SubCategory", "vkey", "ym"])["Amount"].sum().round()  # that category, by month
     out["checks"]["9"] = [{"agency": agency_name[r.Agy], "category": r.SubCategory, "vendor": r.vendor,
                            "paid": round(r.paid), "cat_total": round(r.cat_total), "share": round(r.share, 4),
-                           "n_vendors": int(nvend.loc[(r.Agy, r.SubCategory)])} for r in c9.itertuples()]
+                           "n_vendors": int(nvend.loc[(r.Agy, r.SubCategory)]),
+                           "months": [[ym, int(x)] for ym, x in mon9.loc[(r.Agy, r.SubCategory, r.vkey)].items() if x]}
+                          for r in c9.itertuples()]
 
     # 10. Master-contract sales reported vs. Checkbook payments (FY2026)
     out["checks"]["10"] = check_master(data, cb, agency_name)

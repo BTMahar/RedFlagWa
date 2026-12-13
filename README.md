@@ -7,7 +7,7 @@ WHAT'S IN THIS FOLDER
   flags_data.json      The same data as JSON, for a web host or other tools.
   red_flags.py         The script that downloads the state data and runs the checks.
   websites.py          The "No website found" check (see below).
-  Update Red Flags.bat Double-click to download fresh state data and rebuild the page data.
+  UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
 
 USING IT
   1. Double-click "Red Flags.html". It works without the internet, except for the fonts.
@@ -17,7 +17,7 @@ USING IT
      "See evidence" on any flag to see the numbers and links to the state's records.
 
 UPDATING THE DATA
-  Double-click "Update Red Flags.bat". It needs Python installed (python.org).
+  Double-click "UpdateRedFlags.bat". It needs Python installed (python.org).
   It installs the Python packages it needs, downloads the state files into a
   "data" folder here (about 300 MB), and rewrites flags_data.js and flags_data.json.
   Open "Red Flags.html" again afterwards.

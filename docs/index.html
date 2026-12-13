@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#1E2B3C">
 <!--ads-->
 <script type="application/ld+json" id="ld-dataset">
-{"@context":"https://schema.org","@type":"Dataset","name":"Washington State spending red flags","description":"Washington State spending red flags: state agency payments and contracts that automatic checks mark as worth a closer look, with the evidence and links to Open Checkbook and data.wa.gov records.","keywords":["Washington State","state spending","government contracts","Open Checkbook","procurement","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"temporalCoverage":"2025-07/..","dateModified":"2026-12-11","isAccessibleForFree":true,"isBasedOn":["https://fiscal.wa.gov/Spending/Checkbook","https://data.wa.gov/d/sdx6-a8b8","https://data.wa.gov/d/n8q6-4twj"],"creator":{"@type":"Organization","name":"Washington State Waste"}}
+{"@context":"https://schema.org","@type":"Dataset","name":"Washington State spending red flags","description":"Washington State spending red flags: state agency payments and contracts that automatic checks mark as worth a closer look, with the evidence and links to Open Checkbook and data.wa.gov records.","keywords":["Washington State","state spending","government contracts","Open Checkbook","procurement","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"temporalCoverage":"2025-07/..","dateModified":"2026-12-12","isAccessibleForFree":true,"isBasedOn":["https://fiscal.wa.gov/Spending/Checkbook","https://data.wa.gov/d/sdx6-a8b8","https://data.wa.gov/d/n8q6-4twj"],"creator":{"@type":"Organization","name":"Washington State Waste"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -230,6 +230,19 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 @media (max-width:1180px){.layout{grid-template-columns:280px minmax(0,1fr);gap:16px}.cmain{flex-basis:300px}h1{font-size:44px}.lede{font-size:19px}.item{font-size:16px}.ghead{font-size:18px}}
 /* phone and narrow windows: one column */
 @media (max-width:820px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none;overflow:visible}.side .filters{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.cside{width:100%;align-items:flex-start}.btns{justify-content:flex-start}.btns>*{flex:1 1 auto;justify-content:center}header.top nav{gap:6px 18px;font-size:17px}.card h3{font-size:22px}.ev{padding:14px}.listtop h2,.how h2{font-size:27px}.cgrid{grid-template-columns:1fr}}
+
+/* Intro text shows only when hovering (or tapping/focusing) the page title */
+.titletip{position:relative;display:inline-block}
+.titletip h1{cursor:help;text-decoration:underline dotted rgba(138,28,28,.45);text-decoration-thickness:2px;text-underline-offset:8px;outline:none}
+.titletip h1:focus-visible{outline:2px solid #8A1C1C;outline-offset:4px;border-radius:4px}
+.titletip .lede{position:absolute;left:0;top:100%;z-index:50;width:min(620px,calc(100vw - 36px));max-width:none;margin:10px 0 0;padding:16px 20px;font-size:18px;line-height:1.5;background:#fff;color:#3A3229;border:1px solid #D8CFC2;border-left:4px solid #8A1C1C;border-radius:8px;box-shadow:0 10px 30px rgba(40,30,20,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s}
+.titletip:hover .lede,.titletip h1:focus + .lede{opacity:1;visibility:visible;transform:none}
+@media (max-width:640px){.titletip .lede{font-size:16px;padding:14px 16px}}
+.ct.mon{max-width:640px}.ct.mon td.bar{width:55%;white-space:normal}.ct.mon td.bar span{display:block;height:12px;background:#1F3A68;border-radius:1px}.ct.mon td.bar span.neg{background:#8A1C1C}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.allf{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:10px 14px}.allf summary{cursor:pointer;font-size:16px;font-weight:600;color:#1F3A68;min-height:32px;display:flex;align-items:center}
+.allf dl{margin:10px 0 2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px}.allf dl div{min-width:0}.allf dl div.wide{grid-column:1/-1}
+.allf dt{font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:#6A5F52;line-height:1.3}.allf dd{margin:2px 0 0;font-size:15px;color:#1E2B3C;white-space:pre-line;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -242,8 +255,10 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 
 <main class="wrap">
   <section>
-    <h1>Red flags</h1>
-    <p class="lede">Spending our automatic checks marked as <strong>worth a closer look</strong>. A flag is not proof of fraud or waste. Most flagged items turn out to have ordinary explanations, so each one shows its evidence and links back to the state's own records.</p>
+    <div class="titletip">
+    <h1 tabindex="0" aria-describedby="lede">Red flags</h1>
+    <p class="lede" id="lede" role="tooltip">Spending our automatic checks marked as <strong>worth a closer look</strong>. A flag is not proof of fraud or waste. Most flagged items turn out to have ordinary explanations, so each one shows its evidence and links back to the state's own records.</p>
+    </div>
     <p class="meta" id="meta"></p>
     <a class="notice" href="data-problems.html">
       <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A1C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
@@ -258,6 +273,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
         <li><strong>Read a card.</strong> Each card names the check, the vendor (or agency) and what was found. Labels such as “Business (Inc, LLC, Corp…)” are guessed from the vendor’s name.</li>
         <li><strong>Click “See evidence”.</strong> You’ll see the facts behind the flag, which agencies paid the vendor, the contracts on file (the rows the flag is about are highlighted), some ordinary reasons the flag could appear, and links to the state’s own records. A “No description given” label means the agency left the contract’s description blank.</li>
         <li><strong>Ask “What did we get?”</strong> This opens an AI assistant of your choice in a new tab with a ready-made question about what the public got for the money. The question is also copied, so you can paste it if the assistant opens empty. AI answers can be wrong, so check them against the records.</li>
+        <li><strong>Check who the vendor is.</strong> In the evidence, “State business record” copies the vendor’s name and opens the Secretary of State’s business search, where you can see when the business was formed, whether it’s active and who runs it.</li>
         <li><strong>Get the full contract.</strong> At the bottom of the evidence is a ready-made public records request to the agency’s records officer. It opens in your own email program, and nothing is sent until you send it.</li>
       </ol>
       <p>A flag means something is worth a closer look. It isn’t proof of fraud or waste, and most flags have ordinary explanations. Found a mistake? Tell us and we’ll check it against the state’s records.</p>
@@ -617,6 +633,83 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
       }).join('') + '</tbody></table></div>';
     return h;
   }
+  // ---- state business record (Secretary of State). The state's search blocks lookups
+  // from other websites, so we can't show the record here; we copy the name and link to it.
+  function businessHTML(f) {
+    if (AGENCY_WIDE[f.num]) return '';
+    return '<div class="contracts"><h4>State business record <span>(Secretary of State)</span></h4>' +
+      '<p class="cnote">The Secretary of State’s business search shows when this vendor was formed, whether it is still active, its registered agent and the people who run it. The button copies the vendor’s name and opens the search in a new tab: paste the name into “Business Name”. Payment records don’t always use the registered name, so try a shorter version if nothing comes up. Out-of-state vendors may not be registered in Washington.</p>' +
+      '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-sos="' + f.id + '">Look up ' + esc(f.vendor) + '</button></div>' +
+      '<p class="cnote" id="sos-' + f.id + '" aria-live="polite"></p></div>';
+  }
+  // ---- every field in the flag's data record, field names in small type
+  var FIELD = {
+    agency: 'Agency', vendor: 'Vendor (as paid in Checkbook)', vk: 'Name used for matching', kind: 'Vendor kind',
+    cats: 'Checkbook spending categories', category: 'Spending category', paid: 'Amount paid', value: 'Contract value',
+    over: 'Paid over contract value', contracts: 'Contract numbers', n: 'Number of contracts or amendments',
+    per: 'Each contract: start, end, value, paid in its dates, paid outside them', end: 'Contract end', after: 'Paid after the end, by month',
+    limit: 'Competitive-bid limit', items: 'Contracts just under the limit', total: 'All counted contracts', non: 'Non-competitive dollars',
+    share: 'Share', n_non: 'Non-competitive contracts', types: 'By procurement type', june: 'June 2026 spending', avg: 'Average month, Jul 2025–May 2026',
+    ratio: 'June vs. average', first: 'First payment month', agencies: 'Agencies that paid', cat_total: 'Category total for this agency',
+    n_vendors: 'Vendors paid in this category', months: 'Paid by month in this category', reported: 'Master-contract sales reported',
+    diff: 'Reported minus paid', no: 'Contract number', start: 'Start date', type: 'Contract type', purpose: 'Purpose',
+    desc: 'Description', rows: 'Original and amendments: number, date, amount change, reason, fiscal year', id: 'Record ID on this page', num: 'Check number'
+  };
+  var MONEY = { paid: 1, value: 1, over: 1, limit: 1, total: 1, non: 1, june: 1, avg: 1, cat_total: 1, reported: 1, diff: 1 };
+  function fval(k, v) {
+    if (v === null || v === undefined || v === '') return '—';
+    if (MONEY[k] && typeof v === 'number') return v < 0 ? '−' + fmt(-v) : fmt(v);
+    if (k === 'share' && typeof v === 'number') return pct(v);
+    if (k === 'ratio' && typeof v === 'number') return v + '×';
+    if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+    if (Array.isArray(v)) {
+      if (!v.length) return 'None';
+      return v.map(function (x) {
+        if (Array.isArray(x) && x.length === 2 && /^\d{4}-\d{2}$/.test(x[0])) return ym(x[0]) + ': ' + (x[1] < 0 ? '−' + fmt(-x[1]) : fmt(x[1]));
+        if (Array.isArray(x)) return x.map(function (y) { return typeof y === 'number' && Math.abs(y) >= 100 ? fmt(y) : (y === '' ? '—' : String(y)); }).join(', ');
+        if (x && typeof x === 'object') return Object.keys(x).map(function (q) { return q + ': ' + (q === 'cost' ? (x[q] < 0 ? '−' + fmt(-x[q]) : fmt(x[q])) : q === 'pct_under' ? pct(x[q]) + ' under' : x[q]); }).join(', ');
+        return String(x);
+      }).join(Array.isArray(v[0]) || (v[0] && typeof v[0] === 'object') ? '\n' : ', ');
+    }
+    if (typeof v === 'object') return Object.keys(v).map(function (q) { return q + ': ' + (typeof v[q] === 'number' ? fmt(v[q]) : v[q]); }).join('\n');
+    return String(v);
+  }
+  function allFieldsHTML(f) {
+    if (!f.row) return '';
+    var keys = Object.keys(f.row);
+    return '<details class="allf" open><summary>All fields in this record (' + keys.length + ')</summary><dl>' +
+      keys.map(function (k) { var v = f.row[k], wide = Array.isArray(v) && v.length > 1 && v[0] && typeof v[0] === 'object'; return '<div' + (wide ? ' class="wide"' : '') + '><dt>' + esc(FIELD[k] || k) + '</dt><dd>' + esc(fval(k, f.row[k])) + '</dd></div>'; }).join('') + '</dl></details>';
+  }
+  // ---- paid month by month (Open Checkbook has monthly totals, no payment dates)
+  function monthlyHTML(f) {
+    if (AGENCY_WIDE[f.num] || !f.row) return '';
+    var r = f.row, list = [], title, note;
+    if (r.months) {  // check 9: just the flagged spending category, fiscal year 2026
+      var t9 = {}; r.months.forEach(function (x) { t9[ymIdx(x[0])] = x[1]; });
+      var k9 = Object.keys(t9).map(Number).sort(function (x, y) { return x - y; });
+      for (var j = k9[0]; k9.length && j <= k9[k9.length - 1]; j++) list.push([Math.floor(j / 12) + '-' + ('0' + (j % 12 + 1)).slice(-2), t9[j] || 0]);
+      title = 'Paid by month <span>(' + esc(r.agency) + ', ' + esc(r.category) + ', fiscal year 2026)</span>';
+    } else {
+      var m = D.monthly && D.monthly[r.vk];
+      if (!m) return D.monthly ? '' : '<div class="contracts"><h4>Paid by month</h4><p class="cnote">Monthly payments aren’t in this copy of the data yet. Run <code>python red_flags.py</code> (or UpdateRedFlags.bat) to rebuild it.</p></div>';
+      var ags = r.agency && m[r.agency] ? [r.agency] : Object.keys(m), tot = {};
+      ags.forEach(function (a) {
+        var start = ymIdx(m[a][0]);
+        m[a][1].forEach(function (x, i) { var k = start + i; tot[k] = (tot[k] || 0) + x; });
+      });
+      var ks = Object.keys(tot).map(Number).sort(function (x, y) { return x - y; });
+      if (!ks.length) return '';
+      for (var k = ks[0]; k <= ks[ks.length - 1]; k++) list.push([Math.floor(k / 12) + '-' + ('0' + (k % 12 + 1)).slice(-2), tot[k] || 0]);
+      title = 'Paid by month <span>(' + (ags.length === 1 ? esc(ags[0]) : 'all agencies') + ', all spending categories, since July 2025)</span>';
+    }
+    if (!list.length) return '';
+    var max = Math.max.apply(null, list.map(function (x) { return Math.abs(x[1]); })) || 1;
+    note = '<p class="cnote">Open Checkbook reports one total per month, not single payments or their dates. A negative month is usually a refund or correction.</p>';
+    return '<div class="contracts"><h4>' + title + '</h4>' + note + '<div class="tscroll"><table class="ct mon"><thead><tr><th scope="col">Month</th><th scope="col" style="text-align:right">Paid</th><th scope="col"><span class="vh">Share of biggest month</span></th></tr></thead><tbody>' +
+      list.map(function (x) {
+        return '<tr><td class="d">' + ym(x[0]) + '</td><td class="num">' + (x[1] ? (x[1] < 0 ? '−' + fmt(-x[1]) : fmt(x[1])) : '—') + '</td><td class="bar"><span' + (x[1] < 0 ? ' class="neg"' : '') + ' style="width:' + Math.round(Math.abs(x[1]) / max * 100) + '%"></span></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
   // ---- who paid this vendor (Open Checkbook, since July 2025)
   var GRANT = /grant/i;
   function whoPaidHTML(f) {
@@ -753,7 +846,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
           '</div><p class="ask-note" id="note-' + f.id + '" aria-live="polite"></p></div>';
       }
       if (open) {
-        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + f.facts.map(function (x) { return '<div class="fact"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + extraHTML(f) + whoPaidHTML(f) + contractsHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
+        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + f.facts.map(function (x) { return '<div class="fact"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + allFieldsHTML(f) + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
       }
       return h + '</article>';
     }).join('');
@@ -855,6 +948,13 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
       try { navigator.clipboard.writeText(q).then(function () { note.textContent = 'Question copied. If ' + a.name + ' opens empty, paste it with Ctrl+V (Cmd+V on a Mac).'; }, function () { note.textContent = 'Couldn’t copy the question automatically.'; }); } catch (err) { note.textContent = 'Couldn’t copy the question automatically.'; }
       ai.classList.add('used');
       window.open(a.url(q), '_blank', 'noopener');
+      return;
+    }
+    var sos = e.target.closest('[data-sos]');
+    if (sos) {
+      var sf = BYID[sos.dataset.sos], sn = document.getElementById('sos-' + sf.id);
+      try { navigator.clipboard.writeText(sf.vendor).then(function () { sn.textContent = 'Name copied. Paste it into “Business Name” with Ctrl+V (Cmd+V on a Mac).'; }, function () { sn.textContent = 'Couldn’t copy the name automatically. Type it into “Business Name”.'; }); } catch (err) { sn.textContent = 'Couldn’t copy the name automatically. Type it into “Business Name”.'; }
+      window.open('https://ccfs.sos.wa.gov/#/AdvancedSearch', '_blank', 'noopener');
       return;
     }
     var ask = e.target.closest('[data-ask]');
