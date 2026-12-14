@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Message Board</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <h1>Message Board</h1>
+
+  <div id="auth">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="signUp()">Sign up</button>
+    <button onclick="logIn()">Log in</button>
+  </div>
+
+  <div id="poster" style="display:none">
+    <p id="who"></p>
+    <textarea id="content" placeholder="Write a message"></textarea>
+    <button onclick="postMessage()">Post</button>
+    <button onclick="logOut()">Log out</button>
+  </div>
+
+  <div id="messages"></div>
+
+  <script>
+    const SUPABASE_URL = "https://tnwqzjlaekzhoxgzsgdt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr";    
+   const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function loadMessages() {
+      const { data, error } = await db
+        .from("messages")
+        .select("content, created_at")
+        .order("created_at", { ascending: false });
+      const box = document.getElementById("messages");
+      box.innerHTML = "";
+      if (error) { box.textContent = error.message; return; }
+      data.forEach(m => {
+        const p = document.createElement("p");
+        p.textContent = new Date(m.created_at).toLocaleString() + ": " + m.content;
+        box.appendChild(p);
+      });
+    }
+
+    async function signUp() {
+      const { error } = await db.auth.signUp({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      });
+      alert(error ? error.message : "Check your email to confirm your account.");
+    }
+
+    async function logIn() {
+      const { error } = await db.auth.signInWithPassword({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      });
+      if (error) alert(error.message);
+    }
+
+    async function logOut() { await db.auth.signOut(); }
+
+    async function postMessage() {
+      const text = document.getElementById("content").value.trim();
+      if (!text) return;
+      const { error } = await db.from("messages").insert({ content: text });
+      if (error) { alert(error.message); return; }
+      document.getElementById("content").value = "";
+      loadMessages();
+    }
+
+    db.auth.onAuthStateChange((event, session) => {
+      const signedIn = !!session;
+      document.getElementById("auth").style.display = signedIn ? "none" : "block";
+      document.getElementById("poster").style.display = signedIn ? "block" : "none";
+      document.getElementById("who").textContent = signedIn ? "Signed in as " + session.user.email : "";
+    });
+
+    loadMessages();
+  </script>
+</body>
+</html>
