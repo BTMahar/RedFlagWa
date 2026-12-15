@@ -11,6 +11,7 @@
   <div id="auth">
     <input id="email" type="email" placeholder="Email">
     <input id="password" type="password" placeholder="Password">
+    <label><input type="checkbox" onclick="document.getElementById('password').type = this.checked ? 'text' : 'password'"> Show password</label>
     <button onclick="signUp()">Sign up</button>
     <button onclick="logIn()">Log in</button>
   </div>
