@@ -67,6 +67,10 @@ privacy.html). Reuse the same options on every rebuild.
 - Evidence shows "Paid by month": `flags_data.monthly` = {vkey: {agency: [first month,
   [amount per month]]}} for every flagged vendor since July 2025 (all categories); check 9
   rows also carry their own category's `months`. Checkbook has monthly totals only.
+- Comments use Supabase (project tnwqzjlaekzhoxgzsgdt, table `messages`; the publishable key in
+  docs/index.html is meant to be public). Thread keys: `vendor:<agency>|<vk>` (`*` when no single
+  agency), `contract:<agency>|<contract no as listed>`, `agency:<agency>` for agency-wide checks.
+  Read/post/private rules live in supabase/comments_setup.sql (row level security), never in page code.
 - Prefer leaving a link out over guessing (e.g. agency websites only on exact or
   clearly-winning matches).
 - Everything must stay free: no API keys or paid services.

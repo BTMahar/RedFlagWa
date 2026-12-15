@@ -243,6 +243,13 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 .allf{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:10px 14px}.allf summary{cursor:pointer;font-size:16px;font-weight:600;color:#1F3A68;min-height:32px;display:flex;align-items:center}
 .allf dl{margin:10px 0 2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px}.allf dl div{min-width:0}.allf dl div.wide{grid-column:1/-1}
 .allf dt{font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:#6A5F52;line-height:1.3}.allf dd{margin:2px 0 0;font-size:15px;color:#1E2B3C;white-space:pre-line;overflow-wrap:anywhere}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important}.chk input{width:20px;height:20px;margin:0}
+.cbtn{background:none;border:0;padding:4px 0;margin-right:12px;color:#1F3A68;font-size:15px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
+.disc .dctx{margin:0;font-size:16px;color:#3A3229}.dpost{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
+.dtitle{margin:0;font-weight:600;font-size:17px}.dmeta{margin:0;font-size:14px;color:#584E42}.dtext{margin:0;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}.dact{margin:0}
+.dpriv{color:#6B1414;font-weight:600}.dsign,.dform{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.dsign label,.dform label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:#3A3229}
+.dsign input,.dform input[type=text],.dform textarea{font:inherit;font-size:16px;padding:8px;border:1px solid #B9AC94;border-radius:2px}.disc .small{margin:0;font-size:14px;color:#584E42}.dmsg{margin:0;font-size:15px;color:#6B1414}.dmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -291,6 +298,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
         <label>Spending category<select id="cat"><option value="">All categories</option></select></label>
         <label>Vendor kind (guessed)<select id="kind"><option value="">All kinds</option></select></label>
         <label>How it was bought<select id="proc"><option value="">Any way</option></select></label>
+        <label class="chk"><input type="checkbox" id="hascmt"> Only records with comments</label>
       </div>
       <button type="button" class="clear" id="clear" hidden>Clear filters</button>
     </section>
@@ -395,6 +403,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
   </footer>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="flags_data.js"></script>
 <script>
 (function () {
@@ -615,6 +624,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
       if (cat && (f.row.cats || []).indexOf(cat) < 0) return false;
       if (kind && f.row.kind !== kind) return false;
       if (proc && procOf(f).indexOf(proc) < 0) return false;
+      if ($('hascmt').checked && !cmtCount(f)) return false;
       return true;
     }).sort(function (a, b) { return b.amount - a.amount; });
   }
@@ -629,7 +639,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
         var ds = r.fy && DS[r.fy];
         var src = ds ? '<a href="https://data.wa.gov/d/' + ds + '" target="_blank" rel="noopener">FY' + r.fy + ' data</a>' : '—';
         if (NONCOMP.test(r.type || '')) src += '<a class="find" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + r.no + '" ' + f.vendor + ' site:wa.gov') + '" target="_blank" rel="noopener">Find filing</a>';
-        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
+        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, contractKey(g.agency, r.no)) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
   }
@@ -822,7 +832,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     $('list-h').textContent = c ? c.name : 'All flags';
     var about = $('about');
     if (c) { about.hidden = false; about.innerHTML = '<p><strong>How this check works:</strong> ' + c.about + '</p>'; } else about.hidden = true;
-    var filtered = $('q').value || $('agency').value || $('cat').value || $('kind').value || $('proc').value;
+    var filtered = $('q').value || $('agency').value || $('cat').value || $('kind').value || $('proc').value || $('hascmt').checked;
     $('clear').hidden = !filtered;
     var list = current();
     var note = vendorFilters() && (!state.check || AGENCY_WIDE[state.check]) ? ' · agency-wide checks are left out when filtering by category or vendor kind' : '';
@@ -837,6 +847,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
       var badges = AGENCY_WIDE[f.num] ? [] : [f.row.kind].concat(f.row.cats || []).filter(Boolean);
       var h = '<article class="panel card"><div class="crow"><div class="cmain"><span class="tag">' + groupName(f.num) + ' › ' + ck.name + '</span><h3>' + esc(f.vendor) + '</h3>' + siteLine(f) + agencyLine(f) +
         (badges.length ? '<div class="badges">' + badges.map(function (b) { return '<span class="badge">' + esc(b) + '</span>'; }).join('') + '</div>' : '') +
+        (cmtCount(f) ? '<button type="button" class="linkbtn" data-c="view" data-f="' + f.id + '" data-key="' + esc(payeeKey(f)) + '">' + cmtCount(f) + ' comment' + (cmtCount(f) > 1 ? 's' : '') + '</button>' : '') +
         '<p class="finding">' + esc(f.finding) + '</p>' + (f.note ? '<p class="cnote">' + esc(f.note) + '</p>' : '') +
         (nc.n ? '<button type="button" class="linkbtn" data-open="' + f.id + '" aria-expanded="' + open + '">' + nc.n + ' contract' + (nc.n > 1 ? 's' : '') + ' on file with ' + nc.ags + ' agenc' + (nc.ags > 1 ? 'ies' : 'y') + '</button>' : '') +
         '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '" aria-expanded="' + (state.ask === f.id) + '">What did we get?</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide evidence' : 'See evidence') + '</button></div></div></div>';
@@ -846,13 +857,161 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
           '</div><p class="ask-note" id="note-' + f.id + '" aria-live="polite"></p></div>';
       }
       if (open) {
-        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + f.facts.map(function (x) { return '<div class="fact"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + allFieldsHTML(f) + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
+        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + f.facts.map(function (x) { return '<div class="fact"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + allFieldsHTML(f) + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + discussionHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
       }
       return h + '</article>';
     }).join('');
     $('more').hidden = list.length <= state.shown;
+    mountThreads();
   }
 
+  // ---- comments (Supabase). A payee thread is agency + vendor; a contract thread is agency + contract number.
+  // Rules on who can read and post are enforced in Supabase (supabase/comments_setup.sql), not here.
+  var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
+  var sb = null, me = null, CMT = { counts: {}, loaded: false, threads: {}, view: {}, reply: {}, del: null, msg: {} };
+  try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
+  function payeeKey(f) {
+    if (AGENCY_WIDE[f.num]) return 'agency:' + f.vendor;
+    return 'vendor:' + (single(f) ? f.agency : '*') + '|' + f.row.vk;
+  }
+  function contractKey(ag, no) { return 'contract:' + ag + '|' + no; }
+  function recordKeys(f) {
+    var ks = [payeeKey(f)], v = !AGENCY_WIDE[f.num] && f.row && CT[f.row.vk];
+    if (v) Object.keys(v).forEach(function (a) { (v[a].rows || []).forEach(function (r) { ks.push(contractKey(a, Array.isArray(r) ? r[0] : r.no)); }); });
+    return ks;
+  }
+  function cmtCount(f) { return recordKeys(f).reduce(function (s, k) { return s + (CMT.counts[k] || 0); }, 0); }
+  function keyLabel(k) {
+    var t = k.split(':')[0], rest = k.slice(t.length + 1), p = rest.split('|');
+    if (t === 'contract') return 'Contract ' + p.slice(1).join('|') + ' (' + p[0] + ')';
+    if (t === 'agency') return rest;
+    return p.slice(1).join('|') + (p[0] === '*' ? ' (all agencies)' : ' paid by ' + p[0]);
+  }
+  function loadCounts() {
+    if (!sb) return;
+    var rows = [], from = 0, step = 1000;
+    (function page() {
+      sb.from('messages').select('target_key').not('target_key', 'is', null).eq('is_private', false).range(from, from + step - 1).then(function (r) {
+        if (r.error) { CMT.err = r.error.message; return; }
+        rows = rows.concat(r.data || []);
+        if ((r.data || []).length === step && from < 50000) { from += step; page(); return; }
+        CMT.counts = {};
+        rows.forEach(function (m) { CMT.counts[m.target_key] = (CMT.counts[m.target_key] || 0) + 1; });
+        CMT.loaded = true; renderList();
+      });
+    })();
+  }
+  if (sb) {
+    sb.auth.getSession().then(function (r) { me = r.data && r.data.session ? r.data.session.user : null; mountThreads(); });
+    sb.auth.onAuthStateChange(function (ev, s) { var was = me && me.id; me = s ? s.user : null; if ((me && me.id) !== was) { CMT.threads = {}; mountThreads(); } });
+  }
+  loadCounts();
+  function discussionHTML(f) {
+    return '<div class="contracts disc" data-disc="' + f.id + '"><h4>Discussion</h4><div class="dbody"><p class="cnote">' + (sb ? 'Loading comments…' : 'Comments couldn’t load. Check your internet connection and reload the page.') + '</p></div></div>';
+  }
+  function cmtBtn(f, key) {
+    var n = CMT.counts[key] || 0;
+    return '<button type="button" class="cbtn" data-c="view" data-f="' + f.id + '" data-key="' + esc(key) + '">' + (n ? n + ' comment' + (n > 1 ? 's' : '') : 'Comment') + '</button>';
+  }
+  function mountThreads() {
+    if (!sb) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-disc]'), function (host) {
+      var f = BYID[host.dataset.disc]; if (!f) return;
+      var key = CMT.view[f.id] || payeeKey(f);
+      if (CMT.threads[key]) { drawThread(host, f, key); return; }
+      sb.from('messages').select('id,parent_id,title,content,author_name,created_at,is_private,user_id').eq('target_key', key).order('created_at', { ascending: true }).limit(500).then(function (r) {
+        CMT.threads[key] = r.error ? { err: r.error.message } : { rows: r.data || [] };
+        var h = document.querySelector('[data-disc="' + f.id + '"]');
+        if (h && (CMT.view[f.id] || payeeKey(f)) === key) drawThread(h, f, key);
+      });
+    });
+  }
+  function when(t) { try { return new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
+  function drawThread(host, f, key) {
+    var th = CMT.threads[key], isPayee = key === payeeKey(f), id = f.id;
+    var h = '<p class="dctx">' + (isPayee ? 'About this payee: <strong>' + esc(AGENCY_WIDE[f.num] ? f.vendor : f.vendor + (single(f) ? ' paid by ' + f.agency : ' (all agencies)')) + '</strong>' :
+      'About <strong>' + esc(keyLabel(key)) + '</strong> <button type="button" class="cbtn" data-c="back" data-f="' + id + '">Back to the payee discussion</button>') + '</p>';
+    if (th.err) h += '<p class="cnote">Comments couldn’t load: ' + esc(th.err) + '</p>';
+    else {
+      var rows = th.rows, ids = {}, kids = {};
+      rows.forEach(function (m) { ids[m.id] = 1; });
+      rows.forEach(function (m) { var p = m.parent_id && ids[m.parent_id] ? m.parent_id : 0; (kids[p] = kids[p] || []).push(m); });
+      var post = function (m, depth) {
+        var mine = me && m.user_id === me.id;
+        var s = '<div class="dpost" style="margin-left:' + Math.min(depth, 3) * 24 + 'px">' + (m.title ? '<p class="dtitle">' + esc(m.title) + '</p>' : '') +
+          '<p class="dmeta"><strong>' + esc(m.author_name || 'Member') + '</strong> · ' + when(m.created_at) + (m.is_private ? ' · <span class="dpriv">Private: only you can see this</span>' : '') + '</p>' +
+          '<p class="dtext">' + esc(m.content) + '</p><p class="dact">' +
+          (me ? '<button type="button" class="cbtn" data-c="reply" data-f="' + id + '" data-id="' + m.id + '">Reply</button>' : '') +
+          (mine ? '<button type="button" class="cbtn" data-c="del" data-f="' + id + '" data-id="' + m.id + '">' + (CMT.del == m.id ? 'Click again to delete' : 'Delete') + '</button>' : '') + '</p>';
+        if (CMT.reply[id] == m.id) s += composer(id, true);
+        s += '</div>';
+        return s + (kids[m.id] || []).map(function (c) { return post(c, depth + 1); }).join('');
+      };
+      h += rows.length ? (kids[0] || []).map(function (m) { return post(m, 0); }).join('') : '<p class="cnote">No comments yet.</p>';
+    }
+    if (!me) {
+      h += '<div class="dsign"><p class="cnote">Anyone can read comments. Sign in to post.</p>' +
+        '<div class="dgrid"><label>Email<input type="email" id="de-' + id + '" autocomplete="email"></label><label>Password<input type="password" id="dp-' + id + '" autocomplete="current-password"></label>' +
+        '<label>Display name <small>(new accounts; shown with your posts)</small><input type="text" id="dn-' + id + '" maxlength="40" autocomplete="nickname"></label></div>' +
+        '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-c="signin" data-f="' + id + '">Sign in</button><button type="button" class="ev-btn" data-c="signup" data-f="' + id + '">Create account</button></div></div>';
+    } else {
+      h += '<p class="cnote">Signed in as ' + esc((me.user_metadata && me.user_metadata.display_name) || me.email) + ' · <button type="button" class="cbtn" data-c="signout" data-f="' + id + '">Sign out</button></p>';
+      if (!CMT.reply[id]) h += composer(id, false);
+    }
+    h += '<p class="dmsg" id="dm-' + id + '" aria-live="polite">' + esc(CMT.msg[id] || '') + '</p>' +
+      '<p class="small">Stick to what the records show: ask questions, don’t accuse. Private posts are hidden from other visitors, but the site owner can see everything.</p>';
+    host.querySelector('.dbody').innerHTML = h;
+  }
+  function composer(id, isReply) {
+    return '<div class="dform">' + (isReply ? '' : '<label>Title <small>(optional)</small><input type="text" id="dt-' + id + '" maxlength="200"></label>') +
+      '<label>' + (isReply ? 'Your reply' : 'Add a comment') + '<textarea id="dc-' + id + '" rows="3" maxlength="5000"></textarea></label>' +
+      '<label class="chk"><input type="checkbox" id="dv-' + id + '"> Private (only you can see it)</label>' +
+      '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-c="post" data-f="' + id + '">' + (isReply ? 'Post reply' : 'Post') + '</button>' +
+      (isReply ? '<button type="button" class="cbtn" data-c="cancel" data-f="' + id + '">Cancel</button>' : '') + '</div></div>';
+  }
+  function say(id, t) { CMT.msg[id] = t; var el = document.getElementById('dm-' + id); if (el) el.textContent = t; }
+  function val(p, id) { var el = document.getElementById(p + id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
+  function discClick(e) {
+    var b = e.target.closest('[data-c]'); if (!b || !sb) return false;
+    var id = b.dataset.f, f = BYID[id], c = b.dataset.c; if (!f) return true;
+    var key = CMT.view[id] || payeeKey(f), redraw = function () { var h = document.querySelector('[data-disc="' + id + '"]'); if (h) drawThread(h, f, key); };
+    CMT.msg[id] = '';
+    if (c === 'view') {
+      if (state.open !== id) { state.open = id; }
+      CMT.view[id] = b.dataset.key === payeeKey(f) ? null : b.dataset.key; CMT.reply[id] = null; renderList();
+      var h = document.querySelector('[data-disc="' + id + '"]'); if (h) h.scrollIntoView({ block: 'nearest' });
+    } else if (c === 'back') { CMT.view[id] = null; CMT.reply[id] = null; mountThreads(); }
+    else if (c === 'reply') { CMT.reply[id] = b.dataset.id; redraw(); var t = document.getElementById('dc-' + id); if (t) t.focus(); }
+    else if (c === 'cancel') { CMT.reply[id] = null; redraw(); }
+    else if (c === 'signout') { sb.auth.signOut(); }
+    else if (c === 'signin' || c === 'signup') {
+      var em = val('de-', id), pw = val('dp-', id), dn = val('dn-', id);
+      if (!em || !pw) { say(id, 'Enter your email and a password.'); return true; }
+      if (c === 'signin') sb.auth.signInWithPassword({ email: em, password: pw }).then(function (r) { if (r.error) say(id, r.error.message); });
+      else {
+        if (!dn) { say(id, 'Choose a display name for your posts. Your email is never shown.'); return true; }
+        sb.auth.signUp({ email: em, password: pw, options: { data: { display_name: dn } } }).then(function (r) { say(id, r.error ? r.error.message : 'Check your email to confirm your account, then sign in here.'); });
+      }
+    } else if (c === 'post') {
+      var text = val('dc-', id), title = val('dt-', id), priv = val('dv-', id), parent = CMT.reply[id] || null;
+      if (!text) { say(id, 'Write something first.'); return true; }
+      b.disabled = true;
+      sb.from('messages').insert({ content: text, title: parent ? null : (title || null), is_private: !!priv, parent_id: parent, target_type: key.split(':')[0], target_key: key }).then(function (r) {
+        b.disabled = false;
+        if (r.error) { say(id, 'Couldn’t post: ' + r.error.message); return; }
+        if (!priv) CMT.counts[key] = (CMT.counts[key] || 0) + 1;
+        CMT.reply[id] = null; delete CMT.threads[key]; renderList();
+      });
+    } else if (c === 'del') {
+      if (CMT.del != b.dataset.id) { CMT.del = b.dataset.id; redraw(); return true; }
+      CMT.del = null;
+      sb.from('messages').delete().eq('id', b.dataset.id).then(function (r) {
+        if (r.error) { say(id, 'Couldn’t delete: ' + r.error.message); return; }
+        delete CMT.threads[key]; loadCounts(); mountThreads();
+      });
+    }
+    return true;
+  }
   var AIS = [
     { id: 'claude', name: 'Claude', url: function (q) { return 'https://claude.ai/new?q=' + encodeURIComponent(q); } },
     { id: 'chatgpt', name: 'ChatGPT', url: function (q) { return 'https://chatgpt.com/?q=' + encodeURIComponent(q); } },
@@ -935,6 +1094,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     pick(+b.dataset.pick);
   });
   $('cards').addEventListener('click', function (e) {
+    if (discClick(e)) return;
     var cp = e.target.closest('[data-copyreq]');
     if (cp) {
       var rid = cp.dataset.copyreq, out = document.getElementById('rq-' + rid);
@@ -966,7 +1126,8 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
   $('more').addEventListener('click', function () { state.shown += 50; renderList(); });
   $('q').addEventListener('input', function () { state.shown = 50; renderList(); });
   ['agency', 'cat', 'kind', 'proc'].forEach(function (id) { $(id).addEventListener('change', function () { state.shown = 50; renderList(); }); });
-  $('clear').addEventListener('click', function () { $('q').value = ''; ['agency', 'cat', 'kind', 'proc'].forEach(function (id) { $(id).value = ''; }); state.shown = 50; renderList(); });
+  $('hascmt').addEventListener('change', function () { state.shown = 50; renderList(); });
+  $('clear').addEventListener('click', function () { $('hascmt').checked = false; $('q').value = ''; ['agency', 'cat', 'kind', 'proc'].forEach(function (id) { $(id).value = ''; }); state.shown = 50; renderList(); });
 
   // dropdowns: agencies, spending categories, vendor kinds, procurement types (built from every candidate)
   function fill(id, values) { values.forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; $(id).appendChild(o); }); }
