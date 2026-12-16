@@ -5,7 +5,7 @@
 -- 1. New columns on the existing messages table
 alter table public.messages
   add column if not exists user_id     uuid references auth.users(id) on delete set null default auth.uid(),
-  add column if not exists target_type text,        -- 'vendor' (payee), 'contract' or 'agency'
+  add column if not exists target_type text,        -- 'vendor' (payee), 'contract', 'agency' or 'award' (climate)
   add column if not exists target_key  text,        -- which record the comment is about
   add column if not exists title       text,        -- optional title line on a new topic
   add column if not exists is_private  boolean not null default false,
@@ -40,11 +40,9 @@ begin
   alter table public.messages add constraint messages_title_len check (title is null or char_length(title) <= 200) not valid;
 exception when duplicate_object then null;
 end $$;
-do $$
-begin
-  alter table public.messages add constraint messages_target_type_ok check (target_type is null or target_type in ('vendor', 'contract', 'agency')) not valid;
-exception when duplicate_object then null;
-end $$;
+alter table public.messages drop constraint if exists messages_target_type_ok;
+alter table public.messages add constraint messages_target_type_ok
+  check (target_type is null or target_type in ('vendor', 'contract', 'agency', 'award')) not valid;
 
 -- 2. Fill in who wrote it, and keep replies on the same record as the post they answer
 create or replace function public.messages_before_write()

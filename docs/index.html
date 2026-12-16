@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#1E2B3C">
 <!--ads-->
 <script type="application/ld+json" id="ld-dataset">
-{"@context":"https://schema.org","@type":"Dataset","name":"Washington State spending red flags","description":"Washington State spending red flags: state agency payments and contracts that automatic checks mark as worth a closer look, with the evidence and links to Open Checkbook and data.wa.gov records.","keywords":["Washington State","state spending","government contracts","Open Checkbook","procurement","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"temporalCoverage":"2025-07/..","dateModified":"2026-12-12","isAccessibleForFree":true,"isBasedOn":["https://fiscal.wa.gov/Spending/Checkbook","https://data.wa.gov/d/sdx6-a8b8","https://data.wa.gov/d/n8q6-4twj"],"creator":{"@type":"Organization","name":"Washington State Waste"}}
+{"@context":"https://schema.org","@type":"Dataset","name":"Washington State spending red flags","description":"Washington State spending red flags: state agency payments and contracts that automatic checks mark as worth a closer look, with the evidence and links to Open Checkbook and data.wa.gov records.","keywords":["Washington State","state spending","government contracts","Open Checkbook","procurement","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"temporalCoverage":"2025-07/..","dateModified":"2026-12-16","isAccessibleForFree":true,"isBasedOn":["https://fiscal.wa.gov/Spending/Checkbook","https://data.wa.gov/d/sdx6-a8b8","https://data.wa.gov/d/n8q6-4twj"],"creator":{"@type":"Organization","name":"Washington State Waste"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -123,18 +123,19 @@ a.ev-btn{display:inline-flex;align-items:center;text-decoration:none}
 .ev{padding:20px;background:#FAF5EA;border:1px solid #DCD0B8;border-radius:2px;display:flex;flex-direction:column;gap:16px}
 .ev h4{margin:0;font-size:19px}
 .ev h4 span{font-weight:400;font-size:16px;color:#584E42}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.fact{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
-.fact span:first-child{font-size:15px;color:#584E42}
-.fact span:last-child{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:#fff;border:1px solid #DCD0B8;border-radius:2px;overflow:hidden}
+.fact{background:#fff;box-shadow:0 0 0 1px #DCD0B8;padding:7px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.fact.wide{grid-column:span 2}
+.fact span:first-child{font-size:13px;color:#584E42;line-height:1.3}
+.fact span:last-child{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:17px;font-weight:500;overflow-wrap:break-word;line-height:1.3}
 .contracts{display:flex;flex-direction:column;gap:10px}.chd{margin:4px 0 0;font-size:17px;font-weight:600;color:#1E2B3C}.gnote{display:block;margin-top:2px;font-size:15px;color:#6B1414}
 .ghd{margin:4px 0 0;font-size:17px;font-weight:600}
 .ghd span{font-weight:400;color:#584E42}
 .cnote{margin:0;font-size:16px;color:#584E42}
 .tscroll{overflow-x:auto;border:1px solid #DCD0B8;border-radius:2px;background:#fff}
 table.ct{border-collapse:collapse;width:100%;font-size:16px}
-.ct th{text-align:left;font-weight:600;color:#3A3229;background:#EEE6D5;padding:8px 10px;white-space:nowrap}
-.ct td{padding:8px 10px;border-top:1px solid #DCD0B8;vertical-align:top}
+.ct th{text-align:left;font-weight:600;color:#3A3229;background:#EEE6D5;padding:6px 10px;white-space:nowrap}
+.ct td{padding:5px 10px;border-top:1px solid #DCD0B8;vertical-align:top}
 .ct td.num{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;text-align:right;white-space:nowrap}
 .ct td.d{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:15px;white-space:nowrap}
 .ct td.p{min-width:220px}
@@ -240,17 +241,12 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 @media (max-width:640px){.titletip .lede{font-size:16px;padding:14px 16px}}
 .ct.mon{max-width:640px}.ct.mon td.bar{width:55%;white-space:normal}.ct.mon td.bar span{display:block;height:12px;background:#1F3A68;border-radius:1px}.ct.mon td.bar span.neg{background:#8A1C1C}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.allf{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:10px 14px}.allf summary{cursor:pointer;font-size:16px;font-weight:600;color:#1F3A68;min-height:32px;display:flex;align-items:center}
-.allf dl{margin:10px 0 2px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px}.allf dl div{min-width:0}.allf dl div.wide{grid-column:1/-1}
-.allf dt{font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:#6A5F52;line-height:1.3}.allf dd{margin:2px 0 0;font-size:15px;color:#1E2B3C;white-space:pre-line;overflow-wrap:anywhere}
 .chk{flex-direction:row!important;align-items:center;gap:8px!important}.chk input{width:20px;height:20px;margin:0}
 .cbtn{background:none;border:0;padding:4px 0;margin-right:12px;color:#1F3A68;font-size:15px;text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
-.disc .dctx{margin:0;font-size:16px;color:#3A3229}.dpost{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:10px 14px;display:flex;flex-direction:column;gap:4px}
-.dtitle{margin:0;font-weight:600;font-size:17px}.dmeta{margin:0;font-size:14px;color:#584E42}.dtext{margin:0;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}.dact{margin:0}
-.dpriv{color:#6B1414;font-weight:600}.dsign,.dform{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.dsign label,.dform label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:#3A3229}
-.dsign input,.dform input[type=text],.dform textarea{font:inherit;font-size:16px;padding:8px;border:1px solid #B9AC94;border-radius:2px}.disc .small{margin:0;font-size:14px;color:#584E42}.dmsg{margin:0;font-size:15px;color:#6B1414}.dmsg:empty{display:none}
+footer .legal{font-size:15px;line-height:1.5}
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr}.fact.wide{grid-column:1/-1}}
 </style>
+<link rel="stylesheet" href="discussion.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -281,7 +277,7 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
         <li><strong>Click “See evidence”.</strong> You’ll see the facts behind the flag, which agencies paid the vendor, the contracts on file (the rows the flag is about are highlighted), some ordinary reasons the flag could appear, and links to the state’s own records. A “No description given” label means the agency left the contract’s description blank.</li>
         <li><strong>Ask “What did we get?”</strong> This opens an AI assistant of your choice in a new tab with a ready-made question about what the public got for the money. The question is also copied, so you can paste it if the assistant opens empty. AI answers can be wrong, so check them against the records.</li>
         <li><strong>Check who the vendor is.</strong> In the evidence, “State business record” copies the vendor’s name and opens the Secretary of State’s business search, where you can see when the business was formed, whether it’s active and who runs it.</li>
-        <li><strong>Join the discussion.</strong> In the evidence, “Discussion” holds comments about that vendor at that agency, and each contract in “Contracts on file” has its own “Comment” link. Anyone can read comments; to post, create a free account with an email, a password and a display name (your email is never shown). You can add a title to a new post, reply to others, delete your own posts, and tick “Private” for a note only you can see. Cards with comments show how many, and the “Only records with comments” filter lists just those. Please stick to what the records show: ask questions, don’t accuse.</li>
+        <li><strong>Join the discussion.</strong> Click “Show discussion” at the bottom right to open the discussion box. It shows the comments for the record you picked: open a card’s evidence or click the card, and the box switches to it. Each contract in “Contracts on file” has its own “Comment” link. The box stays put while you scroll; drag its corner to resize it, click “Bigger” for more room, or “Hide” to put it away. Anyone can read comments; to post, create a free account with an email, a password and a display name (your email is never shown). You can add a title to a new post, reply to others, delete your own posts, and tick “Private” for a note only you can see. Cards with comments show how many, and the “Only records with comments” filter lists just those. Please stick to what the records show: ask questions, don’t accuse.</li>
         <li><strong>Get the full contract.</strong> At the bottom of the evidence is a ready-made public records request to the agency’s records officer. It opens in your own email program, and nothing is sent until you send it.</li>
       </ol>
       <p>A flag means something is worth a closer look. It isn’t proof of fraud or waste, and most flags have ordinary explanations. Found a mistake? Tell us and we’ll check it against the state’s records.</p>
@@ -398,13 +394,16 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 
   <footer>
     <p><strong>Sources:</strong> <a href="https://fiscal.wa.gov/Spending/Checkbook">Washington Open Checkbook</a> (vendor payments, 2025–27 and 2023–25), <a href="https://data.wa.gov/d/sdx6-a8b8">agency contracts</a> reported to the Department of Enterprise Services (fiscal years 2019–2026), <a href="https://data.wa.gov/d/n8q6-4twj">master-contract sales</a> reported by vendors, the state's <a href="https://des.wa.gov/sites/default/files/policy-documents/POL-DES-125-03DirectBuy_0.pdf">direct-buy policy</a> for dollar limits, the Code Reviser's <a href="https://leg.wa.gov/media/e2za2xis/prolist.htm">public records officer directory</a>, and the <a href="https://wa.gov/agency">WA.gov Government Agency Directory</a> for agency websites.</p>
-    <p>Open Checkbook gives monthly totals, not single payments, and leaves out salaries, petty cash, purchase-card detail and some higher-education payments, so a missing payment proves nothing. Vendors are matched across datasets by name, which can miss a match when a company is spelled differently. Payments to individual people are left out, and so are payments to other governments and internal state accounts.</p>
+    <p class="legal">Payment data sourced from the Washington State Open Checkbook, maintained by the Office of Financial Management and the LEAP Committee, at <a href="https://fiscal.wa.gov">fiscal.wa.gov</a>. Derived from the state’s Agency and Financial Reporting System, unaudited, and excludes payments exempt from public disclosure. Republished under Washington’s Public Records Act as Category One public data. Note: this covers vendor payments only — state employee salaries and benefits are omitted entirely, even though they’re public records obtainable through a separate request. Any agency total you see here reflects what it paid outside contractors, not the full cost of running that agency.</p>
+    <p>Open Checkbook gives monthly totals, not single payments, and leaves out petty cash, purchase-card detail and some higher-education payments, so a missing payment proves nothing. Vendors are matched across datasets by name, which can miss a match when a company is spelled differently. The checks skip payments to other governments and internal state accounts.</p>
+    <p>Comments are posted by members of the public and are their own views, not ours. We don’t review them before they appear and aren’t responsible for what they say, and we may remove posts that break the discussion rules.</p>
     <p>Found a mistake in a flag? Tell us and we'll check it against the state's records.</p>
     <!--privacy-->
   </footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="discussion.js"></script>
 <script src="flags_data.js"></script>
 <script>
 (function () {
@@ -640,14 +639,14 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
         var ds = r.fy && DS[r.fy];
         var src = ds ? '<a href="https://data.wa.gov/d/' + ds + '" target="_blank" rel="noopener">FY' + r.fy + ' data</a>' : '—';
         if (NONCOMP.test(r.type || '')) src += '<a class="find" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + r.no + '" ' + f.vendor + ' site:wa.gov') + '" target="_blank" rel="noopener">Find filing</a>';
-        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, contractKey(g.agency, r.no)) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
+        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, g.agency, r.no) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
   }
   // ---- state business record (Secretary of State). The state's search blocks lookups
   // from other websites, so we can't show the record here; we copy the name and link to it.
   function businessHTML(f) {
-    if (AGENCY_WIDE[f.num]) return '';
+    if (AGENCY_WIDE[f.num] || (f.row && f.row.kind === 'Individual (person’s name)')) return '';
     return '<div class="contracts"><h4>State business record <span>(Secretary of State)</span></h4>' +
       '<p class="cnote">The Secretary of State’s business search shows when this vendor was formed, whether it is still active, its registered agent and the people who run it. The button copies the vendor’s name and opens the search in a new tab: paste the name into “Business Name”. Payment records don’t always use the registered name, so try a shorter version if nothing comes up. Out-of-state vendors may not be registered in Washington.</p>' +
       '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-sos="' + f.id + '">Look up ' + esc(f.vendor) + '</button></div>' +
@@ -685,11 +684,20 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     if (typeof v === 'object') return Object.keys(v).map(function (q) { return q + ': ' + (typeof v[q] === 'number' ? fmt(v[q]) : v[q]); }).join('\n');
     return String(v);
   }
-  function allFieldsHTML(f) {
-    if (!f.row) return '';
-    var keys = Object.keys(f.row);
-    return '<details class="allf" open><summary>All fields in this record (' + keys.length + ')</summary><dl>' +
-      keys.map(function (k) { var v = f.row[k], wide = Array.isArray(v) && v.length > 1 && v[0] && typeof v[0] === 'object'; return '<div' + (wide ? ' class="wide"' : '') + '><dt>' + esc(FIELD[k] || k) + '</dt><dd>' + esc(fval(k, f.row[k])) + '</dd></div>'; }).join('') + '</dl></details>';
+  // The flag's facts, then every other simple field in its record that the facts don't already show.
+  // Lists (months, contracts, amendments) are left to their own tables below.
+  var SKIPF = { id: 1, num: 1, months: 1, per: 1, rows: 1, items: 1, after: 1, types: 1, contracts: 1 };
+  function allFacts(f) {
+    var out = f.facts.slice(), seen = {};
+    out.forEach(function (x) { seen[String(x[1])] = 1; });
+    if (f.row) Object.keys(f.row).forEach(function (k) {
+      var v = f.row[k];
+      if (SKIPF[k] || v === null || v === undefined || v === '' || (Array.isArray(v) && v.length && typeof v[0] === 'object')) return;
+      var t = fval(k, v);
+      if (seen[t] || t === '—') return;
+      seen[t] = 1; out.push([FIELD[k] || k, t]);
+    });
+    return out;
   }
   // ---- paid month by month (Open Checkbook has monthly totals, no payment dates)
   function monthlyHTML(f) {
@@ -839,16 +847,25 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     var note = vendorFilters() && (!state.check || AGENCY_WIDE[state.check]) ? ' · agency-wide checks are left out when filtering by category or vendor kind' : '';
     $('count').textContent = (list.length ? list.length.toLocaleString() + ' flag' + (list.length > 1 ? 's' : '') + ', largest first' : '') + note;
     if (!list.length) {
-      $('cards').innerHTML = '<div class="panel empty">' + (c && c.off ? 'This check isn’t running.' : 'No flags match these cut-offs and filters.') + '</div>';
+      var elsewhere = '';
+      if (c) {  // nothing in the picked check: say which other checks the same search and filters do match
+        var keep = state.check; state.check = 0; var others = current(); state.check = keep;
+        var by = {}; others.forEach(function (f) { by[f.num] = (by[f.num] || 0) + 1; });
+        var nums = Object.keys(by);
+        if (nums.length) elsewhere = '<p>Your search and filters do match ' + others.length.toLocaleString() + ' flag' + (others.length > 1 ? 's' : '') + ' in other checks:</p><div class="btns" style="justify-content:flex-start">' +
+          nums.map(function (n) { return '<button type="button" class="ev-btn" data-pick="' + n + '">' + CHECKS[n].name + ' (' + by[n] + ')</button>'; }).join('') +
+          '<button type="button" class="ev-btn" data-pick="0">All flags (' + others.length + ')</button></div>';
+      }
+      $('cards').innerHTML = '<div class="panel empty">' + (c && c.off ? 'This check isn’t running.' : '<p>No flags in ' + (c ? '“' + c.name + '”' : 'any check') + ' match these cut-offs and filters.</p>' + elsewhere) + '</div>';
       $('more').hidden = true; return;
     }
     $('cards').innerHTML = list.slice(0, state.shown).map(function (f) {
       BYID[f.id] = f;
       var open = state.open === f.id, ck = CHECKS[f.num], nc = contractCount(f);
       var badges = AGENCY_WIDE[f.num] ? [] : [f.row.kind].concat(f.row.cats || []).filter(Boolean);
-      var h = '<article class="panel card"><div class="crow"><div class="cmain"><span class="tag">' + groupName(f.num) + ' › ' + ck.name + '</span><h3>' + esc(f.vendor) + '</h3>' + siteLine(f) + agencyLine(f) +
+      var h = '<article class="panel card" data-fid="' + f.id + '"><div class="crow"><div class="cmain"><span class="tag">' + groupName(f.num) + ' › ' + ck.name + '</span><h3>' + esc(f.vendor) + '</h3>' + siteLine(f) + agencyLine(f) +
         (badges.length ? '<div class="badges">' + badges.map(function (b) { return '<span class="badge">' + esc(b) + '</span>'; }).join('') + '</div>' : '') +
-        (cmtCount(f) ? '<button type="button" class="linkbtn" data-c="view" data-f="' + f.id + '" data-key="' + esc(payeeKey(f)) + '">' + cmtCount(f) + ' comment' + (cmtCount(f) > 1 ? 's' : '') + '</button>' : '') +
+        (cmtCount(f) ? '<button type="button" class="linkbtn" data-cview="' + f.id + '">' + cmtCount(f) + ' comment' + (cmtCount(f) > 1 ? 's' : '') + '</button>' : '') +
         '<p class="finding">' + esc(f.finding) + '</p>' + (f.note ? '<p class="cnote">' + esc(f.note) + '</p>' : '') +
         (nc.n ? '<button type="button" class="linkbtn" data-open="' + f.id + '" aria-expanded="' + open + '">' + nc.n + ' contract' + (nc.n > 1 ? 's' : '') + ' on file with ' + nc.ags + ' agenc' + (nc.ags > 1 ? 'ies' : 'y') + '</button>' : '') +
         '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '" aria-expanded="' + (state.ask === f.id) + '">What did we get?</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide evidence' : 'See evidence') + '</button></div></div></div>';
@@ -858,161 +875,55 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
           '</div><p class="ask-note" id="note-' + f.id + '" aria-live="polite"></p></div>';
       }
       if (open) {
-        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + f.facts.map(function (x) { return '<div class="fact"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + allFieldsHTML(f) + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + discussionHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
+        h += '<div class="ev"><h4>Evidence</h4><div class="facts">' + allFacts(f).map(function (x) { return '<div class="fact' + (String(x[1]).length > 40 ? ' wide' : '') + '"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p><div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
       }
       return h + '</article>';
     }).join('');
     $('more').hidden = list.length <= state.shown;
-    mountThreads();
+    markSel();
   }
 
-  // ---- comments (Supabase). A payee thread is agency + vendor; a contract thread is agency + contract number.
-  // Rules on who can read and post are enforced in Supabase (supabase/comments_setup.sql), not here.
-  var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
-  var sb = null, me = null, CMT = { counts: {}, loaded: false, threads: {}, view: {}, reply: {}, del: null, msg: {} };
-  try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
+  // ---- comments: the floating box is discussion.js; here, which record is which thread.
+  // A payee thread is agency + vendor; a contract thread is agency + contract number.
   function payeeKey(f) {
     if (AGENCY_WIDE[f.num]) return 'agency:' + f.vendor;
     return 'vendor:' + (single(f) ? f.agency : '*') + '|' + f.row.vk;
   }
+  function payeeLabel(f) { return AGENCY_WIDE[f.num] ? f.vendor : f.vendor + (single(f) ? ' · paid by ' + f.agency : ' · all agencies'); }
   function contractKey(ag, no) { return 'contract:' + ag + '|' + no; }
   function recordKeys(f) {
     var ks = [payeeKey(f)], v = !AGENCY_WIDE[f.num] && f.row && CT[f.row.vk];
     if (v) Object.keys(v).forEach(function (a) { (v[a].rows || []).forEach(function (r) { ks.push(contractKey(a, Array.isArray(r) ? r[0] : r.no)); }); });
     return ks;
   }
-  function cmtCount(f) { return recordKeys(f).reduce(function (s, k) { return s + (CMT.counts[k] || 0); }, 0); }
-  function keyLabel(k) {
-    var t = k.split(':')[0], rest = k.slice(t.length + 1), p = rest.split('|');
-    if (t === 'contract') return 'Contract ' + p.slice(1).join('|') + ' (' + p[0] + ')';
-    if (t === 'agency') return rest;
-    return p.slice(1).join('|') + (p[0] === '*' ? ' (all agencies)' : ' paid by ' + p[0]);
+  function cmtCount(f) { return window.Disc ? recordKeys(f).reduce(function (s, k) { return s + Disc.count(k); }, 0) : 0; }
+  function cmtBtn(f, ag, no) {
+    var key = contractKey(ag, no), n = window.Disc ? Disc.count(key) : 0;
+    return '<button type="button" class="cbtn" data-f="' + f.id + '" data-ckey="' + esc(key) + '" data-clabel="' + esc('Contract ' + no + ' · ' + ag) + '">' + (n ? n + ' comment' + (n > 1 ? 's' : '') : 'Comment') + '</button>';
   }
-  function loadCounts() {
-    if (!sb) return;
-    var rows = [], from = 0, step = 1000;
-    (function page() {
-      sb.from('messages').select('target_key').not('target_key', 'is', null).eq('is_private', false).range(from, from + step - 1).then(function (r) {
-        if (r.error) { CMT.err = r.error.message; return; }
-        rows = rows.concat(r.data || []);
-        if ((r.data || []).length === step && from < 50000) { from += step; page(); return; }
-        CMT.counts = {};
-        rows.forEach(function (m) { CMT.counts[m.target_key] = (CMT.counts[m.target_key] || 0) + 1; });
-        CMT.loaded = true; renderList();
-      });
-    })();
+  var SEL = null;
+  function selectFlag(f, open) {
+    if (!f) return;
+    SEL = f.id;
+    if (window.Disc) Disc.select(payeeKey(f), payeeLabel(f), null, open);
+    markSel();
   }
-  if (sb) {
-    sb.auth.getSession().then(function (r) { me = r.data && r.data.session ? r.data.session.user : null; mountThreads(); });
-    sb.auth.onAuthStateChange(function (ev, s) { var was = me && me.id; me = s ? s.user : null; if ((me && me.id) !== was) { CMT.threads = {}; mountThreads(); } });
+  function markSel() {
+    Array.prototype.forEach.call(document.querySelectorAll('#cards article[data-fid]'), function (a) { a.classList.toggle('sel', a.dataset.fid === SEL); });
   }
-  loadCounts();
-  function discussionHTML(f) {
-    return '<div class="contracts disc" data-disc="' + f.id + '"><h4>Discussion</h4><div class="dbody"><p class="cnote">' + (sb ? 'Loading comments…' : 'Comments couldn’t load. Check your internet connection and reload the page.') + '</p></div></div>';
-  }
-  function cmtBtn(f, key) {
-    var n = CMT.counts[key] || 0;
-    return '<button type="button" class="cbtn" data-c="view" data-f="' + f.id + '" data-key="' + esc(key) + '">' + (n ? n + ' comment' + (n > 1 ? 's' : '') : 'Comment') + '</button>';
-  }
-  function mountThreads() {
-    if (!sb) return;
-    Array.prototype.forEach.call(document.querySelectorAll('[data-disc]'), function (host) {
-      var f = BYID[host.dataset.disc]; if (!f) return;
-      var key = CMT.view[f.id] || payeeKey(f);
-      if (CMT.threads[key]) { drawThread(host, f, key); return; }
-      sb.from('messages').select('id,parent_id,title,content,author_name,created_at,is_private,user_id').eq('target_key', key).order('created_at', { ascending: true }).limit(500).then(function (r) {
-        CMT.threads[key] = r.error ? { err: r.error.message } : { rows: r.data || [] };
-        var h = document.querySelector('[data-disc="' + f.id + '"]');
-        if (h && (CMT.view[f.id] || payeeKey(f)) === key) drawThread(h, f, key);
-      });
-    });
-  }
-  function when(t) { try { return new Date(t).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return ''; } }
-  function drawThread(host, f, key) {
-    var th = CMT.threads[key], isPayee = key === payeeKey(f), id = f.id;
-    var h = '<p class="dctx">' + (isPayee ? 'About this payee: <strong>' + esc(AGENCY_WIDE[f.num] ? f.vendor : f.vendor + (single(f) ? ' paid by ' + f.agency : ' (all agencies)')) + '</strong>' :
-      'About <strong>' + esc(keyLabel(key)) + '</strong> <button type="button" class="cbtn" data-c="back" data-f="' + id + '">Back to the payee discussion</button>') + '</p>';
-    if (th.err) h += '<p class="cnote">Comments couldn’t load: ' + esc(th.err) + '</p>';
-    else {
-      var rows = th.rows, ids = {}, kids = {};
-      rows.forEach(function (m) { ids[m.id] = 1; });
-      rows.forEach(function (m) { var p = m.parent_id && ids[m.parent_id] ? m.parent_id : 0; (kids[p] = kids[p] || []).push(m); });
-      var post = function (m, depth) {
-        var mine = me && m.user_id === me.id;
-        var s = '<div class="dpost" style="margin-left:' + Math.min(depth, 3) * 24 + 'px">' + (m.title ? '<p class="dtitle">' + esc(m.title) + '</p>' : '') +
-          '<p class="dmeta"><strong>' + esc(m.author_name || 'Member') + '</strong> · ' + when(m.created_at) + (m.is_private ? ' · <span class="dpriv">Private: only you can see this</span>' : '') + '</p>' +
-          '<p class="dtext">' + esc(m.content) + '</p><p class="dact">' +
-          (me ? '<button type="button" class="cbtn" data-c="reply" data-f="' + id + '" data-id="' + m.id + '">Reply</button>' : '') +
-          (mine ? '<button type="button" class="cbtn" data-c="del" data-f="' + id + '" data-id="' + m.id + '">' + (CMT.del == m.id ? 'Click again to delete' : 'Delete') + '</button>' : '') + '</p>';
-        if (CMT.reply[id] == m.id) s += composer(id, true);
-        s += '</div>';
-        return s + (kids[m.id] || []).map(function (c) { return post(c, depth + 1); }).join('');
-      };
-      h += rows.length ? (kids[0] || []).map(function (m) { return post(m, 0); }).join('') : '<p class="cnote">No comments yet.</p>';
+  function cardClick(e) {  // comment links, and picking a card for the discussion box
+    var cv = e.target.closest('[data-cview]'), ck = e.target.closest('[data-ckey]');
+    if (cv) { selectFlag(BYID[cv.dataset.cview], true); return true; }
+    if (ck && window.Disc) {
+      var f = BYID[ck.dataset.f]; SEL = f.id; markSel();
+      Disc.select(ck.dataset.ckey, ck.dataset.clabel, { key: payeeKey(f), label: payeeLabel(f) }, true);
+      return true;
     }
-    if (!me) {
-      h += '<div class="dsign"><p class="cnote">Anyone can read comments. Sign in to post.</p>' +
-        '<div class="dgrid"><label>Email<input type="email" id="de-' + id + '" autocomplete="email"></label><label>Password<input type="password" id="dp-' + id + '" autocomplete="current-password"></label>' +
-        '<label>Display name <small>(new accounts; shown with your posts)</small><input type="text" id="dn-' + id + '" maxlength="40" autocomplete="nickname"></label></div>' +
-        '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-c="signin" data-f="' + id + '">Sign in</button><button type="button" class="ev-btn" data-c="signup" data-f="' + id + '">Create account</button></div></div>';
-    } else {
-      h += '<p class="cnote">Signed in as ' + esc((me.user_metadata && me.user_metadata.display_name) || me.email) + ' · <button type="button" class="cbtn" data-c="signout" data-f="' + id + '">Sign out</button></p>';
-      if (!CMT.reply[id]) h += composer(id, false);
-    }
-    h += '<p class="dmsg" id="dm-' + id + '" aria-live="polite">' + esc(CMT.msg[id] || '') + '</p>' +
-      '<p class="small">Stick to what the records show: ask questions, don’t accuse. Private posts are hidden from other visitors, but the site owner can see everything.</p>';
-    host.querySelector('.dbody').innerHTML = h;
+    var art = e.target.closest('article[data-fid]');
+    if (art && !e.target.closest('a,button,input,select,textarea,summary,label')) selectFlag(BYID[art.dataset.fid], false);
+    return false;
   }
-  function composer(id, isReply) {
-    return '<div class="dform">' + (isReply ? '' : '<label>Title <small>(optional)</small><input type="text" id="dt-' + id + '" maxlength="200"></label>') +
-      '<label>' + (isReply ? 'Your reply' : 'Add a comment') + '<textarea id="dc-' + id + '" rows="3" maxlength="5000"></textarea></label>' +
-      '<label class="chk"><input type="checkbox" id="dv-' + id + '"> Private (only you can see it)</label>' +
-      '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-c="post" data-f="' + id + '">' + (isReply ? 'Post reply' : 'Post') + '</button>' +
-      (isReply ? '<button type="button" class="cbtn" data-c="cancel" data-f="' + id + '">Cancel</button>' : '') + '</div></div>';
-  }
-  function say(id, t) { CMT.msg[id] = t; var el = document.getElementById('dm-' + id); if (el) el.textContent = t; }
-  function val(p, id) { var el = document.getElementById(p + id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
-  function discClick(e) {
-    var b = e.target.closest('[data-c]'); if (!b || !sb) return false;
-    var id = b.dataset.f, f = BYID[id], c = b.dataset.c; if (!f) return true;
-    var key = CMT.view[id] || payeeKey(f), redraw = function () { var h = document.querySelector('[data-disc="' + id + '"]'); if (h) drawThread(h, f, key); };
-    CMT.msg[id] = '';
-    if (c === 'view') {
-      if (state.open !== id) { state.open = id; }
-      CMT.view[id] = b.dataset.key === payeeKey(f) ? null : b.dataset.key; CMT.reply[id] = null; renderList();
-      var h = document.querySelector('[data-disc="' + id + '"]'); if (h) h.scrollIntoView({ block: 'nearest' });
-    } else if (c === 'back') { CMT.view[id] = null; CMT.reply[id] = null; mountThreads(); }
-    else if (c === 'reply') { CMT.reply[id] = b.dataset.id; redraw(); var t = document.getElementById('dc-' + id); if (t) t.focus(); }
-    else if (c === 'cancel') { CMT.reply[id] = null; redraw(); }
-    else if (c === 'signout') { sb.auth.signOut(); }
-    else if (c === 'signin' || c === 'signup') {
-      var em = val('de-', id), pw = val('dp-', id), dn = val('dn-', id);
-      if (!em || !pw) { say(id, 'Enter your email and a password.'); return true; }
-      if (c === 'signin') sb.auth.signInWithPassword({ email: em, password: pw }).then(function (r) { if (r.error) say(id, r.error.message); });
-      else {
-        if (!dn) { say(id, 'Choose a display name for your posts. Your email is never shown.'); return true; }
-        sb.auth.signUp({ email: em, password: pw, options: { data: { display_name: dn } } }).then(function (r) { say(id, r.error ? r.error.message : 'Check your email to confirm your account, then sign in here.'); });
-      }
-    } else if (c === 'post') {
-      var text = val('dc-', id), title = val('dt-', id), priv = val('dv-', id), parent = CMT.reply[id] || null;
-      if (!text) { say(id, 'Write something first.'); return true; }
-      b.disabled = true;
-      sb.from('messages').insert({ content: text, title: parent ? null : (title || null), is_private: !!priv, parent_id: parent, target_type: key.split(':')[0], target_key: key }).then(function (r) {
-        b.disabled = false;
-        if (r.error) { say(id, 'Couldn’t post: ' + r.error.message); return; }
-        if (!priv) CMT.counts[key] = (CMT.counts[key] || 0) + 1;
-        CMT.reply[id] = null; delete CMT.threads[key]; renderList();
-      });
-    } else if (c === 'del') {
-      if (CMT.del != b.dataset.id) { CMT.del = b.dataset.id; redraw(); return true; }
-      CMT.del = null;
-      sb.from('messages').delete().eq('id', b.dataset.id).then(function (r) {
-        if (r.error) { say(id, 'Couldn’t delete: ' + r.error.message); return; }
-        delete CMT.threads[key]; loadCounts(); mountThreads();
-      });
-    }
-    return true;
-  }
+  if (window.Disc) Disc.init({ onCounts: function () { renderList(); } });
   var AIS = [
     { id: 'claude', name: 'Claude', url: function (q) { return 'https://claude.ai/new?q=' + encodeURIComponent(q); } },
     { id: 'chatgpt', name: 'ChatGPT', url: function (q) { return 'https://chatgpt.com/?q=' + encodeURIComponent(q); } },
@@ -1095,7 +1006,8 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     pick(+b.dataset.pick);
   });
   $('cards').addEventListener('click', function (e) {
-    if (discClick(e)) return;
+    if (cardClick(e)) return;
+    var pk = e.target.closest('[data-pick]'); if (pk) { pick(+pk.dataset.pick); return; }
     var cp = e.target.closest('[data-copyreq]');
     if (cp) {
       var rid = cp.dataset.copyreq, out = document.getElementById('rq-' + rid);
@@ -1122,7 +1034,12 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
     if (ask) { state.ask = state.ask === ask.dataset.ask ? null : ask.dataset.ask; renderList(); return; }
 
     var b = e.target.closest('[data-open]'); if (!b) return;
-    state.open = state.open === b.dataset.open ? null : b.dataset.open; renderList();
+    // Opening one card closes any other, and the list is redrawn; keep the clicked card where it was on screen.
+    var id = b.dataset.open, top = b.getBoundingClientRect().top;
+    state.open = state.open === id ? null : id; renderList();
+    var nb = document.querySelector('#cards [data-open="' + id + '"]');
+    if (nb) window.scrollBy(0, nb.getBoundingClientRect().top - top);
+    if (state.open) selectFlag(BYID[state.open], false);
   });
   $('more').addEventListener('click', function () { state.shown += 50; renderList(); });
   $('q').addEventListener('input', function () { state.shown = 50; renderList(); });
@@ -1143,10 +1060,10 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
   });
   fill('agency', Object.keys(ags).sort());
   fill('cat', Object.keys(cats).sort());
-  fill('kind', ['Business (Inc, LLC, Corp…)', 'Nonprofit-style name', 'Government or public body', 'Unclear from name'].filter(function (k) { return kinds[k]; }));
+  fill('kind', ['Business (Inc, LLC, Corp…)', 'Nonprofit-style name', 'Government or public body', 'Individual (person’s name)', 'Unclear from name'].filter(function (k) { return kinds[k]; }));
   fill('proc', PROC_ORDER.filter(function (p) { return procs[p]; }));
 
-  $('meta').innerHTML = 'Payments through ' + ym(M.payments_through) + ' · Built ' + M.built_at.slice(0, 10) + ' · ' + M.people_hidden.toLocaleString() + ' payees who are individual people are hidden. Pick a check in the menu to see how it works and change its cut-off.';
+  $('meta').innerHTML = 'Payments through ' + ym(M.payments_through) + ' · Built ' + M.built_at.slice(0, 10) + (M.people_hidden ? ' · ' + M.people_hidden.toLocaleString() + ' payees who are individual people are hidden' : '') + '. Pick a check in the menu to see how it works and change its cut-off.';
   renderAll();
 })();
 </script>

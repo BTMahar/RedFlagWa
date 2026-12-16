@@ -3,6 +3,7 @@ Washington State Waste - Red Flags page
 
 WHAT'S IN THIS FOLDER
   UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
+  RebuildRedFlags.bat  Double-click to rebuild the page data from files already downloaded.
   Check_Websites.bat   Double-click to look up vendor websites (see below).
   red_flags.py         The script that downloads the state data and runs the checks.
   contract_extras.py   Adds public records officers and agency websites to the flags.
@@ -36,6 +37,8 @@ UPDATING THE DATA
   red_flags.py, contract_extras.py and cca.py. Together they rewrite the data
   files in the docs folder. Open "docs\index.html" again afterwards.
   If a step fails, the window says so and stops.
+  Use UpdateRedFlags.bat for the monthly update. To rebuild after changing the
+  scripts, without downloading again, double-click "RebuildRedFlags.bat" instead.
   The state's Open Checkbook is updated monthly, so once a month is enough.
 
   To update by hand, open a Command Prompt in this folder and run all three,
@@ -82,8 +85,9 @@ ADS (GOOGLE ADSENSE)
 
 THINGS TO KNOW
   - A flag means "worth a closer look", not proof of wrongdoing.
-  - Payees who are individual people are hidden, and so are payments to other
-    governments and internal state accounts.
+  - Payees who are individual people are shown by name like any other vendor
+    (SHOW_INDIVIDUALS in red_flags.py). Payments to other governments and internal
+    state accounts are skipped.
   - Vendors are matched between the payment and contract data by name, so a
     company spelled differently in the two can look like it has no contract.
   - The "Contracts" checks look at one contract at a time. Agencies report

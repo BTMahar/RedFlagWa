@@ -93,10 +93,15 @@ def norm(name):
     return re.sub(r"\s+", " ", s).strip()
 
 
+# Payees who are individual people are shown like any other vendor (the owner's decision,
+# after legal advice). Set this to False to leave them out again, then rebuild.
+SHOW_INDIVIDUALS = True
+
+
 def is_individual(raw):
     """Checkbook writes people as 'LAST  FIRST M' (two spaces) or 'LAST, FIRST'.
-    Washington law (RCW 42.56.070(8)) bars commercial use of lists of
-    individuals from public records, so the site leaves people out."""
+    Used to label them "Individual" and, when SHOW_INDIVIDUALS is False, to leave them out
+    (Washington's RCW 42.56.070(8) limits commercial use of lists of individuals)."""
     s = str(raw).strip()
     u = s.upper()
     if BUSINESS_WORDS.search(u) or ORG_WORDS.search(u):
@@ -152,7 +157,8 @@ NONPROFIT_WORDS = re.compile(
 COMPANY_WORDS = re.compile(
     r"\b(INC|INCORPORATED|LLC|L L C|LLP|LP|PLLC|PC|PS|CORP|CORPORATION|CO|COMPANY|LTD|LIMITED|"
     r"PARTNERSHIP|PARTNERS)\b")
-KINDS = ["Business (Inc, LLC, Corp…)", "Nonprofit-style name", "Government or public body", "Unclear from name"]
+KINDS = ["Business (Inc, LLC, Corp…)", "Nonprofit-style name", "Government or public body", "Unclear from name",
+         "Individual (person’s name)"]
 
 
 def vendor_kind(raw):
@@ -160,6 +166,8 @@ def vendor_kind(raw):
     u = re.sub(r"\s+", " ", u).strip()
     if is_government(raw):
         return KINDS[2]
+    if is_individual(raw):
+        return KINDS[4]
     if NONPROFIT_WORDS.search(u):
         return KINDS[1]
     if COMPANY_WORDS.search(u):
@@ -429,7 +437,7 @@ def build(data):
     agency_name = cb.groupby("Agy")["Agency"].first().to_dict()
     con, con_rows = load_contracts(data, agency_name)
     prior = load_prior_vendors(data)
-    biz = cb[~cb["person"] & ~cb["gov"]]
+    biz = cb[~cb["gov"]] if SHOW_INDIVIDUALS else cb[~cb["person"] & ~cb["gov"]]
     months = sorted(cb["ym"].unique())
     out = {"checks": {}}
 
@@ -572,7 +580,8 @@ def build(data):
     out["meta"] = {  # only what the page reads
         "built_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "payments_through": months[-1],
-        "people_hidden": int(cb.loc[cb["person"], "Vendor"].nunique()),
+        "people_hidden": 0 if SHOW_INDIVIDUALS else int(cb.loc[cb["person"], "Vendor"].nunique()),
+        "people_shown": int(cb.loc[cb["person"], "Vendor"].nunique()) if SHOW_INDIVIDUALS else 0,
         "contract_datasets": CONTRACT_DATASETS,
     }
     return out
@@ -833,7 +842,7 @@ h1{font-size:46px;line-height:1.1;margin:0 0 8px}h2{font-size:26px;margin:28px 0
 <h1>Privacy policy</h1>
 <p>Last updated: <!--updated--></p>
 <h2>What this site shows</h2>
-<p>This site republishes public records from the State of Washington about payments and contracts with organizations. Payments to individual people are not shown.</p>
+<p>This site republishes public records from the State of Washington about state payments and contracts, including payments to individual people as the state publishes them in Open Checkbook. If you are named and believe a record is wrong, contact us and we will check it against the state’s records.</p>
 <h2>What we collect</h2>
 <p>We don't ask for your name, email or any account. Your cut-off settings are saved only in your own browser, using local storage, and never sent to us.</p>
 <h2>Advertising and cookies</h2>
@@ -886,7 +895,7 @@ def main():
     if a.websites:
         import websites
         cb = load_checkbook(Path(a.data))
-        paid = cb[~cb["person"] & ~cb["gov"]].groupby("vkey")["Amount"].sum()
+        paid = cb[~cb["person"] & ~cb["gov"]].groupby("vkey")["Amount"].sum()  # no web lookups for people
         over = load_site_overrides(Path(a.data))
         websites.run([k for k in paid[paid >= FLOOR].index if k not in over], Path(a.data) / "websites.csv")
     out = build(Path(a.data))
@@ -901,7 +910,7 @@ def main():
         print(f"check {k}: {'not run' if v is None else str(len(v)) + ' candidates'}")
     n_con = sum(g["n"] for v in out["contracts"].values() for g in v.values())
     print(f"contracts attached for {len(out['contracts']):,} flagged vendors ({n_con:,} contract records)")
-    print(f"people hidden: {out['meta']['people_hidden']:,}; wrote {dest / 'flags_data.json'} ({len(text) / 1e6:.1f} MB)")
+    print(f"individual payees shown: {out['meta']['people_shown']:,}, hidden: {out['meta']['people_hidden']:,}; wrote {dest / 'flags_data.json'} ({len(text) / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

@@ -43,8 +43,8 @@ privacy.html). Reuse the same options on every rebuild.
   It keeps every candidate above a low floor with the numbers each check needs;
   the page applies cut-offs live and remembers them in the browser.
 - A flag means "worth a closer look", not proof of wrongdoing — keep wording that way.
-- Hide individual-person payees, payments to other governments, and internal
-  state accounts.
+- Show individual-person payees like any vendor (SHOW_INDIVIDUALS); skip payments to other
+  governments and internal state accounts.
 - Vendors are matched between payment and contract data by name (fuzzy), so
   spelling differences can produce false "no contract" flags.
 - A missing vendor website is not a flag. Cards link the vendor's site when one
@@ -69,8 +69,15 @@ privacy.html). Reuse the same options on every rebuild.
   rows also carry their own category's `months`. Checkbook has monthly totals only.
 - Comments use Supabase (project tnwqzjlaekzhoxgzsgdt, table `messages`; the publishable key in
   docs/index.html is meant to be public). Thread keys: `vendor:<agency>|<vk>` (`*` when no single
-  agency), `contract:<agency>|<contract no as listed>`, `agency:<agency>` for agency-wide checks.
+  agency), `contract:<agency>|<contract no as listed>`, `agency:<agency>` for agency-wide checks,
+  `award:<id>` for Climate awards.
   Read/post/private rules live in supabase/comments_setup.sql (row level security), never in page code.
+- The discussion box is docs/discussion.js + docs/discussion.css, shared by Red flags and Climate
+  awards (keys `award:<id>`; run supabase/comments_add_climate_awards.sql once). Pages call
+  Disc.init, Disc.select(key, label, back, open) and Disc.count(key).
+- Individuals: SHOW_INDIVIDUALS in red_flags.py (True = shown by name like any vendor, the owner's
+  decision after legal advice; cca.py follows it). Website lookups still skip people.
+- Every page footer carries the owner's legal notice (class "legal"); keep its wording as given.
 - Prefer leaving a link out over guessing (e.g. agency websites only on exact or
   clearly-winning matches).
 - Everything must stay free: no API keys or paid services.

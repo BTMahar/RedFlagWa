@@ -8,6 +8,7 @@ WHAT'S IN THIS FOLDER
   red_flags.py         The script that downloads the state data and runs the checks.
   websites.py          The "No website found" check (see below).
   UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
+  RebuildRedFlags.bat  Double-click to rebuild the page data from files already downloaded.
 
 USING IT
   1. Double-click "Red Flags.html". It works without the internet, except for the fonts.
@@ -22,6 +23,8 @@ UPDATING THE DATA
   "data" folder here (about 300 MB), and rewrites flags_data.js and flags_data.json.
   Open "Red Flags.html" again afterwards.
   The state's Open Checkbook is updated monthly, so once a month is enough.
+  To rebuild after changing the scripts, without downloading again, double-click
+  "RebuildRedFlags.bat" instead.
 
 PUTTING IT ON THE INTERNET
   Upload "Red Flags.html" (rename it index.html if the host expects that) and
@@ -56,8 +59,9 @@ ADS (GOOGLE ADSENSE)
 
 THINGS TO KNOW
   - A flag means "worth a closer look", not proof of wrongdoing.
-  - Payees who are individual people are hidden, and so are payments to other
-    governments and internal state accounts.
+  - Payees who are individual people are shown by name like any other vendor
+    (SHOW_INDIVIDUALS in red_flags.py). Payments to other governments and internal
+    state accounts are skipped.
   - Vendors are matched between the payment and contract data by name, so a
     company spelled differently in the two can look like it has no contract.
   - "Possible duplicate payments" can't run: the state only publishes monthly totals.

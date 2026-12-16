@@ -40,9 +40,10 @@ won't match.
 
 Privacy
 -------
-Payees that look like individual people are shown as "Individual (name
-withheld)", with no description, and are not matched to Checkbook, the same
-rule as the Red flags page (RCW 42.56.070(8)). Map coordinates are not copied.
+Payees who are individual people are shown by name like any other recipient,
+following SHOW_INDIVIDUALS in red_flags.py. With it set to False they are shown as
+"Individual (name withheld)", with no description, and not matched to Checkbook.
+Map coordinates are not copied.
 
 Needs: pip install pandas requests rapidfuzz gender-guesser
 """
@@ -58,7 +59,7 @@ import pandas as pd
 import requests
 
 from agency_sites import agency_sites, match
-from red_flags import is_individual, load_checkbook, norm
+from red_flags import SHOW_INDIVIDUALS, is_individual, load_checkbook, norm
 
 LAYER = "https://services.arcgis.com/bCYnGqM4FMTBSjd1/arcgis/rest/services/CCA2527/FeatureServer/0"
 DASHBOARD = ("https://climate.wa.gov/washington-climate-action-work/"
@@ -128,7 +129,7 @@ def build(df, fetched, layer):
     rows = []
     for r in df.to_dict("records"):
         rec = text(r.get("PassThruRecip"))
-        hide = rec in people
+        hide = (not SHOW_INDIVIDUALS) and rec in people
         amt = number(r.get("ExpAmount")) or 0
         rows.append({
             "id": int(r["ObjectId"]) if number(r.get("ObjectId")) is not None else None,
@@ -145,7 +146,7 @@ def build(df, fetched, layer):
     meta = {
         "fetched": fetched, "built_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "records": len(rows), "total": round(sum(r["amt"] for r in rows)),
-        "people_hidden": len(people), "layer": layer, "dashboard": DASHBOARD, "report": REPORT,
+        "people_hidden": 0 if SHOW_INDIVIDUALS else len(people), "people_shown": len(people) if SHOW_INDIVIDUALS else 0, "layer": layer, "dashboard": DASHBOARD, "report": REPORT,
     }
     return {"meta": meta, "rows": rows}
 
@@ -279,7 +280,7 @@ def main():
     (dest / "cca_data.js").write_text("window.CCA_DATA=" + s + ";\n", encoding="utf-8")
     link_pages(dest)
     m = out["meta"]
-    print(f"{m['records']:,} CCA records, ${m['total']:,} total; {m['people_hidden']:,} individual payees hidden")
+    print(f"{m['records']:,} CCA records, ${m['total']:,} total; individual payees shown: {m['people_shown']:,}, hidden: {m['people_hidden']:,}")
     print(f"wrote {dest / 'cca_data.js'} ({len(s) / 1e6:.1f} MB)")
 
 
