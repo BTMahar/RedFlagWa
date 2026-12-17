@@ -4,6 +4,9 @@ Washington State Waste - Red Flags page
 WHAT'S IN THIS FOLDER
   UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
   RebuildRedFlags.bat  Double-click to rebuild the page data from files already downloaded.
+  AutoUpdate.bat       Run by the daily check: rebuilds only when the state has new data.
+  SetupDailyCheck.bat  Double-click once to check for new data every day at 3:17 AM.
+  RemoveDailyCheck.bat Double-click to stop the daily check.
   Check_Websites.bat   Double-click to look up vendor websites (see below).
   red_flags.py         The script that downloads the state data and runs the checks.
   contract_extras.py   Adds public records officers and agency websites to the flags.
@@ -39,6 +42,12 @@ UPDATING THE DATA
   If a step fails, the window says so and stops.
   Use UpdateRedFlags.bat for the monthly update. To rebuild after changing the
   scripts, without downloading again, double-click "RebuildRedFlags.bat" instead.
+  Automatic updates: double-click "SetupDailyCheck.bat" once. Every day at 3:17 AM
+  (or as soon as the computer is on, if it was off) it checks the state's sites for
+  new data, and only if something changed it downloads it and rebuilds the pages.
+  What happened each day is in data\auto_update.log. It does not push to GitHub
+  unless you set AUTO_PUSH = True in check_for_updates.py; review the pages and push
+  yourself. "RemoveDailyCheck.bat" turns it off.
   The state's Open Checkbook is updated monthly, so once a month is enough.
 
   To update by hand, open a Command Prompt in this folder and run all three,

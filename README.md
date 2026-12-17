@@ -9,6 +9,9 @@ WHAT'S IN THIS FOLDER
   websites.py          The "No website found" check (see below).
   UpdateRedFlags.bat   Double-click to download fresh state data and rebuild the page data.
   RebuildRedFlags.bat  Double-click to rebuild the page data from files already downloaded.
+  AutoUpdate.bat       Run by the daily check: rebuilds only when the state has new data.
+  SetupDailyCheck.bat  Double-click once to check for new data every day at 3:17 AM.
+  RemoveDailyCheck.bat Double-click to stop the daily check.
 
 USING IT
   1. Double-click "Red Flags.html". It works without the internet, except for the fonts.
@@ -25,6 +28,12 @@ UPDATING THE DATA
   The state's Open Checkbook is updated monthly, so once a month is enough.
   To rebuild after changing the scripts, without downloading again, double-click
   "RebuildRedFlags.bat" instead.
+  Automatic updates: double-click "SetupDailyCheck.bat" once. Every day at 3:17 AM
+  (or as soon as the computer is on, if it was off) it checks the state's sites for
+  new data, and only if something changed it downloads it and rebuilds the pages.
+  What happened each day is in data\auto_update.log. It does not push to GitHub
+  unless you set AUTO_PUSH = True in check_for_updates.py; review the pages and push
+  yourself. "RemoveDailyCheck.bat" turns it off.
 
 PUTTING IT ON THE INTERNET
   Upload "Red Flags.html" (rename it index.html if the host expects that) and
