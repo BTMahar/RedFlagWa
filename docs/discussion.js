@@ -6,7 +6,7 @@
    agency:<agency>, award:<id>. */
 (function () {
   var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
-  var sb = null, me = null, counts = {}, threads = {}, cur = null, replyTo = null, delId = null, msg = '', onCounts = null;
+  var sb = null, me = null, counts = {}, latest = {}, threads = {}, cur = null, replyTo = null, delId = null, msg = '', onCounts = null;
   try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -27,30 +27,89 @@
     panel.querySelector('#dp-close').addEventListener('click', hide);
     maxBtn.addEventListener('click', function () {
       var big = panel.classList.toggle('max');
+      applyGeo(curGeo());
       maxBtn.textContent = big ? 'Smaller' : 'Bigger';
       maxBtn.setAttribute('aria-label', big ? 'Make the discussion box smaller' : 'Make the discussion box bigger');
     });
+    panel.insertAdjacentHTML('beforeend', '<div class="dp-grip" title="Drag to resize" aria-hidden="true"></div>');
     panel.addEventListener('click', onClick);
+    setupMoveResize();
     if (store.get('dp-open') === '1') show(); else updateToggle();
+  }
+
+  // ---- moving (drag the dark title bar) and resizing (drag the corner grip). Position and size are remembered.
+  var GEO_KEY = 'dp-geo', MINW = 300, MINH = 220;
+  function small() { return window.matchMedia && window.matchMedia('(max-width: 640px)').matches; }
+  function clampGeo(g) {
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    g.w = Math.max(MINW, Math.min(g.w, vw - 16)); g.h = Math.max(MINH, Math.min(g.h, vh - 16));
+    g.x = Math.max(8, Math.min(g.x, vw - g.w - 8)); g.y = Math.max(8, Math.min(g.y, vh - g.h - 8));
+    return g;
+  }
+  function applyGeo(g) {
+    if (small() || panel.classList.contains('max')) { panel.style.left = panel.style.top = panel.style.width = panel.style.height = panel.style.right = panel.style.bottom = ''; return; }
+    g = clampGeo(g);
+    panel.style.left = g.x + 'px'; panel.style.top = g.y + 'px'; panel.style.width = g.w + 'px'; panel.style.height = g.h + 'px';
+    panel.style.right = 'auto'; panel.style.bottom = 'auto';
+  }
+  function curGeo() {
+    var saved = null; try { saved = JSON.parse(store.get(GEO_KEY) || 'null'); } catch (e) {}
+    if (saved && saved.w) return saved;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    return { w: 420, h: 460, x: vw - 420 - 16, y: vh - 460 - 16 };
+  }
+  function setupMoveResize() {
+    var head = panel.querySelector('.dp-head'), grip = panel.querySelector('.dp-grip'), drag = null;
+    function start(e, mode) {
+      if (small() || panel.classList.contains('max') || e.button > 0) return;
+      if (mode === 'move' && e.target.closest('button')) return;
+      var r = panel.getBoundingClientRect();
+      drag = { mode: mode, sx: e.clientX, sy: e.clientY, g: { x: r.left, y: r.top, w: r.width, h: r.height } };
+      (mode === 'move' ? head : grip).setPointerCapture(e.pointerId);
+      document.body.classList.add('dp-dragging');
+      e.preventDefault();
+    }
+    function moveTo(e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, g = { x: drag.g.x, y: drag.g.y, w: drag.g.w, h: drag.g.h };
+      if (drag.mode === 'move') { g.x += dx; g.y += dy; } else { g.w += dx; g.h += dy; }
+      applyGeo(g);
+    }
+    function end() {
+      if (!drag) return;
+      drag = null; document.body.classList.remove('dp-dragging');
+      var r = panel.getBoundingClientRect();
+      store.set(GEO_KEY, JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }));
+    }
+    head.addEventListener('pointerdown', function (e) { start(e, 'move'); });
+    grip.addEventListener('pointerdown', function (e) { start(e, 'resize'); });
+    [head, grip].forEach(function (el) { el.addEventListener('pointermove', moveTo); el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); });
+    head.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) { store.set(GEO_KEY, ''); applyGeo(curGeo()); } });
+    window.addEventListener('resize', function () { if (!panel.hidden) applyGeo(curGeo()); });
+    head.title = 'Drag to move. Double-click to put it back in the corner.';
   }
   function updateToggle() {
     var n = cur ? (counts[cur.key] || 0) : 0;
     toggle.textContent = 'Show discussion' + (n ? ' (' + n + ')' : '');
     toggle.hidden = !panel.hidden;
   }
-  function show() { panel.hidden = false; store.set('dp-open', '1'); updateToggle(); draw(); }
+  function show() { panel.hidden = false; store.set('dp-open', '1'); applyGeo(curGeo()); updateToggle(); draw(); }
   function hide() { panel.hidden = true; store.set('dp-open', '0'); updateToggle(); toggle.focus(); }
 
   function loadCounts() {
     if (!sb) return;
     var rows = [], from = 0, step = 1000;
     (function page() {
-      sb.from('messages').select('target_key').not('target_key', 'is', null).eq('is_private', false).range(from, from + step - 1).then(function (r) {
+      sb.from('messages').select('target_key,title,content,author_name,created_at').not('target_key', 'is', null).eq('is_private', false).order('created_at', { ascending: false }).range(from, from + step - 1).then(function (r) {
         if (r.error) return;
         rows = rows.concat(r.data || []);
         if ((r.data || []).length === step && from < 50000) { from += step; page(); return; }
-        counts = {};
-        rows.forEach(function (m) { counts[m.target_key] = (counts[m.target_key] || 0) + 1; });
+        counts = {}; latest = {};
+        rows.forEach(function (m) {
+          counts[m.target_key] = (counts[m.target_key] || 0) + 1;
+          var l = latest[m.target_key];
+          if (!l || String(m.created_at) > String(l.created_at)) latest[m.target_key] = m;
+        });
         updateToggle(); if (onCounts) onCounts();
       });
     })();
@@ -67,7 +126,7 @@
     if (!panel || panel.hidden) return;
     title.textContent = cur ? cur.label : 'Pick a record to see its comments';
     if (!sb) { body.innerHTML = '<p class="dnote">Comments couldn’t load. Check your internet connection and reload the page.</p>'; return; }
-    if (!cur) { body.innerHTML = '<p class="dnote">Open a record’s evidence, or click a “Comment” link, and its discussion shows here.</p>'; return; }
+    if (!cur) { body.innerHTML = '<p class="dnote">Open a record’s detail, or click a “Comment” link, and its discussion shows here.</p>'; return; }
     var th = threads[cur.key];
     if (!th) { body.innerHTML = '<p class="dnote">Loading comments…</p>'; fetchThread(cur.key); return; }
     var h = (cur.back ? '<p class="dnote"><button type="button" class="cbtn" data-c="back">Back to ' + esc(cur.back.label) + '</button></p>' : '');
@@ -132,7 +191,7 @@
       sb.from('messages').insert({ content: text, title: replyTo ? null : (ttl || null), is_private: !!priv, parent_id: replyTo || null, target_type: key.split(':')[0], target_key: key }).then(function (r) {
         b.disabled = false;
         if (r.error) { say('Couldn’t post: ' + r.error.message); return; }
-        if (!priv) { counts[key] = (counts[key] || 0) + 1; if (onCounts) onCounts(); }
+        if (!priv) { counts[key] = (counts[key] || 0) + 1; latest[key] = { target_key: key, title: replyTo ? null : (ttl || null), content: text, author_name: (me && me.user_metadata && me.user_metadata.display_name) || 'Member', created_at: new Date().toISOString() }; if (onCounts) onCounts(); }
         replyTo = null; delete threads[key]; updateToggle(); draw();
       });
     } else if (c === 'del') {
@@ -163,6 +222,21 @@
       if (open) show(); else draw();
     },
     count: function (key) { return counts[key] || 0; },
+    // The newest public post among these record keys, or null: { title, content, author_name, created_at }
+    latest: function (keys) {
+      var best = null;
+      (keys || []).forEach(function (k) { var m = latest[k]; if (m && (!best || String(m.created_at) > String(best.created_at))) best = m; });
+      return best;
+    },
+    // A small clickable preview of the newest post, for a record's card. data-cview is the page's own id.
+    preview: function (keys, cview) {
+      var n = 0; (keys || []).forEach(function (k) { n += counts[k] || 0; });
+      var m = this.latest(keys); if (!m) return '';
+      var t = m.title ? String(m.title).trim() : '', text = String(t ? t + (/[.?!:]$/.test(t) ? ' ' : ': ') + m.content : m.content).replace(/\s+/g, ' ');
+      if (text.length > 140) text = text.slice(0, 137).replace(/\s+\S*$/, '') + '…';
+      return '<button type="button" class="dprev" data-cview="' + esc(cview) + '"><span class="dprev-h">' + n + ' comment' + (n > 1 ? 's' : '') +
+        ' · latest by ' + esc(m.author_name || 'Member') + ', ' + when(m.created_at) + '</span><span class="dprev-t">' + esc(text) + '</span></button>';
+    },
     current: function () { return cur && cur.key; }
   };
 })();

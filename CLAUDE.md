@@ -77,6 +77,12 @@ privacy.html). Reuse the same options on every rebuild.
   Disc.init, Disc.select(key, label, back, open) and Disc.count(key).
 - Individuals: SHOW_INDIVIDUALS in red_flags.py (True = shown by name like any vendor, the owner's
   decision after legal advice; cca.py follows it). Website lookups still skip people.
+- `flags_data.payees` = [agency, vendor as paid, vkey, paid since July 2025, kind, categories] for
+  every agency + vendor paid at least FLOOR, flagged or not: the page's "All vendors" view (check
+  number 20 on the page, not a real check). Contracts, payers and months cover these vendors too.
+- Check 5 ("just under a bidding limit") was removed at the owner's request.
+- Cards show the newest public comment (Disc.preview); Climate awards has the same log-scale
+  amount slider as Red flags, where the far left means any amount.
 - Every page footer carries the owner's legal notice (class "legal"); keep its wording as given.
 - Prefer leaving a link out over guessing (e.g. agency websites only on exact or
   clearly-winning matches).

@@ -45,7 +45,8 @@ import pandas as pd
 # ---------------------------------------------------------------- settings
 # Floors for what gets kept as a candidate. The page's sliders can't go lower
 # than these, so keep them low.
-FLOOR = 100_000            # dollars
+FLOOR = 1_000              # dollars: smallest flag kept (the page's slider can't go lower)
+WEB_FLOOR = 100_000        # dollars: vendors paid at least this get a website lookup
 CONC_FLOOR_SHARE = 0.25     # vendor share of a spending category
 JUNE_FLOOR_RATIO = 1.2      # June vs. average month
 SOLE_FLOOR_SHARE = 0.10     # non-competitive share of contract dollars
@@ -345,8 +346,9 @@ def contract_lookup(con, vkeys, agency_name, small=()):
 
 
 def add_page_extras(out, biz, con, agency_name):
-    """Vendor key, kind and spending categories on each vendor flag, plus the
-    contracts lookup. Agency-wide flags (checks 6 and 7) get none of these."""
+    """Vendor key, kind and spending categories on each vendor flag, the list of every
+    payee (flagged or not), and the contracts, payers and monthly payments for all of them.
+    Agency-wide flags (checks 6 and 7) get none of these."""
     agy_of = {v: k for k, v in agency_name.items()}
     pair_cat = cat_shares(biz, ["Agy", "vkey"])
     vend_cat = cat_shares(biz, ["vkey"])
@@ -366,6 +368,16 @@ def add_page_extras(out, biz, con, agency_name):
             flagged.add(vk)
             by_check.setdefault(n, set()).add(vk)
     amend_only = by_check.get("12", set()) - set().union(*[v for k, v in by_check.items() if k != "12"])
+    # Every vendor an agency paid at least FLOOR since July 2025, flagged or not: the page's
+    # "All vendors" view. [agency, vendor as paid, vendor key, amount paid, vendor kind, categories]
+    b = biz[biz["ym"] >= "2025-07"]
+    tot = b.groupby(["Agy", "vkey"]).agg(paid=("Amount", "sum"), vendor=("Vendor", "first"))
+    tot = tot[tot["paid"] >= FLOOR].sort_values("paid", ascending=False)
+    out["payees"] = [[agency_name[a], r.vendor, vk, round(float(r.paid)), vendor_kind(r.vendor), pair_cat.get((a, vk), [])]
+                     for (a, vk), r in tot.iterrows()]
+    unflagged = set(tot.index.get_level_values(1)) - flagged
+    amend_only |= unflagged  # fewer contract rows for vendors with no flag, to keep the file small
+    flagged |= unflagged
     out["contracts"] = contract_lookup(con, flagged, agency_name, small=amend_only)
     out["by_agency"] = by_agency(biz, flagged, agency_name)
     out["monthly"] = monthly(biz, flagged, agency_name)
@@ -482,24 +494,7 @@ def build(data):
 
     # (4. Possible duplicate payments was dropped: Open Checkbook has only monthly totals.)
 
-    # 5. Just under a direct-buy limit (2+ contracts, same agency and vendor)
-    near = []
-    for r in con[(con["cost"] > 0) & (con["start"] >= "2024-07-01")].itertuples():
-        limits = LIMITS_NEW if (pd.notna(r.start) and r.start >= NEW_POLICY_DATE) else LIMITS_OLD
-        for L in limits:
-            if L * (1 - NEAR_BAND) <= r.cost <= L:
-                near.append({"agy": r.agy, "vkey": r.vkey, "vendor": r.vendor, "no": r.agency_contract_no,
-                             "cost": round(r.cost, 2), "limit": L, "pct_under": round(1 - r.cost / L, 4),
-                             "start": r.start.strftime("%Y-%m-%d") if pd.notna(r.start) else None})
-                break
-    nd = pd.DataFrame(near)
-    c5 = []
-    if not nd.empty:
-        for (agy, vk, L), g in nd.groupby(["agy", "vkey", "limit"]):
-            if len(g) >= 2:
-                c5.append({"agency": agency_name.get(int(agy), str(agy)), "vendor": g["vendor"].iloc[0], "limit": int(L),
-                           "items": g[["no", "cost", "pct_under", "start"]].to_dict("records")})
-    out["checks"]["5"] = c5
+    # (5. "Just under a bidding limit" was removed at the site owner's request.)
 
     # 6. Non-competitive share of contract dollars, by agency (FY2026 contracts)
     con["kind"] = con["ptype"].map(classify)
@@ -838,7 +833,7 @@ PRIVACY_PAGE = """<!doctype html>
 main{max-width:760px;margin:0 auto;padding:40px 24px 64px}h1,h2{font-family:'EB Garamond',Garamond,'Times New Roman',serif;font-weight:500}
 h1{font-size:46px;line-height:1.1;margin:0 0 8px}h2{font-size:26px;margin:28px 0 6px}a{color:#1F3A68}p,li{color:#3A3229}</style></head>
 <body><main>
-<p><a href="index.html">Back to Red flags</a></p>
+<p><a href="index.html">Back to vendor payments</a></p>
 <h1>Privacy policy</h1>
 <p>Last updated: <!--updated--></p>
 <h2>What this site shows</h2>
@@ -897,7 +892,7 @@ def main():
         cb = load_checkbook(Path(a.data))
         paid = cb[~cb["person"] & ~cb["gov"]].groupby("vkey")["Amount"].sum()  # no web lookups for people
         over = load_site_overrides(Path(a.data))
-        websites.run([k for k in paid[paid >= FLOOR].index if k not in over], Path(a.data) / "websites.csv")
+        websites.run([k for k in paid[paid >= WEB_FLOOR].index if k not in over], Path(a.data) / "websites.csv")
     out = build(Path(a.data))
     dest = Path(a.out)
     dest.mkdir(parents=True, exist_ok=True)

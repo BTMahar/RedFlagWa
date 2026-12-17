@@ -137,6 +137,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .biz h4{margin:0 0 6px;font-size:19px}.biz h4 span{font-weight:400;font-size:15px;color:#5A5045}.biz p{margin:0 0 10px;font-size:17px;color:#3A3229}.sos-note:empty{display:none}
 footer .legal{font-size:15px;line-height:1.5}
 .linkbtn{background:none;border:0;padding:0;margin:4px 0;font:inherit;font-size:16px;color:#1F3A68;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px;align-self:flex-start}
+.range{grid-column:1/-1;max-width:900px;display:flex;flex-direction:column;gap:4px}
+.rtop{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
+.rtop span{font-size:16px;color:#3A3229}
+.rtop output{font-variant-numeric:lining-nums tabular-nums;font-size:19px;font-weight:500}
+.dual{position:relative;height:40px}
+.dual .track,.dual .fill{position:absolute;top:17px;height:6px;border-radius:3px}
+.dual .track{left:12px;right:12px;background:#DCD0B8}
+.dual .fill{background:#8A1C1C}
+.dual input{position:absolute;left:0;top:0;width:100%;height:40px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none;height:40px}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #8A1C1C;margin-top:8px;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.dual input::-moz-range-track{background:none}
+.dual input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #8A1C1C;cursor:grab}
+.dual input:focus-visible::-webkit-slider-thumb{outline:3px solid #1F3A68;outline-offset:2px}
+.dual input:focus-visible::-moz-range-thumb{outline:3px solid #1F3A68;outline-offset:2px}
+.ticks{position:relative;height:18px;font-variant-numeric:lining-nums tabular-nums;font-size:13px;color:#584E42}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+@media (max-width:640px){.ticks span:nth-child(2),.ticks span:nth-child(4),.ticks span:nth-child(6){display:none}}
 </style>
 <link rel="stylesheet" href="discussion.css">
 </head>
@@ -144,7 +163,7 @@ footer .legal{font-size:15px;line-height:1.5}
 <header class="top"><div class="wrap">
   <a class="brand" href="#">Washington State Waste</a>
   <nav aria-label="Main">
-    <a href="index.html" data-nav="redflags">Red flags</a><a href="climate_awards.html" aria-current="page">Climate awards</a><a href="data-problems.html">About the data</a>
+    <a href="index.html" data-nav="redflags">Vendor payments</a><a href="climate_awards.html" aria-current="page">Climate awards</a><a href="data-problems.html">About the data</a>
   </nav>
 </div></header>
 
@@ -163,14 +182,20 @@ footer .legal{font-size:15px;line-height:1.5}
     <div><h2 id="list-h">All awards</h2><p id="count"></p></div>
     <div class="views" id="views" role="group" aria-label="Show"></div>
     <div class="filters">
-      <label>Search recipient or project<input id="q" type="search" placeholder="Name or words in the description"></label>
+      <label>Search recipient name<input id="q" type="search" placeholder="Recipient name"></label>
       <label>Fiscal year<select id="fy"><option value="">All years</option></select></label>
       <label>Agency that gave the money<select id="ag"><option value="">All agencies</option></select></label>
       <label>Budget line<select id="ap"><option value="">All budget lines</option></select></label>
       <label>CCA account<select id="ac"><option value="">All accounts</option></select></label>
-      <label>Award size<select id="min">
-        <option value="0">Any amount</option><option value="10000">$10,000 or more</option><option value="100000">$100,000 or more</option><option value="1000000">$1 million or more</option><option value="10000000">$10 million or more</option>
-      </select></label>
+      <div class="range" role="group" aria-labelledby="range-l">
+        <div class="rtop"><span id="range-l">Award amount</span><output id="rangeOut" aria-live="polite"></output></div>
+        <div class="dual">
+          <div class="track"></div><div class="fill" id="rangeFill"></div>
+          <input type="range" id="amtLo" min="0" max="1000" step="1" aria-label="Smallest award amount">
+          <input type="range" id="amtHi" min="0" max="1000" step="1" aria-label="Largest award amount">
+        </div>
+        <div class="ticks" aria-hidden="true"><span style="left:0">Any</span><span style="left:16.67%">$10K</span><span style="left:33.33%">$100K</span><span style="left:50%">$1M</span><span style="left:66.67%">$10M</span><span style="left:83.33%">$100M</span><span style="left:100%">No max</span></div>
+      </div>
     </div>
     <div class="mult" id="multbox" hidden><label for="mult">Times the budget line’s median cost per unit of emissions cut</label><input id="mult" type="number" min="2" max="100" step="1"></div>
     <button type="button" class="clear" id="clear" hidden>Clear filters</button>
@@ -232,7 +257,12 @@ footer .legal{font-size:15px;line-height:1.5}
   }
   var NOTCOL = /not\s*collected/i;
   var unk = function (v) { return !v || NOTCOL.test(v); };
-  var DEF_MULT = 5, S = { view: 'all', mult: DEF_MULT, open: null, ask: null, shown: 50 };
+  var DEF_MULT = 5, S = { view: 'all', mult: DEF_MULT, open: null, ask: null, shown: 50, lo: 0, hi: 0 };  // lo 0 = any amount, hi 0 = no max
+  try { var sr = JSON.parse(localStorage.getItem('cca-range') || '{}'); S.lo = +sr.lo || 0; S.hi = +sr.hi || 0; } catch (e) {}
+  // award amount slider: the same log scale as the Red flags page ($1K to $1B); the far left means any amount
+  var LO = 1e3, DEC = 6, STEPS = 1000;
+  function posToVal(p) { var v = LO * Math.pow(10, DEC * p / STEPS), m = Math.pow(10, Math.floor(Math.log10(v)) - 1); return Math.round(v / m) * m; }
+  function valToPos(v) { return Math.max(0, Math.min(STEPS, Math.round(STEPS * Math.log10(Math.max(v, LO) / LO) / DEC))); }
   var BYKEY = {}; R.forEach(function (r) { BYKEY[String(r.id)] = r; });
   try { var sv = +localStorage.getItem('cca-mult'); if (sv >= 2) S.mult = sv; } catch (e) {}
 
@@ -270,15 +300,16 @@ footer .legal{font-size:15px;line-height:1.5}
   var byId = {}; VIEWS.forEach(function (v) { byId[v.id] = v; });
 
   function filtered(ignoreView) {
-    var q = $('q').value.trim().toUpperCase(), fy = $('fy').value, ag = $('ag').value, ap = $('ap').value, ac = $('ac').value, min = +$('min').value;
+    var q = $('q').value.trim().toUpperCase(), fy = $('fy').value, ag = $('ag').value, ap = $('ap').value, ac = $('ac').value;
     var v = byId[S.view];
     return R.filter(function (r) {
       if (fy && r.fy !== fy) return false;
       if (ag && r.ag !== ag) return false;
       if (ap && r.ap !== ap) return false;
       if (ac && r.ac !== ac) return false;
-      if (min && r.amt < min) return false;
-      if (q && (r.rec + ' ' + r.desc).toUpperCase().indexOf(q) < 0) return false;
+      if (S.lo && r.amt < S.lo) return false;
+      if (S.hi && r.amt > S.hi) return false;
+      if (q && String(r.rec || '').toUpperCase().indexOf(q) < 0) return false;  // recipient name only
       return ignoreView || v.test(r);
     });
   }
@@ -363,7 +394,7 @@ footer .legal{font-size:15px;line-height:1.5}
   var ORGRX = /\b(inc|llc|corp|corporation|company|co-?op|cooperative|association|council|chamber|league|foundation|coalition|trust|society|alliance|church|center|fund|institute|partners|action|services|group|network|club)\b/i;
   function isGov(n) { return GOVRX.test(n) && !ORGRX.test(n); }
   function businessHTML(r, key) {
-    if (!r.rec || r.rec === HIDDEN || isGov(r.rec)) return '';
+    if (!r.rec || r.rec === HIDDEN || isGov(r.rec) || /^(not applicable|n\/a|none)$/i.test(r.rec.trim())) return '';
     return '<div class="biz"><h4>State business record <span>(Secretary of State)</span></h4>' +
       '<p>The Secretary of State’s business search shows when this recipient was formed, whether it is still active, its registered agent and the people who run it. The button copies the name and opens the search in a new tab: paste it into “Business Name”. State records don’t always use the registered name, so try a shorter version if nothing comes up. Out-of-state organizations may not be registered in Washington.</p>' +
       '<div class="btns" style="justify-content:flex-start"><button type="button" class="ev-btn" data-sos="' + esc(key) + '">Look up ' + esc(r.rec) + '</button></div>' +
@@ -374,13 +405,12 @@ footer .legal{font-size:15px;line-height:1.5}
     var h = '<article class="panel card' + (SELA === key ? ' sel' : '') + '" data-aid="' + key + '"><div class="crow"><div class="cmain"><span class="tag">' + esc(r.ag || 'Agency not reported') + ' › ' + esc(r.ap || 'Budget line not reported') + '</span><h3>' + esc(who) + '</h3><span class="ag">Fiscal year ' + esc(r.fy || '—') + (r.ac ? ' · ' + esc(r.ac) : '') + (r.ag ? ' · ' + siteLink(r.ag) : '') + '</span>';
     var b = badges(r);
     if (b.length) h += '<div class="badges">' + b.map(function (y) { return '<span class="badge' + (y[1] ? ' warn' : '') + '">' + esc(y[0]) + '</span>'; }).join('') + '</div>';
-    var nc = window.Disc ? Disc.count('award:' + key) : 0;
-    if (nc) h += '<button type="button" class="linkbtn" data-cview="' + key + '">' + nc + ' comment' + (nc > 1 ? 's' : '') + '</button>';
+    if (window.Disc) h += Disc.preview(['award:' + key], key);
     h += '<p class="finding">' + esc(r.desc || (r.rec === HIDDEN ? 'Description withheld for an individual payee.' : 'No project description in the state’s data.')) + '</p></div>';
     h += '<div class="cside"><span class="amt">' + fmt(r.amt) + '</span>' + paidLine(r) + '<div class="btns">';
     if (r.rec && r.rec !== HIDDEN) h += '<a class="web-btn" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + r.rec + '" ' + (r.ap || 'Climate Commitment Act')) + '" target="_blank" rel="noopener" aria-label="Search the web for ' + esc(r.rec) + '">Search web</a>';
     if (r.rec && r.rec !== HIDDEN) h += '<button type="button" class="ev-btn" data-ask="' + esc(key) + '" aria-expanded="' + (S.ask === key) + '">What did we get?</button>';
-    h += '<button type="button" class="ev-btn" data-open="' + key + '" aria-expanded="' + open + '">' + (open ? 'Hide evidence' : 'See evidence') + '</button></div></div></div>';
+    h += '<button type="button" class="ev-btn" data-open="' + key + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
     if (S.ask === key) {
       h += '<div class="ask" role="group" aria-label="Ask an AI about this award"><p>Pick an AI. It opens in a new tab with your own free account. We copy the question for you; if it isn’t filled in, paste it with Ctrl+V.</p><div class="btns" style="justify-content:flex-start">' +
         AIS.map(function (a) { return '<button type="button" class="ev-btn" data-ai="' + a.id + '" data-award="' + esc(key) + '">' + a.name + '</button>'; }).join('') +
@@ -431,7 +461,8 @@ footer .legal{font-size:15px;line-height:1.5}
     $('list-h').textContent = v.name;
     $('about').hidden = !v.about; $('about').innerHTML = v.about ? '<p><strong>How this check works:</strong> ' + v.about + '</p>' : '';
     $('multbox').hidden = S.view !== 'cost';
-    $('clear').hidden = !($('q').value || $('fy').value || $('ag').value || $('ap').value || $('ac').value || +$('min').value);
+    $('clear').hidden = !($('q').value || $('fy').value || $('ag').value || $('ap').value || $('ac').value || S.lo || S.hi);
+    renderRange();
     $('count').textContent = list.length.toLocaleString() + ' award' + (list.length === 1 ? '' : 's') + (S.view === 'cost' ? ', highest cost first' : S.view === 'paid' ? ', biggest gap first' : ', largest first');
     if (!list.length) { $('cards').innerHTML = '<div class="panel empty">' + (S.view === 'paid' && !CBFY.length ? 'Open Checkbook data isn’t loaded. Run <code>python red_flags.py --fetch</code>, then <code>python cca.py</code>.' : 'No awards match these filters.') + '</div>'; $('more').hidden = true; return; }
     $('cards').innerHTML = list.slice(0, S.shown).map(card).join('');
@@ -486,9 +517,32 @@ footer .legal{font-size:15px;line-height:1.5}
   });
   $('more').addEventListener('click', function () { S.shown += 50; render(); });
   $('q').addEventListener('input', function () { S.shown = 50; render(); });
-  ['fy', 'ag', 'ap', 'ac', 'min'].forEach(function (id) { $(id).addEventListener('change', function () { S.shown = 50; render(); }); });
+  ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).addEventListener('change', function () { S.shown = 50; render(); }); });
   $('mult').addEventListener('input', function () { var v = parseFloat(this.value); if (isNaN(v) || v < 2) return; S.mult = Math.min(v, 100); try { localStorage.setItem('cca-mult', S.mult); } catch (e) {} S.shown = 50; render(); });
-  $('clear').addEventListener('click', function () { $('q').value = ''; ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).value = ''; }); $('min').value = '0'; S.shown = 50; render(); });
+  $('clear').addEventListener('click', function () { $('q').value = ''; ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).value = ''; }); S.lo = S.hi = 0; saveRange(); S.shown = 50; render(); });
+  function saveRange() { try { localStorage.setItem('cca-range', JSON.stringify({ lo: S.lo, hi: S.hi })); } catch (e) {} }
+  function renderRange() {
+    var lo = S.lo ? valToPos(S.lo) : 0, hi = S.hi ? valToPos(S.hi) : STEPS;
+    $('amtLo').value = lo; $('amtHi').value = hi;
+    $('amtLo').style.zIndex = lo > STEPS * 0.9 ? 3 : 2;
+    $('amtLo').setAttribute('aria-valuetext', S.lo ? fmt(S.lo) : 'Any amount');
+    $('amtHi').setAttribute('aria-valuetext', S.hi ? fmt(S.hi) : 'No maximum');
+    $('rangeFill').style.left = 'calc(12px + (100% - 24px) * ' + lo / STEPS + ')';
+    $('rangeFill').style.width = 'calc((100% - 24px) * ' + (hi - lo) / STEPS + ')';
+    $('rangeOut').textContent = (S.lo ? fmt(S.lo) : 'Any amount') + ' – ' + (S.hi ? fmt(S.hi) : 'no max');
+  }
+  $('amtLo').addEventListener('input', function () {
+    var p = +this.value, hi = +$('amtHi').value;
+    if (p > hi) { p = hi; this.value = p; }
+    S.lo = p <= 0 ? 0 : posToVal(p); if (S.hi && S.lo > S.hi) S.lo = S.hi;
+    saveRange(); S.shown = 50; render();
+  });
+  $('amtHi').addEventListener('input', function () {
+    var p = +this.value, lo = +$('amtLo').value;
+    if (p < lo) { p = lo; this.value = p; }
+    S.hi = p >= STEPS ? 0 : Math.max(posToVal(p), S.lo);
+    saveRange(); S.shown = 50; render();
+  });
 
   $('meta').textContent = M.records.toLocaleString() + ' awards totaling ' + short(M.total) + ' · Data downloaded ' + M.fetched + ' from the state’s CCA dashboard' +
     (CBFY.length ? ' · Compared with Open Checkbook for fiscal year' + (CBFY.length > 1 ? 's ' : ' ') + CBFY.join(', ') : '') +
