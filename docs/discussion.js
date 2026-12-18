@@ -6,7 +6,7 @@
    agency:<agency>, award:<id>. */
 (function () {
   var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
-  var sb = null, me = null, counts = {}, latest = {}, threads = {}, cur = null, replyTo = null, delId = null, msg = '', onCounts = null;
+  var sb = null, me = null, counts = {}, latest = {}, threads = {}, cur = null, replyTo = null, delId = null, msg = '', onCounts = null, recovering = false;
   try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -126,6 +126,14 @@
     if (!panel || panel.hidden) return;
     title.textContent = cur ? cur.label : 'Pick a record to see its comments';
     if (!sb) { body.innerHTML = '<p class="dnote">Comments couldn’t load. Check your internet connection and reload the page.</p>'; return; }
+    if (recovering) {
+      body.innerHTML = '<div class="dsign"><p class="dnote"><strong>Choose a new password.</strong> You opened a password reset link, so you can set a new one now.</p>' +
+        '<label>New password<input type="password" id="d-newpass" autocomplete="new-password"></label>' +
+        '<label>New password again<input type="password" id="d-newpass2" autocomplete="new-password"></label>' +
+        '<div class="dbtns"><button type="button" class="ev-btn" data-c="setpass">Save new password</button><button type="button" class="cbtn" data-c="cancelreset">Not now</button></div>' +
+        '<p class="dmsg" id="d-msg" aria-live="polite">' + esc(msg) + '</p></div>';
+      return;
+    }
     if (!cur) { body.innerHTML = '<p class="dnote">Open a record’s detail, or click a “Comment” link, and its discussion shows here.</p>'; return; }
     var th = threads[cur.key];
     if (!th) { body.innerHTML = '<p class="dnote">Loading comments…</p>'; fetchThread(cur.key); return; }
@@ -151,7 +159,8 @@
       h += '<div class="dsign"><p class="dnote">Anyone can read comments. Sign in to post.</p>' +
         '<label>Email<input type="email" id="d-email" autocomplete="email"></label><label>Password<input type="password" id="d-pass" autocomplete="current-password"></label>' +
         '<label>Display name <small>(new accounts; shown with your posts, your email never is)</small><input type="text" id="d-name" maxlength="40" autocomplete="nickname"></label>' +
-        '<div class="dbtns"><button type="button" class="ev-btn" data-c="signin">Sign in</button><button type="button" class="ev-btn" data-c="signup">Create account</button></div></div>';
+        '<div class="dbtns"><button type="button" class="ev-btn" data-c="signin">Sign in</button><button type="button" class="ev-btn" data-c="signup">Create account</button></div>' +
+        '<p class="dnote"><button type="button" class="cbtn" data-c="forgot">Forgot your password?</button></p></div>';
     } else {
       h += '<p class="dnote">Signed in as ' + esc((me.user_metadata && me.user_metadata.display_name) || me.email) + ' · <button type="button" class="cbtn" data-c="signout">Sign out</button></p>';
       if (!replyTo) h += composer(false);
@@ -176,6 +185,25 @@
     else if (c === 'reply') { replyTo = b.dataset.id; draw(); var t = document.getElementById('d-text'); if (t) t.focus(); }
     else if (c === 'cancel') { replyTo = null; draw(); }
     else if (c === 'signout') { sb.auth.signOut(); }
+    else if (c === 'forgot') {
+      var fe = val('d-email');
+      if (!fe) { say('Type your email above, then click “Forgot your password?” again.'); var f = document.getElementById('d-email'); if (f) f.focus(); return; }
+      say('Sending…');
+      sb.auth.resetPasswordForEmail(fe, { redirectTo: location.origin + location.pathname }).then(function (r) {
+        say(r.error ? 'Couldn’t send the reset email: ' + r.error.message : 'If an account uses that email, a reset link is on its way. Open the link to choose a new password.');
+      });
+    }
+    else if (c === 'cancelreset') { recovering = false; msg = ''; draw(); }
+    else if (c === 'setpass') {
+      var p1 = val('d-newpass'), p2 = val('d-newpass2');
+      if (p1.length < 6) { say('Use at least 6 characters.'); return; }
+      if (p1 !== p2) { say('The two passwords don’t match.'); return; }
+      say('Saving…');
+      sb.auth.updateUser({ password: p1 }).then(function (r) {
+        if (r.error) { say('Couldn’t save it: ' + r.error.message); return; }
+        recovering = false; msg = 'Your new password is saved, and you’re signed in.'; draw();
+      });
+    }
     else if (c === 'signin' || c === 'signup') {
       var em = val('d-email'), pw = val('d-pass'), dn = val('d-name');
       if (!em || !pw) { say('Enter your email and a password.'); return; }
@@ -210,7 +238,7 @@
       build();
       if (sb) {
         sb.auth.getSession().then(function (r) { me = r.data && r.data.session ? r.data.session.user : null; draw(); });
-        sb.auth.onAuthStateChange(function (ev, s) { var was = me && me.id; me = s ? s.user : null; if ((me && me.id) !== was) { threads = {}; draw(); } });
+        sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'PASSWORD_RECOVERY') { recovering = true; msg = ''; me = s ? s.user : me; show(); return; } var was = me && me.id; me = s ? s.user : null; if ((me && me.id) !== was) { threads = {}; draw(); } });
         loadCounts();
       }
     },

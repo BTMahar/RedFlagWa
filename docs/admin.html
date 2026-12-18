@@ -53,8 +53,18 @@ a{color:#1F5FA8}
       <div><label for="em">Email</label><input type="email" id="em" autocomplete="username" required></div>
       <div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
       <div><button class="pri" type="submit">Sign in</button></div>
+      <div><button type="button" id="forgot">Forgot your password?</button></div>
     </form>
     <div class="msg" id="smsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="reset" hidden>
+    <form id="rform" class="row">
+      <div><label for="np1">New password</label><input type="password" id="np1" autocomplete="new-password" required></div>
+      <div><label for="np2">New password again</label><input type="password" id="np2" autocomplete="new-password" required></div>
+      <div><button class="pri" type="submit">Save new password</button></div>
+    </form>
+    <div class="msg" id="rmsg" role="status" aria-live="polite"></div>
   </section>
 
   <section class="panel" id="who" hidden>
@@ -185,6 +195,26 @@ a{color:#1F5FA8}
     });
   });
   $('signout').addEventListener('click', function () { sb.auth.signOut(); });
+  $('forgot').addEventListener('click', function () {
+    var em = $('em').value.trim();
+    if (!em) { $('smsg').className = 'msg err'; $('smsg').textContent = 'Type your email first, then click “Forgot your password?”.'; $('em').focus(); return; }
+    $('smsg').className = 'msg'; $('smsg').textContent = 'Sending…';
+    sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname }).then(function (r) {
+      $('smsg').className = r.error ? 'msg err' : 'msg ok';
+      $('smsg').textContent = r.error ? 'Couldn’t send the reset email: ' + r.error.message : 'If an account uses that email, a reset link is on its way.';
+    });
+  });
+  $('rform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('np1').value, b = $('np2').value;
+    if (a.length < 6) { $('rmsg').className = 'msg err'; $('rmsg').textContent = 'Use at least 6 characters.'; return; }
+    if (a !== b) { $('rmsg').className = 'msg err'; $('rmsg').textContent = 'The two passwords don’t match.'; return; }
+    sb.auth.updateUser({ password: a }).then(function (r) {
+      if (r.error) { $('rmsg').className = 'msg err'; $('rmsg').textContent = 'Couldn’t save it: ' + r.error.message; return; }
+      $('reset').hidden = true; $('np1').value = $('np2').value = '';
+      $('count').textContent = 'New password saved.';
+    });
+  });
   $('fform').addEventListener('submit', function (e) { e.preventDefault(); load(false); });
   $('show').addEventListener('change', function () { load(false); });
   $('more').addEventListener('click', function () { page++; load(true); });
@@ -202,7 +232,7 @@ a{color:#1F5FA8}
     });
   }
   sb.auth.getSession().then(function (r) { setUser(r.data && r.data.session ? r.data.session.user : null); });
-  sb.auth.onAuthStateChange(function (ev, s) { setUser(s ? s.user : null); });
+  sb.auth.onAuthStateChange(function (ev, s) { if (ev === 'PASSWORD_RECOVERY') { $('reset').hidden = false; $('np1').focus(); } setUser(s ? s.user : null); });
 })();
 </script>
 </body>
