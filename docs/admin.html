@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Discussion admin | Watch WA Spend</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F5EFE2;color:#1E2B3C;font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-size:18px;line-height:1.45}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:30px;margin:0 0 4px}
+.sub{color:#584E42;margin:0 0 18px}
+.panel{background:#fff;border:1px solid #D8CFC2;border-radius:6px;padding:16px 18px;margin-bottom:16px}
+label{font-weight:600}
+input,select,button,textarea{font:inherit}
+input[type=email],input[type=password],input[type=search],select{padding:8px 10px;border:1px solid #B9AE9E;border-radius:4px;background:#fff;min-height:42px}
+button{min-height:42px;padding:0 16px;border-radius:4px;cursor:pointer;font-weight:600;border:1px solid #1F3A68;background:#fff;color:#1F3A68}
+button.pri{background:#1F3A68;color:#fff;border-color:#1F3A68}
+button.danger{border-color:#8A1C1C;color:#8A1C1C}
+button.danger.armed{background:#8A1C1C;color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row > div{display:flex;flex-direction:column;gap:4px}
+.msg{margin-top:10px;font-weight:600}.msg.err{color:#8A1C1C}.msg.ok{color:#2E6B34}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.count{color:#584E42}
+.post{background:#fff;border:1px solid #D8CFC2;border-left:5px solid #1F3A68;border-radius:6px;padding:12px 16px;margin-bottom:12px}
+.post.priv{border-left-color:#8A7D68;background:#FBF8F2}
+.meta{font-size:15px;color:#584E42;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta b{color:#1E2B3C}
+.rec{font-size:15px;margin:4px 0 6px;color:#8A1C1C;word-break:break-word}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:#EFE7D8;color:#584E42}
+.badge.p{background:#584E42;color:#fff}
+.ttl{font-weight:700;margin:2px 0}
+.txt{white-space:pre-wrap;word-break:break-word;margin:4px 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:36px;font-size:15px;padding:0 12px}
+.note{font-size:15px;color:#584E42}
+[hidden]{display:none!important}
+a{color:#1F5FA8}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<main>
+  <h1>Discussion admin</h1>
+  <p class="sub">Every discussion post on the site, newest first, including private ones. Only the site administrator can use this page. <a href="index.html">Back to the site</a></p>
+
+  <section class="panel" id="signin" hidden>
+    <form id="sform" class="row">
+      <div><label for="em">Email</label><input type="email" id="em" autocomplete="username" required></div>
+      <div><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password" required></div>
+      <div><button class="pri" type="submit">Sign in</button></div>
+    </form>
+    <div class="msg" id="smsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" id="who" hidden>
+    <div class="bar"><span id="whotext"></span><button type="button" id="signout">Sign out</button></div>
+    <div class="msg err" id="notadmin" hidden>This account isn’t the site administrator, so it can only see public posts and its own. Run supabase/admin_setup.sql in Supabase with this account’s email, then reload.</div>
+  </section>
+
+  <section id="tools" hidden>
+    <div class="panel">
+      <form id="fform" class="bar">
+        <div class="row">
+          <div><label for="q">Search words, titles, authors or records</label><input type="search" id="q" size="32"></div>
+          <div><label for="show">Show</label>
+            <select id="show"><option value="all">All posts</option><option value="public">Public only</option><option value="private">Private or hidden only</option></select></div>
+          <div><button class="pri" type="submit">Search</button></div>
+        </div>
+        <span class="count" id="count" role="status" aria-live="polite"></span>
+      </form>
+      <p class="note">“Hide from public” makes a post private: only its author still sees it. “Delete” removes it for good, along with any replies under it; click it twice to confirm.</p>
+    </div>
+    <div id="list"></div>
+    <p><button type="button" id="more" hidden>Load more</button></p>
+  </section>
+  <div class="msg err" id="err" role="alert"></div>
+</main>
+<script>
+(function () {
+  var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
+  var $ = function (id) { return document.getElementById(id); };
+  var sb, me = null, admin = false, posts = [], page = 0, PAGE = 100;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fail(m) { $('err').textContent = m || ''; }
+  if (!window.supabase) { fail('Couldn’t load the Supabase library. Check your internet connection and reload.'); return; }
+  sb = window.supabase.createClient(SB_URL, SB_KEY);
+
+  function recLabel(key) {
+    if (!key) return 'No record (old test message)';
+    var i = key.indexOf(':'), t = key.slice(0, i), rest = key.slice(i + 1), p = rest.split('|');
+    if (t === 'vendor') return 'Vendor payments · ' + (p[0] === '*' ? 'all agencies' : p[0]) + ' · ' + (p[1] || '');
+    if (t === 'contract') return 'Contract ' + (p[1] || '') + ' · ' + p[0];
+    if (t === 'agency') return 'Agency · ' + rest;
+    if (t === 'award') return 'Climate award, state record ' + rest;
+    return key;
+  }
+  function when(d) { try { return new Date(d).toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return d; } }
+
+  function draw() {
+    $('list').innerHTML = posts.length ? posts.map(function (m) {
+      return '<article class="post' + (m.is_private ? ' priv' : '') + '" data-id="' + esc(m.id) + '">' +
+        '<div class="meta"><span><b>' + esc(m.author_name || 'Member') + '</b></span><span>' + esc(when(m.created_at)) + '</span>' +
+        '<span>' + (m.parent_id ? 'Reply to post ' + esc(m.parent_id) : 'New topic') + '</span><span>Post ' + esc(m.id) + '</span>' +
+        (m.is_private ? '<span class="badge p">Private or hidden</span>' : '<span class="badge">Public</span>') + '</div>' +
+        '<div class="rec">' + esc(recLabel(m.target_key)) + '</div>' +
+        (m.title ? '<div class="ttl">' + esc(m.title) + '</div>' : '') +
+        '<div class="txt">' + esc(m.content) + '</div>' +
+        '<div class="acts"><button type="button" data-act="priv">' + (m.is_private ? 'Make public again' : 'Hide from public') + '</button>' +
+        '<button type="button" class="danger" data-act="del">Delete</button></div></article>';
+    }).join('') : '<div class="panel">No posts match.</div>';
+  }
+
+  function query() {
+    var q = sb.from('messages').select('id,parent_id,title,content,author_name,created_at,is_private,target_key', { count: 'exact' })
+      .order('created_at', { ascending: false }).range(page * PAGE, page * PAGE + PAGE - 1);
+    var show = $('show').value, words = $('q').value.replace(/[,()%*\\]/g, ' ').trim();
+    if (show === 'public') q = q.eq('is_private', false);
+    if (show === 'private') q = q.eq('is_private', true);
+    if (words) { var w = '%' + words + '%'; q = q.or('content.ilike.' + w + ',title.ilike.' + w + ',author_name.ilike.' + w + ',target_key.ilike.' + w); }
+    return q;
+  }
+  function load(more) {
+    if (!more) { page = 0; posts = []; }
+    fail(''); $('count').textContent = 'Loading…';
+    query().then(function (r) {
+      if (r.error) { fail('Couldn’t load posts: ' + r.error.message); $('count').textContent = ''; return; }
+      posts = posts.concat(r.data || []); draw();
+      var total = r.count == null ? posts.length : r.count;
+      $('count').textContent = 'Showing ' + posts.length.toLocaleString() + ' of ' + total.toLocaleString() + ' post' + (total === 1 ? '' : 's');
+      $('more').hidden = posts.length >= total;
+    });
+  }
+
+  function descendants(ids) {  // the post plus every reply under it, at any depth
+    var all = ids.slice();
+    function step(level) {
+      return sb.from('messages').select('id').in('parent_id', level).then(function (r) {
+        if (r.error) throw r.error;
+        var next = (r.data || []).map(function (x) { return x.id; }).filter(function (id) { return all.indexOf(id) < 0; });
+        all = all.concat(next);
+        return next.length ? step(next) : all;
+      });
+    }
+    return step(ids);
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var art = b.closest('.post'), id = art.dataset.id, m = posts.filter(function (x) { return String(x.id) === id; })[0];
+    if (!m) return;
+    if (b.dataset.act === 'priv') {
+      b.disabled = true;
+      sb.from('messages').update({ is_private: !m.is_private }).eq('id', m.id).select('id,is_private').then(function (r) {
+        b.disabled = false;
+        if (r.error || !r.data || !r.data.length) { fail('Couldn’t change it' + (r.error ? ': ' + r.error.message : '. Is this account the administrator?')); return; }
+        m.is_private = r.data[0].is_private; draw();
+      });
+    } else if (b.dataset.act === 'del') {
+      if (!b.classList.contains('armed')) {
+        b.classList.add('armed'); b.textContent = 'Click again to delete';
+        setTimeout(function () { if (document.body.contains(b)) { b.classList.remove('armed'); b.textContent = 'Delete'; } }, 5000);
+        return;
+      }
+      b.disabled = true;
+      descendants([m.id]).then(function (ids) {
+        return sb.from('messages').delete().in('id', ids).select('id');
+      }).then(function (r) {
+        if (r.error || !r.data || !r.data.length) { b.disabled = false; fail('Couldn’t delete it' + (r.error ? ': ' + r.error.message : '. Is this account the administrator?')); return; }
+        var gone = r.data.map(function (x) { return String(x.id); });
+        posts = posts.filter(function (x) { return gone.indexOf(String(x.id)) < 0; }); draw();
+        $('count').textContent = 'Deleted ' + gone.length + ' post' + (gone.length === 1 ? '' : 's') + '.';
+      }).catch(function (err) { b.disabled = false; fail('Couldn’t delete it: ' + (err && err.message || err)); });
+    }
+  });
+
+  $('sform').addEventListener('submit', function (e) {
+    e.preventDefault(); $('smsg').className = 'msg'; $('smsg').textContent = 'Signing in…';
+    sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value }).then(function (r) {
+      if (r.error) { $('smsg').className = 'msg err'; $('smsg').textContent = r.error.message; } else { $('smsg').textContent = ''; $('pw').value = ''; }
+    });
+  });
+  $('signout').addEventListener('click', function () { sb.auth.signOut(); });
+  $('fform').addEventListener('submit', function (e) { e.preventDefault(); load(false); });
+  $('show').addEventListener('change', function () { load(false); });
+  $('more').addEventListener('click', function () { page++; load(true); });
+
+  function setUser(u) {
+    var was = me && me.id; me = u; if ((me && me.id) === was && was) return;
+    $('signin').hidden = !!me; $('who').hidden = !me; $('tools').hidden = true; posts = []; $('list').innerHTML = '';
+    if (!me) return;
+    $('whotext').textContent = 'Signed in as ' + (me.email || 'member');
+    sb.rpc('is_site_admin').then(function (r) {
+      admin = !r.error && r.data === true;
+      $('notadmin').hidden = admin;
+      if (r.error) fail('Couldn’t check administrator status: ' + r.error.message + ' (has supabase/admin_setup.sql been run?)');
+      if (admin) { $('tools').hidden = false; load(false); }
+    });
+  }
+  sb.auth.getSession().then(function (r) { setUser(r.data && r.data.session ? r.data.session.user : null); });
+  sb.auth.onAuthStateChange(function (ev, s) { setUser(s ? s.user : null); });
+})();
+</script>
+</body>
+</html>
