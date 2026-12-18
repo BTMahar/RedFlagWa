@@ -469,7 +469,7 @@ footer .legal{font-size:15px;line-height:1.5}
   var REQ = {};
 
   // ---- agency website links
-  function siteHref(ag) { return isUrl(SITES[ag]) ? SITES[ag] : 'https://duckduckgo.com/?q=' + encodeURIComponent('"' + ag + '" site:wa.gov'); }
+  function siteHref(ag) { return isUrl(SITES[ag]) ? SITES[ag] : 'https://www.google.com/search?q=' + encodeURIComponent('"' + ag + '" site:wa.gov'); }
   function siteLabel(ag) { return isUrl(SITES[ag]) ? 'Agency website' : 'Find agency website'; }
   function agencyLine(f) {
     if (f.num == 8) {
@@ -660,7 +660,7 @@ footer .legal{font-size:15px;line-height:1.5}
       g.rows.map(function (r) {
         var ds = r.fy && DS[r.fy];
         var src = ds ? '<a href="https://data.wa.gov/d/' + ds + '" target="_blank" rel="noopener">FY' + r.fy + ' data</a>' : '—';
-        if (NONCOMP.test(r.type || '')) src += '<a class="find" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + r.no + '" ' + f.vendor + ' site:wa.gov') + '" target="_blank" rel="noopener">Find filing</a>';
+        if (NONCOMP.test(r.type || '')) src += '<a class="find" href="https://www.google.com/search?q=' + encodeURIComponent('"' + r.no + '" ' + f.vendor + ' site:wa.gov') + '" target="_blank" rel="noopener">Find filing</a>';
         return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, g.agency, r.no) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
@@ -891,7 +891,7 @@ footer .legal{font-size:15px;line-height:1.5}
         (window.Disc ? Disc.preview(recordKeys(f), f.id) : '') +
         '<p class="finding">' + esc(f.finding) + '</p>' + (f.note ? '<p class="cnote">' + esc(f.note) + '</p>' : '') +
         (nc.n ? '<button type="button" class="linkbtn" data-open="' + f.id + '" aria-expanded="' + open + '">' + nc.n + ' contract' + (nc.n > 1 ? 's' : '') + ' on file with ' + nc.ags + ' agenc' + (nc.ags > 1 ? 'ies' : 'y') + '</button>' : '') +
-        '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '" aria-expanded="' + (state.ask === f.id) + '">What did we get?</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
+        '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://www.google.com/search?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '" aria-expanded="' + (state.ask === f.id) + '">What did we get?</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
       if (state.ask === f.id) {
         h += '<div class="ask" role="group" aria-label="Ask an AI about this flag"><p>Pick an AI. It opens in a new tab with your own free account. We copy the question for you; if it isn’t filled in, paste it with Ctrl+V.</p><div class="btns" style="justify-content:flex-start">' +
           AIS.map(function (a) { return '<button type="button" class="ev-btn" data-ai="' + a.id + '" data-flag="' + f.id + '">' + a.name + '</button>'; }).join('') +

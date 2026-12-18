@@ -5,7 +5,7 @@
    and Disc.init({ onCounts }) once. Keys: vendor:<agency>|<name>, contract:<agency>|<no>,
    agency:<agency>, award:<id>. */
 (function () {
-  var SB_URL = 'https://tnwqzjlaekzhoxgzsgdt.supabase.co', SB_KEY = 'sb_publishable_lViUYHv5fR9Diz6zl9PEJg_sgJthiMr';
+  var SB_URL = 'https://dldrffpupapasladvdmp.supabase.co', SB_KEY = 'sb_publishable_6hapj7SIbwgobJ8H6OWCmg_TxiUH6Ov';
   var sb = null, me = null, counts = {}, latest = {}, threads = {}, cur = null, replyTo = null, delId = null, msg = '', onCounts = null, recovering = false;
   try { if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch (e) { sb = null; }
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
