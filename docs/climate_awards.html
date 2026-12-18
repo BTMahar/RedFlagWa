@@ -158,6 +158,7 @@ footer .legal{font-size:15px;line-height:1.5}
 @media (max-width:640px){.ticks span:nth-child(2),.ticks span:nth-child(4),.ticks span:nth-child(6){display:none}}
 .chk{flex-direction:row!important;align-items:center;gap:8px!important;grid-column:1/-1}.chk input{width:20px;height:20px;min-height:0;margin:0}
 .fh{text-decoration:underline dotted #8A7D68;text-underline-offset:3px;cursor:help}.fh:focus{outline:2px solid #1F5FA8;outline-offset:1px}.fh-tip{position:fixed;z-index:2000;display:none;max-width:340px;background:#2B241C;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant:normal;letter-spacing:0;padding:8px 11px;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}.fhnote{margin:0 0 8px;font-size:14px;color:#584E42}
+.ours{font-style:italic;color:#6B6052}
 </style>
 <link rel="stylesheet" href="discussion.css">
 </head>
@@ -240,6 +241,7 @@ footer .legal{font-size:15px;line-height:1.5}
 
 <script src="cca_data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ai_ask.js"></script>
 <script src="feedback.js"></script>
 <script src="field_help.js"></script>
 <script src="discussion.js"></script>
@@ -257,7 +259,7 @@ footer .legal{font-size:15px;line-height:1.5}
   var isUrl = function (u) { return /^https?:\/\//i.test(String(u || '')); };
   function siteLink(ag) {
     if (!ag) return '';
-    var u = isUrl(SITES[ag]) ? SITES[ag] : 'https://duckduckgo.com/?q=' + encodeURIComponent('"' + ag + '" site:wa.gov');
+    var u = isUrl(SITES[ag]) ? SITES[ag] : 'https://www.google.com/search?q=' + encodeURIComponent('"' + ag + '" site:wa.gov');
     return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (isUrl(SITES[ag]) ? 'Agency website' : 'Find agency website') + '</a>';
   }
   var NOTCOL = /not\s*collected/i;
@@ -358,6 +360,7 @@ footer .legal{font-size:15px;line-height:1.5}
     return b;
   }
 
+  var OURS = /^(None|None given|None reported|None on file|None in the state’s data|Not reported|Type not reported|No end date|Blank|\$0 \(no amount\)|No description given)$/;  // our own wording, shown in italics
   function paidLine(r) {
     if (typeof r.cbag === 'number') return '<span class="paid">Paid by this agency in ' + esc(per(r)) + esc(soFar(r)) + ': ' + fmt(r.cbag) + '<br>(Open Checkbook, all fund sources)</span>';
     if (typeof r.cbany === 'number') return '<span class="paid">Paid by any agency in ' + esc(per(r)) + esc(soFar(r)) + ': ' + fmt(r.cbany) + '<br>(Open Checkbook)</span>';
@@ -365,12 +368,6 @@ footer .legal{font-size:15px;line-height:1.5}
   }
 
   // ---- "What did we get?": ask an AI about one award
-  var AIS = [
-    { id: 'claude', name: 'Claude', url: function (q) { return 'https://claude.ai/new?q=' + encodeURIComponent(q); } },
-    { id: 'chatgpt', name: 'ChatGPT', url: function (q) { return 'https://chatgpt.com/?q=' + encodeURIComponent(q); } },
-    { id: 'gemini', name: 'Gemini', url: function () { return 'https://gemini.google.com/app'; } },
-    { id: 'grok', name: 'Grok', url: function (q) { return 'https://grok.com/?q=' + encodeURIComponent(q); } }
-  ];
   var INTRO = 'I’m looking at Washington State spending from the state’s public records. A flag means it’s worth a closer look, not proof of wrongdoing. For the payment below, help me answer: what did the public get for this money?';
   function points(what) {
     return ['What was this vendor or recipient paid to do, based on the ' + what + ' details given?',
@@ -414,41 +411,36 @@ footer .legal{font-size:15px;line-height:1.5}
     if (window.Disc) h += Disc.preview(['award:' + key], key);
     h += '<p class="finding">' + esc(r.desc || (r.rec === HIDDEN ? 'Description withheld for an individual payee.' : 'No project description in the state’s data.')) + '</p></div>';
     h += '<div class="cside"><span class="amt">' + fmt(r.amt) + '</span>' + paidLine(r) + '<div class="btns">';
-    if (r.rec && r.rec !== HIDDEN) h += '<a class="web-btn" href="https://duckduckgo.com/?q=' + encodeURIComponent('"' + r.rec + '" ' + (r.ap || 'Climate Commitment Act')) + '" target="_blank" rel="noopener" aria-label="Search the web for ' + esc(r.rec) + '">Search web</a>';
-    if (r.rec && r.rec !== HIDDEN) h += '<button type="button" class="ev-btn" data-ask="' + esc(key) + '" aria-expanded="' + (S.ask === key) + '">What did we get?</button>';
+    if (r.rec && r.rec !== HIDDEN) h += '<a class="web-btn" href="https://www.google.com/search?q=' + encodeURIComponent('"' + r.rec + '" ' + (r.ap || 'Climate Commitment Act')) + '" target="_blank" rel="noopener" aria-label="Search the web for ' + esc(r.rec) + '">Search web</a>';
+    if (r.rec && r.rec !== HIDDEN) h += '<button type="button" class="ev-btn" data-ask="' + esc(key) + '">Investigate with AI</button>';
     h += '<button type="button" class="ev-btn" data-open="' + key + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
-    if (S.ask === key) {
-      h += '<div class="ask" role="group" aria-label="Ask an AI about this award"><p>Pick an AI. It opens in a new tab with your own free account. We copy the question for you; if it isn’t filled in, paste it with Ctrl+V.</p><div class="btns" style="justify-content:flex-start">' +
-        AIS.map(function (a) { return '<button type="button" class="ev-btn" data-ai="' + a.id + '" data-award="' + esc(key) + '">' + a.name + '</button>'; }).join('') +
-        '</div><p class="ask-note" aria-live="polite"></p></div>';
-    }
     if (open) {
       var inCb = typeof r.cbany === 'number', gk = gkey(r);
       var cbFacts;
-      if (r.rec === HIDDEN) cbFacts = [['Open Checkbook', 'Not compared for individual payees']];
-      else if (!inCb) cbFacts = [['Open Checkbook', (/-/.test(r.fy) ? 'The ' + r.fy + ' budget period' : 'Fiscal year ' + (r.fy || '—')) + ' isn’t in the Checkbook data loaded here']];
+      if (r.rec === HIDDEN) cbFacts = [['Open Checkbook', 'Not compared for individual payees', 1]];
+      else if (!inCb) cbFacts = [['Open Checkbook', (/-/.test(r.fy) ? 'The ' + r.fy + ' budget period' : 'Fiscal year ' + (r.fy || '—')) + ' isn’t in the Checkbook data loaded here', 1]];
       else {
         cbFacts = [
-          ['Paid by this agency, ' + per(r) + soFar(r) + ' (all funds)', typeof r.cbag === 'number' ? fmt(r.cbag) : 'Agency not matched to Checkbook'],
+          ['Paid by this agency, ' + per(r) + soFar(r) + ' (all funds)', typeof r.cbag === 'number' ? fmt(r.cbag) : 'Agency not matched to Checkbook', typeof r.cbag !== 'number'],
           ['Paid by any agency, ' + per(r) + soFar(r) + ' (all funds)', fmt(r.cbany)],
           ['This agency’s CCA awards to them, ' + per(r), GRP[gk] ? fmt(GRP[gk]) + ' (' + GRPN[gk] + ' award' + (GRPN[gk] > 1 ? 's' : '') + ')' : fmt(r.amt)],
-          ['Name found in Checkbook', r.cbname ? 'Yes' : 'No, so a payment under another spelling won’t show']
+          ['Name found in Checkbook', r.cbname ? 'Yes' : 'No, so a payment under another spelling won’t show', 1]
         ];
-        if (r.cbpart) cbFacts.push(['Still in progress', 'Payments for this ' + (/-/.test(r.fy) ? 'budget period' : 'fiscal year') + ' are still coming in, so it isn’t checked for “paid less than awarded” yet']);
+        if (r.cbpart) cbFacts.push(['Still in progress', 'Payments for this ' + (/-/.test(r.fy) ? 'budget period' : 'fiscal year') + ' are still coming in, so it isn’t checked for “paid less than awarded” yet', 1]);
       }
       var f = [['Fiscal year', r.fy], ['Agency that gave the money', r.ag], ['Budget line', r.ap], ['CCA account', r.ac], ['Amount', fmt(r.amt)]].concat(cbFacts).concat([
         ['Emissions cut reported', r.ghg > 0 ? num(r.ghg) : 'None reported'],
         ['Dollars per unit of emissions cut', r.ghg > 0 && r.amt > 0 ? fmt(r.amt / r.ghg) : '—'],
         ['Budget line median', CNT[r.ap] ? fmt(MED[r.ap]) + ' (' + CNT[r.ap] + ' awards)' : '—'],
         ['Climate resilience', r.cr || 'Blank'], ['Future emissions', r.fg || 'Blank'], ['Energy affordability', r.ea || 'Blank'],
-        ['Overburdened communities', (r.ocb || 'Blank') + (r.ocba ? ', ' + fmt(r.ocba) : '')], ['How they benefit', r.ocbb || 'Blank'],
-        ['Tribal support', (r.tr || 'Blank') + (r.tra ? ', ' + fmt(r.tra) : '')], ['Tags', r.tags || '—'], ['State record number', r.id]]);
+        ['Overburdened communities', (r.ocb || 'Blank') + (r.ocba ? ', ' + fmt(r.ocba) : ''), !r.ocb], ['How they benefit', r.ocbb || 'Blank'],
+        ['Tribal support', (r.tr || 'Blank') + (r.tra ? ', ' + fmt(r.tra) : ''), !r.tr], ['Tags', r.tags || '—'], ['State record number', r.id]]);
       var why = [];
       if (!(r.ghg > 0)) why.push('many CCA programs, such as planning, engagement, resilience, health and Tribal capacity grants, aren’t designed to cut emissions directly');
       if (x >= S.mult) why.push('benefits estimated over a shorter period than similar projects, an early-stage or pilot project, or a data entry error');
       if (unk(r.cr) && unk(r.fg) && unk(r.ea)) why.push('the agency wasn’t required to report these benefits for this program');
       if (underpaid(r)) why.push('the recipient is spelled differently in Open Checkbook, the money was paid through another organization or another agency, payments landed in a different fiscal year, or the reported amount includes the agency’s own costs');
-      h += '<div class="ev"><p class="fhnote">Point at a dotted-underlined field name to see what it means.</p><div class="facts">' + f.map(function (y) { return '<div class="fact"><span>' + esc(y[0]) + '</span><span>' + esc(y[1]) + '</span></div>'; }).join('') + '</div>' + businessHTML(r, key) +
+      h += '<div class="ev"><p class="fhnote">Point at a dotted-underlined field name to see what it means.</p><div class="facts">' + f.map(function (y) { return '<div class="fact"><span>' + esc(y[0]) + '</span><span' + (y[2] || OURS.test(String(y[1])) ? ' class="ours"' : '') + '>' + esc(y[1]) + '</span></div>'; }).join('') + '</div>' + businessHTML(r, key) +
         (why.length ? '<p class="why"><strong>Possible ordinary explanations:</strong> ' + why.join('; ') + '.</p>' : '') +
         '<div class="links">' + (r.ag ? siteLink(r.ag) : '') + '<a href="' + esc(M.dashboard) + '" target="_blank" rel="noopener">State CCA dashboard</a><a href="' + esc(M.report) + '" target="_blank" rel="noopener">Ecology report (field definitions)</a><a href="https://fiscal.wa.gov/Spending/Checkbook" target="_blank" rel="noopener">Payments in Open Checkbook</a></div></div>';
     }
@@ -496,15 +488,6 @@ footer .legal{font-size:15px;line-height:1.5}
     if (cv) { selectAward(cv.dataset.cview, true); return; }
     var art = e.target.closest('article[data-aid]');
     if (art && !e.target.closest('a,button,input,select,textarea,summary,label')) { selectAward(art.dataset.aid, false); return; }
-    var ai = e.target.closest('[data-ai]');
-    if (ai) {
-      var q = question(BYKEY[ai.dataset.award]), a = AIS.filter(function (x) { return x.id === ai.dataset.ai; })[0];
-      var note = ai.closest('.ask').querySelector('.ask-note');
-      try { navigator.clipboard.writeText(q).then(function () { note.textContent = 'Question copied. If ' + a.name + ' opens empty, paste it with Ctrl+V (Cmd+V on a Mac).'; }, function () { note.textContent = 'Couldn’t copy the question automatically.'; }); } catch (err) { note.textContent = 'Couldn’t copy the question automatically.'; }
-      ai.classList.add('used');
-      window.open(a.url(q), '_blank', 'noopener');
-      return;
-    }
     var sos = e.target.closest('[data-sos]');
     if (sos) {
       var sr = BYKEY[sos.dataset.sos], sn = sos.closest('.biz').querySelector('.sos-note');
@@ -513,7 +496,7 @@ footer .legal{font-size:15px;line-height:1.5}
       return;
     }
     var ask = e.target.closest('[data-ask]');
-    if (ask) { S.ask = S.ask === ask.dataset.ask ? null : ask.dataset.ask; render(); return; }
+    if (ask) { if (window.AIAsk) AIAsk.ask(ask, question(BYKEY[ask.dataset.ask])); return; }
     var b = e.target.closest('[data-open]'); if (!b) return;
     // Opening one card closes any other, and the list is redrawn; keep the clicked card where it was on screen.
     var id = b.dataset.open, top = b.getBoundingClientRect().top;

@@ -247,6 +247,19 @@ h1{font-size:50px}.lede{font-size:20px;margin-top:8px}.meta{margin-top:8px;font-
 footer .legal{font-size:15px;line-height:1.5}
 @media (max-width:640px){.facts{grid-template-columns:1fr 1fr}.fact.wide{grid-column:1/-1}}
 .fh{text-decoration:underline dotted #8A7D68;text-underline-offset:3px;cursor:help}.fh:focus{outline:2px solid #1F5FA8;outline-offset:1px}.fh-tip{position:fixed;z-index:2000;display:none;max-width:340px;background:#2B241C;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant:normal;letter-spacing:0;padding:8px 11px;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}.fhnote{margin:0 0 8px;font-size:14px;color:#584E42}
+/* heading row: title on the left; the data notice and the how-to guide in one small block on the right */
+.headrow{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 28px}
+.headmain{flex:1 1 560px;min-width:0}
+.headside{flex:0 1 430px;display:flex;flex-direction:column;gap:8px;position:relative}
+.headside .notice{margin:0;max-width:none;padding:10px 14px;font-size:16px;gap:12px;border-width:1px}
+.headside .notice svg{width:24px;height:24px}
+.headside .guide{margin:0;max-width:none;padding:6px 14px}
+.headside .guide summary{font-size:18px;min-height:32px}
+.headside .guide[open] summary{margin-bottom:0}
+.headside .guidebody{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:min(760px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;border:1px solid #D8CFC2;border-top:4px solid #1F3A68;border-radius:8px;box-shadow:0 12px 32px rgba(40,30,20,.22);padding:14px 20px}
+@media (max-width:900px){.headside{flex-basis:100%}.headside .guidebody{position:static;width:auto;max-height:none;box-shadow:none;border:0;padding:8px 0 0}}
+/* our own wording in a data field (not the state's): italic, grey */
+.ours{font-style:italic;color:#6B6052}
 </style>
 <link rel="stylesheet" href="discussion.css">
 </head>
@@ -259,31 +272,37 @@ footer .legal{font-size:15px;line-height:1.5}
 </div></header>
 
 <main class="wrap">
-  <section>
+  <section class="headrow">
+    <div class="headmain">
     <div class="titletip">
     <h1 tabindex="0" aria-describedby="lede">Vendor payments with contracts and red flags</h1>
     <p class="lede" id="lede" role="tooltip">State payments to vendors, with the contracts behind them. Some are flagged as <strong>worth a closer look</strong>. A flag isn't proof of wrongdoing. Most flagged items turn out to have ordinary explanations, so each one shows its evidence and links back to the state's own records.</p>
     </div>
     <p class="meta" id="meta"></p>
+    </div>
+    <div class="headside">
     <a class="notice" href="data-problems.html">
       <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A1C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-      <span><strong>The state doesn’t publish the keys that connect its own records.</strong> That affects every flag on this page. <u>Click here for an explanation of problems with the public data.</u></span>
+      <span><strong>The state doesn’t publish the keys that connect its own records.</strong> That affects every flag here. <u>Read why</u></span>
     </a>
     <details class="panel guide" id="guide">
       <summary>New here? How to use this page</summary>
+      <div class="guidebody">
       <ol>
         <li><strong>Pick a type of red flag.</strong> The menu on the left (at the top on a phone) lists the types of red flags in groups. The number beside each one is how many it finds with your current settings. “All flags” shows every type together.</li>
         <li><strong>Narrow the list with the filters.</strong> Search for a vendor by name, or pick an agency, a spending category, a vendor kind or how the work was bought, or show only records with comments. To see every vendor an agency paid, flagged or not, pick “All vendors, flagged or not” just under “All flags” in the menu; the dollar range and filters work there too.</li>
         <li><strong>Change the cut-offs if you like.</strong> The dollar range slider applies to the big number on each card. Some checks also have their own setting beside the slider, such as grace months or the number of amendments. Your settings stay in this browser until you click “Reset cut-offs”.</li>
         <li><strong>Read a card.</strong> Each card names the check, the vendor (or agency) and what was found. Labels such as “Business (Inc, LLC, Corp…)” are guessed from the vendor’s name.</li>
         <li><strong>Click “See detail”.</strong> You’ll see the facts behind the flag, which agencies paid the vendor, the contracts on file (the rows the flag is about are highlighted), some ordinary reasons the flag could appear, and links to the state’s own records. A “No description given” label means the agency left the contract’s description blank.</li>
-        <li><strong>Ask “What did we get?”</strong> This opens an AI assistant of your choice in a new tab with a ready-made question about what the public got for the money. The question is also copied, so you can paste it if the assistant opens empty. AI answers can be wrong, so check them against the records.</li>
+        <li><strong>Click “Investigate with AI”.</strong> It’s on each card, on each contract in “Contracts on file” and on each agency in “Who paid”. It opens an AI assistant in a new tab with a ready-made question about what the public got for the money. Pick your AI once with “Your AI” at the top of the page (change it any time), or leave it on “Ask me each time”. The question is also copied, so you can paste it if the assistant opens empty. AI answers can be wrong, so check them against the records.</li>
         <li><strong>Check who the vendor is.</strong> In the evidence, “State business record” copies the vendor’s name and opens the Secretary of State’s business search, where you can see when the business was formed, whether it’s active and who runs it.</li>
         <li><strong>Join the discussion.</strong> Click “Show discussion” at the bottom right to open the discussion box. It shows the comments for the record you picked: open a card’s detail or click the card, and the box switches to it. Each contract in “Contracts on file” has its own “Comment” link. The box stays put while you scroll. Drag its dark title bar to move it anywhere on the screen (double-click the bar to send it back to the corner), drag the striped corner at the bottom right to resize it, click “Bigger” for more room, or “Hide” to put it away. It remembers where you left it. Anyone can read comments; to post, create a free account with an email, a password and a display name (your email is never shown). You can add a title to a new post, reply to others, delete your own posts, and tick “Private” for a note only you can see. Cards with comments show how many, and the “Only records with comments” filter lists just those. Please stick to what the records show: ask questions, don’t accuse.</li>
         <li><strong>Get the full contract.</strong> At the bottom of the evidence is a ready-made public records request to the agency’s records officer. It opens in your own email program, and nothing is sent until you send it.</li>
       </ol>
       <p>A flag means something is worth a closer look. It isn’t proof of fraud or waste, and most flags have ordinary explanations. Found a mistake? <a href="#" data-feedback>Tell us</a> and we’ll check it against the state’s records.</p>
+      </div>
     </details>
+    </div>
   </section>
 
   <div class="layout">
@@ -400,6 +419,12 @@ footer .legal{font-size:15px;line-height:1.5}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ai_ask.js"></script>
+<script>/* close the how-to guide when clicking elsewhere or pressing Escape */
+(function () { var g = document.getElementById('guide'); if (!g) return;
+  document.addEventListener('click', function (e) { if (g.open && !g.contains(e.target)) g.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && g.open) { g.open = false; g.querySelector('summary').focus(); } });
+})();</script>
 <script src="feedback.js"></script>
 <script src="field_help.js"></script>
 <script src="discussion.js"></script>
@@ -652,6 +677,8 @@ footer .legal{font-size:15px;line-height:1.5}
   }
 
   function endText(e) { return e === 'open' ? 'No end date' : (e || '—'); }
+  var OURS = /^(None|None given|None reported|None on file|None in the state’s data|Not reported|Type not reported|No end date|Blank|\$0 \(no amount\)|No description given)$/;  // our own wording, shown in italics
+  function cell(t) { t = String(t == null ? '' : t); return OURS.test(t) ? '<span class="ours">' + esc(t) + '</span>' : esc(t); }
   function groupTable(f, g, showHead) {
     var hits = (f.row.contracts || []).map(String).concat((f.row.items || []).map(function (x) { return String(x.no); }));
     var h = showHead ? '<p class="ghd">' + esc(g.agency) + ' <span>· ' + g.n + ' contract' + (g.n > 1 ? 's' : '') + ', ' + fmt(g.total) + ' total · <a href="' + esc(siteHref(g.agency)) + '" target="_blank" rel="noopener">' + siteLabel(g.agency) + '</a></span></p>' : '';
@@ -661,7 +688,7 @@ footer .legal{font-size:15px;line-height:1.5}
         var ds = r.fy && DS[r.fy];
         var src = ds ? '<a href="https://data.wa.gov/d/' + ds + '" target="_blank" rel="noopener">FY' + r.fy + ' data</a>' : '—';
         if (NONCOMP.test(r.type || '')) src += '<a class="find" href="https://www.google.com/search?q=' + encodeURIComponent('"' + r.no + '" ' + f.vendor + ' site:wa.gov') + '" target="_blank" rel="noopener">Find filing</a>';
-        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, g.agency, r.no) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + esc(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + esc(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
+        return '<tr' + (hits.indexOf(String(r.no)) >= 0 ? ' class="hit"' : '') + '><td class="d">' + esc(r.no) + '<br>' + cmtBtn(f, g.agency, r.no) + '<br>' + aiBtn('c', f, g.agency, r.no) + '</td><td class="d">' + esc(r.start || '—') + '</td><td class="d">' + cell(endText(r.end)) + '</td><td class="num">' + fmt(r.cost) + '</td><td>' + cell(r.type || 'Not reported') + '</td><td class="p">' + esc(r.purpose || '—') + ('desc' in r ? (r.desc ? '<br>' + esc(r.desc) : (r.cost >= S.big ? ' <span class="badge">No description given</span>' : '')) : '') + '</td><td>' + src + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return h;
   }
@@ -760,8 +787,8 @@ footer .legal{font-size:15px;line-height:1.5}
     return '<div class="contracts"><h4>Who paid <span>(Open Checkbook, since July 2025)</span></h4><div class="tscroll"><table class="ct"><thead><tr><th scope="col">Agency</th><th scope="col" style="text-align:right">Amount paid</th><th scope="col">Main category</th><th scope="col">Contracts on file with this agency</th></tr></thead><tbody>' +
       rows.map(function (x) {
         var n = v[x[0]] ? v[x[0]].n : 0;
-        return '<tr><td>' + esc(x[0]) + '</td><td class="num">' + fmt(x[1]) + '</td><td>' + (x[2] ? esc(x[2]) + ' (' + Math.round(x[3] * 100) + '%)' : '—') + '</td><td>' +
-          (n || 'None on file' + (GRANT.test(x[2]) ? '<span class="gnote">Likely a grant; grants often aren’t in the Agency Contracts data.</span>' : '')) + '</td></tr>';
+        return '<tr><td>' + esc(x[0]) + '<br>' + aiBtn('a', f, x[0]) + '</td><td class="num">' + fmt(x[1]) + '</td><td>' + (x[2] ? esc(x[2]) + ' (' + Math.round(x[3] * 100) + '%)' : '—') + '</td><td>' +
+          (n || cell('None on file') + (GRANT.test(x[2]) ? '<span class="gnote">Likely a grant; grants often aren’t in the Agency Contracts data.</span>' : '')) + '</td></tr>';
       }).join('') + '</tbody></table></div></div>';
   }
   function contractsHTML(f) {
@@ -795,7 +822,7 @@ footer .legal{font-size:15px;line-height:1.5}
       var anyOv = r.per.some(function (x) { return x[5]; });
       var diff = function (d) { return d > 0 ? '+' + fmt(d) : d < 0 ? '−' + fmt(-d) : '$0'; };
       return '<div class="contracts"><h4>Each contract’s dates and what was paid during them <span>(contract-type payments since July 2025)</span></h4><div class="tscroll"><table class="ct"><thead><tr><th scope="col">Contract</th><th scope="col">Start</th><th scope="col">End</th><th scope="col" style="text-align:right">Value</th><th scope="col" style="text-align:right">Paid during its dates</th><th scope="col" style="text-align:right">Paid minus value</th><th scope="col">Overlaps</th></tr></thead><tbody>' +
-        r.per.map(function (x) { return '<tr' + (x[3] && x[4] > x[3] ? ' class="hit"' : '') + '><td class="d">' + esc(x[0]) + '</td><td class="d">' + esc(x[1] || '—') + '</td><td class="d">' + esc(endText(x[2])) + '</td><td class="num">' + (x[3] ? fmt(x[3]) : '$0 (no amount)') + '</td><td class="num">' + fmt(x[4]) + '</td><td class="num">' + (x[3] ? diff(x[4] - x[3]) : '—') + '</td><td>' + (x[5] ? x[5] + ' other' + (x[5] > 1 ? 's' : '') : 'None') + '</td></tr>'; }).join('') +
+        r.per.map(function (x) { return '<tr' + (x[3] && x[4] > x[3] ? ' class="hit"' : '') + '><td class="d">' + esc(x[0]) + '</td><td class="d">' + esc(x[1] || '—') + '</td><td class="d">' + cell(endText(x[2])) + '</td><td class="num">' + (x[3] ? fmt(x[3]) : cell('$0 (no amount)')) + '</td><td class="num">' + fmt(x[4]) + '</td><td class="num">' + (x[3] ? diff(x[4] - x[3]) : '—') + '</td><td>' + (x[5] ? x[5] + ' other' + (x[5] > 1 ? 's' : '') : cell('None')) + '</td></tr>'; }).join('') +
         '</tbody></table></div>' +
         (anyOv ? '<p class="cnote">Some of these contracts were active at the same time. Open Checkbook doesn’t record contract numbers, so payments in those months can’t be split between them and count under each overlapping contract.</p>' : '') +
         '<p class="cnote">Only contracts active since July 2025 are listed, newest first. Highlighted rows were paid more during their own dates than their reported value. A $0 value often means the contract has no maximum (fee for service) or isn’t a spending contract.</p></div>';
@@ -891,14 +918,9 @@ footer .legal{font-size:15px;line-height:1.5}
         (window.Disc ? Disc.preview(recordKeys(f), f.id) : '') +
         '<p class="finding">' + esc(f.finding) + '</p>' + (f.note ? '<p class="cnote">' + esc(f.note) + '</p>' : '') +
         (nc.n ? '<button type="button" class="linkbtn" data-open="' + f.id + '" aria-expanded="' + open + '">' + nc.n + ' contract' + (nc.n > 1 ? 's' : '') + ' on file with ' + nc.ags + ' agenc' + (nc.ags > 1 ? 'ies' : 'y') + '</button>' : '') +
-        '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://www.google.com/search?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '" aria-expanded="' + (state.ask === f.id) + '">What did we get?</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
-      if (state.ask === f.id) {
-        h += '<div class="ask" role="group" aria-label="Ask an AI about this flag"><p>Pick an AI. It opens in a new tab with your own free account. We copy the question for you; if it isn’t filled in, paste it with Ctrl+V.</p><div class="btns" style="justify-content:flex-start">' +
-          AIS.map(function (a) { return '<button type="button" class="ev-btn" data-ai="' + a.id + '" data-flag="' + f.id + '">' + a.name + '</button>'; }).join('') +
-          '</div><p class="ask-note" id="note-' + f.id + '" aria-live="polite"></p></div>';
-      }
+        '</div><div class="cside"><span class="amt">' + fmt(f.amount) + '</span><div class="btns">' + (AGENCY_WIDE[f.num] ? '' : '<a class="web-btn" href="https://www.google.com/search?q=' + encodeURIComponent('"' + f.vendor + '" Washington') + '" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for ' + esc(f.vendor) + '</a>') + '<button type="button" class="ev-btn" data-ask="' + f.id + '">Investigate with AI</button>' + '<button type="button" class="ev-btn" data-open="' + f.id + '" aria-expanded="' + open + '">' + (open ? 'Hide detail' : 'See detail') + '</button></div></div></div>';
       if (open) {
-        h += '<div class="ev"><h4>Evidence</h4><p class="fhnote">Point at a dotted-underlined field name to see what it means.</p><div class="facts">' + allFacts(f).map(function (x) { return '<div class="fact' + (String(x[1]).length > 40 ? ' wide' : '') + '"><span>' + esc(x[0]) + '</span><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>' + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + (ck.why ? '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p>' : '') + '<div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
+        h += '<div class="ev"><h4>Evidence</h4><p class="fhnote">Point at a dotted-underlined field name to see what it means.</p><div class="facts">' + allFacts(f).map(function (x) { return '<div class="fact' + (String(x[1]).length > 40 ? ' wide' : '') + '"><span>' + esc(x[0]) + '</span><span>' + cell(x[1]) + '</span></div>'; }).join('') + '</div>' + extraHTML(f) + whoPaidHTML(f) + monthlyHTML(f) + contractsHTML(f) + businessHTML(f) + (ck.why ? '<p class="why"><strong>Possible ordinary explanations:</strong> ' + ck.why + '</p>' : '') + '<div class="links">' + f.links.map(function (l) { return '<a href="' + l[0] + '" target="_blank" rel="noopener">' + l[1] + '</a>'; }).join('') + '</div>' + recordsHTML(f) + '</div>';
       }
       return h + '</article>';
     }).join('');
@@ -948,25 +970,52 @@ footer .legal{font-size:15px;line-height:1.5}
     return false;
   }
   if (window.Disc) Disc.init({ onCounts: function () { renderList(); } });
-  var AIS = [
-    { id: 'claude', name: 'Claude', url: function (q) { return 'https://claude.ai/new?q=' + encodeURIComponent(q); } },
-    { id: 'chatgpt', name: 'ChatGPT', url: function (q) { return 'https://chatgpt.com/?q=' + encodeURIComponent(q); } },
-    { id: 'gemini', name: 'Gemini', url: function () { return 'https://gemini.google.com/app'; } },
-    { id: 'grok', name: 'Grok', url: function (q) { return 'https://grok.com/?q=' + encodeURIComponent(q); } }
-  ];
   var BYID = {};
   var INTRO = 'I’m looking at Washington State spending from the state’s public records. A flag means it’s worth a closer look, not proof of wrongdoing. For the payment below, help me answer: what did the public get for this money?';
-  function points(what) {
+  function points(what, flag) {
     return ['What was this vendor or recipient paid to do, based on the ' + what + ' details given?',
       'What results, products or services should this money have produced?',
       'Where could I check whether that was delivered? For example, agency reports, State Auditor reports, project pages or news coverage.',
-      'What ordinary reasons could explain the flag?',
-      'What records could I request to find out more?'].map(function (p, i) { return (i + 1) + '. ' + p; }).join('\n');
+      flag ? 'What ordinary reasons could explain the flag?' : 'Does anything here look unusual or worth a closer look, and what ordinary reasons could explain it?',
+      'What records could I request to find out more?'].filter(Boolean).map(function (p, i) { return (i + 1) + '. ' + p; }).join('\n');
+  }
+  var INTRO2 = 'I’m looking at Washington State spending from the state’s public records (Open Checkbook payments and the Agency Contracts data on data.wa.gov). Help me answer: what did the public get for this money?';
+  // ---- "Investigate with AI" for one contract ('c') or one paying agency ('a')
+  function aiBtn(kind, f, ag, no) {
+    return '<button type="button" class="ai-btn-sm" data-aik="' + kind + '" data-f="' + f.id + '" data-ag="' + esc(ag) + '"' + (no != null ? ' data-no="' + esc(no) + '"' : '') + ' aria-label="Investigate ' + esc(kind === 'c' ? 'contract ' + no : ag + ' payments') + ' with AI">Investigate with AI</button>';
+  }
+  function monthsLine(f, ag) {
+    var m = D.monthly && f.row && D.monthly[f.row.vk] && D.monthly[f.row.vk][ag];
+    if (!m) return '';
+    var st = ymIdx(m[0]), out = [];
+    m[1].forEach(function (x, i) { if (x) { var k = st + i; out.push(Math.floor(k / 12) + '-' + ('0' + (k % 12 + 1)).slice(-2) + ' ' + fmt(x)); } });
+    return out.length ? 'Paid by month (Open Checkbook): ' + out.join('; ') + '\n' : '';
+  }
+  function paidBy(f, ag) {
+    var ba = D.by_agency && f.row && D.by_agency[f.row.vk], hit = ba && ba.filter(function (x) { return x[0] === ag; })[0];
+    return hit ? 'Paid by ' + ag + ' since July 2025 (Open Checkbook, all funds): ' + fmt(hit[1]) + (hit[2] ? ', mostly ' + hit[2] + ' (' + Math.round(hit[3] * 100) + '%)' : '') + '\n' : 'Open Checkbook shows no payments from ' + ag + ' to this vendor since July 2025.\n';
+  }
+  function conLine(r, ag) { return r.no + ' (' + ag + ', ' + (r.start || '?') + ' to ' + endText(r.end) + ', ' + fmt(r.cost) + ', ' + (r.type || 'type not reported') + (r.purpose ? ', ' + r.purpose : '') + (r.desc ? ', ' + r.desc : '') + ')'; }
+  function contractQuestion(f, ag, no) {
+    var g = (CT[f.row.vk] || {})[ag] || { rows: [] }, r = g.rows.filter(function (x) { return String(x.no) === String(no); })[0] || { no: no };
+    return INTRO2 + ' This is about one contract.\n\n' + points('contract', false) + '\n\n' +
+      'Vendor: ' + f.vendor + '\nAgency: ' + ag + '\n' +
+      'Contract number: ' + r.no + '\nStart: ' + (r.start || 'not reported') + '\nEnd: ' + endText(r.end) + '\nReported value: ' + fmt(r.cost || 0) + '\n' +
+      'How bought: ' + (r.type || 'not reported') + '\nPurpose: ' + (r.purpose || 'not given') + '\nDescription: ' + (r.desc || 'none given') + '\n' +
+      (r.fy ? 'From the FY' + r.fy + ' Agency Contracts data' + (DS[r.fy] ? ' (https://data.wa.gov/d/' + DS[r.fy] + ')' : '') + '\n' : '') +
+      paidBy(f, ag) + monthsLine(f, ag) +
+      'Note: Open Checkbook doesn’t record contract numbers, so payments can’t be tied to one contract for sure.';
+  }
+  function agencyQuestion(f, ag) {
+    var g = (CT[f.row.vk] || {})[ag];
+    return INTRO2 + ' This is about one agency’s payments to one vendor.\n\n' + points('payment and contract', false) + '\n\n' +
+      'Vendor: ' + f.vendor + '\nAgency: ' + ag + '\n' + paidBy(f, ag) + monthsLine(f, ag) +
+      (g && g.rows && g.rows.length ? 'Contracts on file with this agency (' + g.n + ', fiscal years 2019–2026): ' + g.rows.slice(0, 10).map(function (r) { return conLine(r, ag); }).join('; ') + '\n' : 'No contracts on file between this agency and this vendor (fiscal years 2019–2026). It may be a grant or filed under another spelling.\n');
   }
   function question(f) {
     var ck = CHECKS[f.num], cons = [];
     contractGroups(f).own.forEach(function (g) { g.rows.forEach(function (r) { if (cons.length < 5) cons.push(r.no + ' (' + g.agency + ', ' + (r.start || '?') + ' to ' + endText(r.end) + ', ' + fmt(r.cost) + ', ' + (r.type || 'type not reported') + (r.purpose ? ', ' + r.purpose : '') + ')'); }); });
-    return INTRO + '\n\n' + points('contract') + '\n\n' +
+    return INTRO + '\n\n' + points('contract', true) + '\n\n' +
       'Check: ' + ck.name + '\nHow the check works: ' + ck.about + '\n' +
       (AGENCY_WIDE[f.num] ? 'Agency: ' + f.vendor : 'Vendor: ' + f.vendor + '\nAgency: ' + f.agencyLabel) + '\n' +
       'Finding: ' + f.finding + '\n' + (f.note ? 'Note: ' + f.note + '\n' : '') +
@@ -1038,13 +1087,10 @@ footer .legal{font-size:15px;line-height:1.5}
       try { navigator.clipboard.writeText(REQ[rid]).then(function () { out.textContent = 'Request copied. Paste it into an email or the agency’s request form.'; }, function () { out.textContent = 'Couldn’t copy the text automatically.'; }); } catch (err) { out.textContent = 'Couldn’t copy the text automatically.'; }
       return;
     }
-    var ai = e.target.closest('[data-ai]');
-    if (ai) {
-      var f = BYID[ai.dataset.flag], q = question(f), a = AIS.filter(function (x) { return x.id === ai.dataset.ai; })[0];
-      var note = document.getElementById('note-' + f.id);
-      try { navigator.clipboard.writeText(q).then(function () { note.textContent = 'Question copied. If ' + a.name + ' opens empty, paste it with Ctrl+V (Cmd+V on a Mac).'; }, function () { note.textContent = 'Couldn’t copy the question automatically.'; }); } catch (err) { note.textContent = 'Couldn’t copy the question automatically.'; }
-      ai.classList.add('used');
-      window.open(a.url(q), '_blank', 'noopener');
+    var aik = e.target.closest('[data-aik]');
+    if (aik) {
+      var fk = BYID[aik.dataset.f];
+      if (fk && window.AIAsk) AIAsk.ask(aik, aik.dataset.aik === 'c' ? contractQuestion(fk, aik.dataset.ag, aik.dataset.no) : agencyQuestion(fk, aik.dataset.ag));
       return;
     }
     var sos = e.target.closest('[data-sos]');
@@ -1055,7 +1101,7 @@ footer .legal{font-size:15px;line-height:1.5}
       return;
     }
     var ask = e.target.closest('[data-ask]');
-    if (ask) { state.ask = state.ask === ask.dataset.ask ? null : ask.dataset.ask; renderList(); return; }
+    if (ask) { if (window.AIAsk) AIAsk.ask(ask, question(BYID[ask.dataset.ask])); return; }
 
     var b = e.target.closest('[data-open]'); if (!b) return;
     // Opening one card closes any other, and the list is redrawn; keep the clicked card where it was on screen.
