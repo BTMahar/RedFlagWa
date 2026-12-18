@@ -827,8 +827,8 @@ def seo(dest, site_url, day):
 
 PRIVACY_PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy policy | Washington State Waste</title>
-<meta name="description" content="How Washington State Waste handles visitor data, cookies and advertising.">
+<title>Privacy policy | Watch WA Spend</title>
+<meta name="description" content="How Watch WA Spend handles visitor data, cookies and advertising.">
 <style>body{margin:0;background:#F5EFE2;color:#1E2B3C;font:18px/1.6 'Source Serif 4',Georgia,serif}
 main{max-width:760px;margin:0 auto;padding:40px 24px 64px}h1,h2{font-family:'EB Garamond',Garamond,'Times New Roman',serif;font-weight:500}
 h1{font-size:46px;line-height:1.1;margin:0 0 8px}h2{font-size:26px;margin:28px 0 6px}a{color:#1F3A68}p,li{color:#3A3229}</style></head>

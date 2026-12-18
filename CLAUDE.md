@@ -72,6 +72,8 @@ privacy.html). Reuse the same options on every rebuild.
   agency), `contract:<agency>|<contract no as listed>`, `agency:<agency>` for agency-wide checks,
   `award:<id>` for Climate awards.
   Read/post/private rules live in supabase/comments_setup.sql (row level security), never in page code.
+- The site is named "Watch WA Spend" (domain watchwaspend.org). Don't use the old name "Washington State Waste".
+- docs/field_help.js holds the plain-language description of every field name shown in "See detail" (fact labels and table headings) on both pages. When you add or rename a field label, add its description there.
 - The discussion box is docs/discussion.js + docs/discussion.css, shared by Red flags and Climate
   awards (keys `award:<id>`; run supabase/comments_add_climate_awards.sql once). Pages call
   Disc.init, Disc.select(key, label, back, open) and Disc.count(key).

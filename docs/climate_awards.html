@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Washington Climate Commitment Act Awards | Washington State Waste</title>
+<title>Washington Climate Commitment Act Awards | Watch WA Spend</title>
 <meta name="description" content="Every Climate Commitment Act award in the state's own records: who got the money, which agency and budget line paid it, what emissions cuts and benefits were reported, and what Open Checkbook shows was paid.">
 <meta name="robots" content="index, follow">
 <!--seo-url-->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Washington State Waste">
-<meta property="og:title" content="Washington Climate Commitment Act Awards | Washington State Waste">
+<meta property="og:site_name" content="Watch WA Spend">
+<meta property="og:title" content="Washington Climate Commitment Act Awards | Watch WA Spend">
 <meta property="og:description" content="Every Climate Commitment Act award in the state's own records, with the emissions cuts and benefits reported for each and what Open Checkbook shows was paid.">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Washington Climate Commitment Act Awards | Washington State Waste">
+<meta name="twitter:title" content="Washington Climate Commitment Act Awards | Watch WA Spend">
 <meta name="twitter:description" content="Every Climate Commitment Act award in the state's own records, with the emissions cuts and benefits reported for each and what Open Checkbook shows was paid.">
 <meta name="theme-color" content="#1E2B3C">
 <!--ads-->
 <script type="application/ld+json" id="ld-dataset">
-{"@context":"https://schema.org","@type":"Dataset","name":"Washington Climate Commitment Act awards","description":"Climate Commitment Act awards from the State of Washington's CCA dashboard data, with reported emissions reductions and benefits, Open Checkbook payments to the same recipients, and checks that mark awards worth a closer look.","keywords":["Washington State","Climate Commitment Act","cap and invest","climate spending","grants","Open Checkbook","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"dateModified":"2026-12-16","isAccessibleForFree":true,"isBasedOn":["https://climate.wa.gov/washington-climate-action-work/cca-dashboard-how-climate-commitment-act-funds-are-invested","https://apps.ecology.wa.gov/publications/SummaryPages/2614103.html","https://fiscal.wa.gov/Spending/Checkbook"],"creator":{"@type":"Organization","name":"Washington State Waste"}}
+{"@context":"https://schema.org","@type":"Dataset","name":"Washington Climate Commitment Act awards","description":"Climate Commitment Act awards from the State of Washington's CCA dashboard data, with reported emissions reductions and benefits, Open Checkbook payments to the same recipients, and checks that mark awards worth a closer look.","keywords":["Washington State","Climate Commitment Act","cap and invest","climate spending","grants","Open Checkbook","public records"],"spatialCoverage":{"@type":"Place","name":"Washington State, USA"},"dateModified":"2026-12-17","isAccessibleForFree":true,"isBasedOn":["https://climate.wa.gov/washington-climate-action-work/cca-dashboard-how-climate-commitment-act-funds-are-invested","https://apps.ecology.wa.gov/publications/SummaryPages/2614103.html","https://fiscal.wa.gov/Spending/Checkbook"],"creator":{"@type":"Organization","name":"Watch WA Spend"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -156,12 +156,14 @@ footer .legal{font-size:15px;line-height:1.5}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
 @media (max-width:640px){.ticks span:nth-child(2),.ticks span:nth-child(4),.ticks span:nth-child(6){display:none}}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;grid-column:1/-1}.chk input{width:20px;height:20px;min-height:0;margin:0}
+.fh{text-decoration:underline dotted #8A7D68;text-underline-offset:3px;cursor:help}.fh:focus{outline:2px solid #1F5FA8;outline-offset:1px}.fh-tip{position:fixed;z-index:2000;display:none;max-width:340px;background:#2B241C;color:#fff;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant:normal;letter-spacing:0;padding:8px 11px;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.25);pointer-events:none}.fhnote{margin:0 0 8px;font-size:14px;color:#584E42}
 </style>
 <link rel="stylesheet" href="discussion.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#">Washington State Waste</a>
+  <a class="brand" href="#">Watch WA Spend</a>
   <nav aria-label="Main">
     <a href="index.html" data-nav="redflags">Vendor payments</a><a href="climate_awards.html" aria-current="page">Climate awards</a><a href="data-problems.html">About the data</a>
   </nav>
@@ -196,6 +198,7 @@ footer .legal{font-size:15px;line-height:1.5}
         </div>
         <div class="ticks" aria-hidden="true"><span style="left:0">Any</span><span style="left:16.67%">$10K</span><span style="left:33.33%">$100K</span><span style="left:50%">$1M</span><span style="left:66.67%">$10M</span><span style="left:83.33%">$100M</span><span style="left:100%">No max</span></div>
       </div>
+      <label class="chk"><input type="checkbox" id="hascmt"> Only records with comments</label>
     </div>
     <div class="mult" id="multbox" hidden><label for="mult">Times the budget line’s median cost per unit of emissions cut</label><input id="mult" type="number" min="2" max="100" step="1"></div>
     <button type="button" class="clear" id="clear" hidden>Clear filters</button>
@@ -237,6 +240,7 @@ footer .legal{font-size:15px;line-height:1.5}
 
 <script src="cca_data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="field_help.js"></script>
 <script src="discussion.js"></script>
 <script>
 (function () {
@@ -310,6 +314,7 @@ footer .legal{font-size:15px;line-height:1.5}
       if (S.lo && r.amt < S.lo) return false;
       if (S.hi && r.amt > S.hi) return false;
       if (q && String(r.rec || '').toUpperCase().indexOf(q) < 0) return false;  // recipient name only
+      if ($('hascmt').checked && !(window.Disc && Disc.count('award:' + r.id))) return false;
       return ignoreView || v.test(r);
     });
   }
@@ -442,7 +447,7 @@ footer .legal{font-size:15px;line-height:1.5}
       if (x >= S.mult) why.push('benefits estimated over a shorter period than similar projects, an early-stage or pilot project, or a data entry error');
       if (unk(r.cr) && unk(r.fg) && unk(r.ea)) why.push('the agency wasn’t required to report these benefits for this program');
       if (underpaid(r)) why.push('the recipient is spelled differently in Open Checkbook, the money was paid through another organization or another agency, payments landed in a different fiscal year, or the reported amount includes the agency’s own costs');
-      h += '<div class="ev"><div class="facts">' + f.map(function (y) { return '<div class="fact"><span>' + esc(y[0]) + '</span><span>' + esc(y[1]) + '</span></div>'; }).join('') + '</div>' + businessHTML(r, key) +
+      h += '<div class="ev"><p class="fhnote">Point at a dotted-underlined field name to see what it means.</p><div class="facts">' + f.map(function (y) { return '<div class="fact"><span>' + esc(y[0]) + '</span><span>' + esc(y[1]) + '</span></div>'; }).join('') + '</div>' + businessHTML(r, key) +
         (why.length ? '<p class="why"><strong>Possible ordinary explanations:</strong> ' + why.join('; ') + '.</p>' : '') +
         '<div class="links">' + (r.ag ? siteLink(r.ag) : '') + '<a href="' + esc(M.dashboard) + '" target="_blank" rel="noopener">State CCA dashboard</a><a href="' + esc(M.report) + '" target="_blank" rel="noopener">Ecology report (field definitions)</a><a href="https://fiscal.wa.gov/Spending/Checkbook" target="_blank" rel="noopener">Payments in Open Checkbook</a></div></div>';
     }
@@ -461,12 +466,13 @@ footer .legal{font-size:15px;line-height:1.5}
     $('list-h').textContent = v.name;
     $('about').hidden = !v.about; $('about').innerHTML = v.about ? '<p><strong>How this check works:</strong> ' + v.about + '</p>' : '';
     $('multbox').hidden = S.view !== 'cost';
-    $('clear').hidden = !($('q').value || $('fy').value || $('ag').value || $('ap').value || $('ac').value || S.lo || S.hi);
+    $('clear').hidden = !($('q').value || $('fy').value || $('ag').value || $('ap').value || $('ac').value || S.lo || S.hi || $('hascmt').checked);
     renderRange();
     $('count').textContent = list.length.toLocaleString() + ' award' + (list.length === 1 ? '' : 's') + (S.view === 'cost' ? ', highest cost first' : S.view === 'paid' ? ', biggest gap first' : ', largest first');
     if (!list.length) { $('cards').innerHTML = '<div class="panel empty">' + (S.view === 'paid' && !CBFY.length ? 'Open Checkbook data isn’t loaded. Run <code>python red_flags.py --fetch</code>, then <code>python cca.py</code>.' : 'No awards match these filters.') + '</div>'; $('more').hidden = true; return; }
     $('cards').innerHTML = list.slice(0, S.shown).map(card).join('');
     $('more').hidden = list.length <= S.shown;
+    if (window.FieldHelp) FieldHelp.apply($('cards'));
   }
 
   function fill(id, values) { values.forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; $(id).appendChild(o); }); }
@@ -516,10 +522,11 @@ footer .legal{font-size:15px;line-height:1.5}
     if (S.open) selectAward(S.open, false);
   });
   $('more').addEventListener('click', function () { S.shown += 50; render(); });
+  $('hascmt').addEventListener('change', function () { S.shown = 50; render(); });
   $('q').addEventListener('input', function () { S.shown = 50; render(); });
   ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).addEventListener('change', function () { S.shown = 50; render(); }); });
   $('mult').addEventListener('input', function () { var v = parseFloat(this.value); if (isNaN(v) || v < 2) return; S.mult = Math.min(v, 100); try { localStorage.setItem('cca-mult', S.mult); } catch (e) {} S.shown = 50; render(); });
-  $('clear').addEventListener('click', function () { $('q').value = ''; ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).value = ''; }); S.lo = S.hi = 0; saveRange(); S.shown = 50; render(); });
+  $('clear').addEventListener('click', function () { $('hascmt').checked = false; $('q').value = ''; ['fy', 'ag', 'ap', 'ac'].forEach(function (id) { $(id).value = ''; }); S.lo = S.hi = 0; saveRange(); S.shown = 50; render(); });
   function saveRange() { try { localStorage.setItem('cca-range', JSON.stringify({ lo: S.lo, hi: S.hi })); } catch (e) {} }
   function renderRange() {
     var lo = S.lo ? valToPos(S.lo) : 0, hi = S.hi ? valToPos(S.hi) : STEPS;
