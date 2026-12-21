@@ -42,7 +42,7 @@ create policy "admins delete any post" on public.messages
 -- 4. Add you as the administrator.
 do $$
 declare
-  admin_email text := 'YOUR-EMAIL@EXAMPLE.COM';   -- <<< YOUR EMAIL: change this
+  admin_email text := 'bryanmahar007@gmail.com';   -- <<< YOUR EMAIL: change this
   uid uuid;
 begin
   select id into uid from auth.users where lower(email) = lower(trim(admin_email));
