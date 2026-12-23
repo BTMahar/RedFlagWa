@@ -4,20 +4,20 @@
 (function () {
   var ENDPOINT = 'https://formspree.io/f/mwlbnlze';
   var css =
-    '.fb-btn{position:fixed;left:16px;bottom:16px;z-index:60;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:#1F3A68;border:2px solid #1F3A68;border-radius:22px;box-shadow:0 6px 18px rgba(40,30,20,.18);cursor:pointer}' +
-    '.fb-btn:hover{background:#EEF2F8}.fb-btn:focus-visible,.fb-panel :focus-visible{outline:3px solid #E9C46A;outline-offset:2px}' +
-    '.fb-panel{position:fixed;left:16px;bottom:72px;z-index:70;width:min(400px,calc(100vw - 32px));background:#fff;color:#2B241C;border:1px solid #D8CFC2;border-top:4px solid #1F3A68;border-radius:8px;box-shadow:0 12px 32px rgba(40,30,20,.25);padding:16px 18px;font-size:16px;line-height:1.45}' +
+    '.fb-btn{position:fixed;left:16px;bottom:16px;z-index:60;font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;background:#fff;color:#1D4ED8;border:2px solid #1D4ED8;border-radius:22px;box-shadow:0 6px 18px rgba(17,24,39,.18);cursor:pointer}' +
+    '.fb-btn:hover{background:#EFF6FF}.fb-btn:focus-visible,.fb-panel :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
+    '.fb-panel{position:fixed;left:16px;bottom:72px;z-index:70;width:min(400px,calc(100vw - 32px));background:#fff;color:#1A1D21;border:1px solid #E5E7EB;border-top:4px solid #1D4ED8;border-radius:8px;box-shadow:0 12px 32px rgba(17,24,39,.25);padding:16px 18px;font-size:16px;line-height:1.45}' +
     '.fb-panel[hidden],.fb-btn[hidden]{display:none}' +
     '.fb-panel h2{margin:0 0 4px;font-size:20px}.fb-panel p{margin:0 0 10px}' +
-    '.fb-panel label{display:block;font-weight:600;margin:10px 0 4px}.fb-panel .fb-opt{font-weight:400;color:#6B6052}' +
-    '.fb-panel textarea,.fb-panel input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid #B9AE9E;border-radius:4px;background:#fff}' +
+    '.fb-panel label{display:block;font-weight:600;margin:10px 0 4px}.fb-panel .fb-opt{font-weight:400;color:#4B5563}' +
+    '.fb-panel textarea,.fb-panel input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:1px solid #9CA3AF;border-radius:12px;background:#fff}' +
     '.fb-panel textarea{min-height:110px;resize:vertical}' +
     '.fb-row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}' +
-    '.fb-row button{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:4px;cursor:pointer}' +
-    '.fb-send{background:#1F3A68;color:#fff;border:0}.fb-send:disabled{opacity:.6;cursor:wait}' +
-    '.fb-cancel{background:#fff;color:#1F3A68;border:1px solid #1F3A68}' +
-    '.fb-about{font-size:14px;color:#584E42;background:#F6F1E8;border-radius:4px;padding:6px 8px}' +
-    '.fb-msg{margin-top:10px;font-weight:600}.fb-msg.ok{color:#2E6B34}.fb-msg.err{color:#8A1C1C}' +
+    '.fb-row button{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:12px;cursor:pointer}' +
+    '.fb-send{background:#1D4ED8;color:#fff;border:0}.fb-send:disabled{opacity:.6;cursor:wait}' +
+    '.fb-cancel{background:#fff;color:#1D4ED8;border:1px solid #1D4ED8}' +
+    '.fb-about{font-size:14px;color:#4B5563;background:#FAFAF8;border-radius:12px;padding:6px 8px}' +
+    '.fb-msg{margin-top:10px;font-weight:600}.fb-msg.ok{color:#047857}.fb-msg.err{color:#B45309}' +
     '.fb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}' +
     '@media print{.fb-btn,.fb-panel{display:none!important}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -49,7 +49,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var about = '';
 
-  function currentRecord() {  // the card the reader has selected or opened, if any
+  function currentRecord() {  // the record the reader has selected, if any
+    var s = document.getElementById('tT');  // the bar above the sheet (sheets.js)
+    if (s && s.querySelector('small')) return s.textContent.replace(/\s+/g, ' ').trim().slice(0, 300);
     var a = document.querySelector('#cards article.sel') ||
             (function () { var ev = document.querySelector('#cards .ev'); return ev && ev.closest('article'); })();
     if (!a) return '';

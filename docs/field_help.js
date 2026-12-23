@@ -5,6 +5,16 @@
    keyboard focus. Used by index.html and climate_awards.html. */
 (function () {
   var D = {
+    // ---- the spreadsheet pages: columns and match fields
+    'Name match': 'How alike the vendor’s name is on the payment and on the contract, out of 100, within one agency. 100 is the same name; 90 to 99.9 is a close spelling worth checking; below 90 counts as no contract found.',
+    'Date match': 'Whether one contract, several, or none were open in the months paid. Checkbook gives monthly totals without contract numbers, so money in a shared month can’t be tied to one contract.',
+    'How it matched': 'Why the payment’s vendor and the contract’s vendor were treated as the same: same name, a name cut short at 32 letters, a trade name or a close spelling.',
+    'Only one contract open': 'Paid in months when exactly one of this agency’s contracts with this vendor was open.',
+    'Several contracts open': 'Paid in months when more than one of this agency’s contracts with this vendor was open. The records don’t say which contract the money was for.',
+    'No contract open': 'Paid in months when none of this agency’s contracts with this vendor was open.',
+    'Paid since Jul 2025': 'What Open Checkbook shows this vendor was paid since July 2025, in every spending category.',
+    'Red flags': 'Checks this record set off. A flag means worth a closer look, not proof of wrongdoing.',
+    'What it’s for': 'The agency’s description of the work, or its spending category when no description was given.',
     // ---- vendor payments: the flag's facts
     'Total paid, 2025–27': 'What Open Checkbook shows this agency paid this vendor since July 2025 (the 2025–27 budget period), counting the payment types this check looks at.',
     'Reported contract value': 'The total value of this agency’s contracts with this vendor, as the agency reported them in the Agency Contracts data on data.wa.gov.',

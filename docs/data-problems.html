@@ -11,83 +11,89 @@
 <meta property="og:site_name" content="Watch WA Spend">
 <meta property="og:title" content="Problems with Washington's Public Spending Data">
 <meta property="og:description" content="Washington publishes payments and contracts with no shared keys, so spending can't be tied exactly to the contract behind it.">
-<meta name="theme-color" content="#1E2B3C">
+<meta name="theme-color" content="#1A1D21">
 <!--ads-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F5EFE2;color:#1E2B3C;font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-size:18px;line-height:1.55}
-a{color:#1F3A68}a:hover{color:#12264A}
+body{margin:0;background:#F6F6F3;color:#1A1D21;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.55}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
 .wrap{max-width:1440px;margin:0 auto;padding:0 32px}
-header.top{background:#1E2B3C;color:#fff}
+header.top{background:#1A1D21;color:#fff}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
 header.top .brand{color:#fff;text-decoration:none;font-weight:700;font-size:23px}
 header.top nav{display:flex;flex-wrap:wrap;gap:28px;font-size:19px}
-header.top nav a{color:#CDBFA2;text-decoration:none}
-header.top nav a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid #C2A061;padding-bottom:2px}
+header.top nav a{color:#D1D5DB;text-decoration:none}
+header.top nav a[aria-current]{color:#fff;font-weight:600;border-bottom:2px solid #F59E0B;padding-bottom:2px}
 main.wrap{padding-top:40px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px}
 .text{max-width:860px}
 h1{margin:0;font-size:52px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-.lede{margin:14px 0 0;font-size:23px;line-height:1.5;color:#3A3229}
-.panel{background:#fff;border:1px solid #DCD0B8;border-radius:2px;padding:24px 26px}
-.problem{border:2px solid #8A1C1C;background:#F4E9D2}
+.lede{margin:14px 0 0;font-size:23px;line-height:1.5;color:#374151}
+.panel{background:#fff;border:1px solid #E5E7EB;border-radius:2px;padding:24px 26px}
+.problem{border:2px solid #B45309;background:#EFF6FF}
 h2{margin:0 0 10px;font-size:29px;line-height:1.2}
 h3{margin:22px 0 6px;font-size:21px}
-p{margin:0 0 12px;color:#3A3229}
+p{margin:0 0 12px;color:#374151}
 p:last-child{margin-bottom:0}
-ul{margin:0 0 12px;padding-left:22px;color:#3A3229}li{margin:6px 0}
-dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0;color:#3A3229}
-code{font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-variant-numeric:lining-nums tabular-nums;font-size:.88em;background:#EEE6D5;padding:1px 5px;border-radius:2px}
+ul{margin:0 0 12px;padding-left:22px;color:#374151}li{margin:6px 0}
+dl{margin:0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0;color:#374151}
+code{font-family:Inter,system-ui,sans-serif;font-variant-numeric:lining-nums tabular-nums;font-size:.88em;background:#F3F4F6;padding:1px 5px;border-radius:2px}
 /* diagram */
-.legend{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 16px;font-size:16px;color:#3A3229}
+.legend{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 16px;font-size:16px;color:#374151}
 .legend span{display:inline-flex;align-items:center;gap:8px}
-.scroll{overflow-x:auto;border-top:1px solid #DCD0B8;padding-top:18px}
+.scroll{overflow-x:auto;border-top:1px solid #E5E7EB;padding-top:18px}
 .canvas{position:relative;width:1040px;margin:0 auto}
 .cols{display:grid;grid-template-columns:240px 1fr 240px;column-gap:150px;position:relative;z-index:1}
 .mid{display:flex;flex-direction:column;gap:32px}
 .side{display:flex;flex-direction:column;justify-content:center}
-.box{background:#fff;border:2px solid #1E2B3C;border-radius:2px;overflow:hidden}
-.box.hub{background:#FAF5EA}
-.box h4{margin:0;padding:9px 14px;background:#1E2B3C;color:#fff;font-size:17px;line-height:1.25}
-.box h4 small{display:block;font-weight:400;font-size:13px;color:#CDBFA2;margin-top:2px}
+.box{background:#fff;border:2px solid #1A1D21;border-radius:2px;overflow:hidden}
+.box.hub{background:#FAFAF8}
+.box h4{margin:0;padding:9px 14px;background:#1A1D21;color:#fff;font-size:17px;line-height:1.25}
+.box h4 small{display:block;font-weight:400;font-size:13px;color:#D1D5DB;margin-top:2px}
 .box ul{list-style:none;margin:0;padding:4px 0}
-.box li{display:flex;align-items:baseline;gap:8px;margin:0;padding:5px 14px;font-size:15px;color:#1E2B3C;border-top:1px solid #DCD0B8}
+.box li{display:flex;align-items:baseline;gap:8px;margin:0;padding:5px 14px;font-size:15px;color:#1A1D21;border-top:1px solid #E5E7EB}
 .box li:first-child{border-top:0}
-.box li.dead{color:#75695A;text-decoration:line-through;text-decoration-color:#B91C1C}
-.k{flex:none;font:600 11px/1.4 'Source Serif 4','Iowan Old Style',Georgia,serif;padding:1px 6px;border-radius:2px;border:1.5px solid currentColor;text-decoration:none;display:inline-block}
-.pk{color:#1E2B3C}.fk{color:#584E42}.nm{color:#8A1C1C}.no{color:#B91C1C}
-.note{font-size:13px;color:#584E42;padding:6px 14px 8px;border-top:1px solid #DCD0B8;line-height:1.45}
+.box li.dead{color:#4B5563;text-decoration:line-through;text-decoration-color:#B91C1C}
+.k{flex:none;font:600 11px/1.4 Inter,system-ui,sans-serif;padding:1px 6px;border-radius:2px;border:1.5px solid currentColor;text-decoration:none;display:inline-block}
+.pk{color:#1A1D21}.fk{color:#4B5563}.nm{color:#B45309}.no{color:#B91C1C}
+.note{font-size:13px;color:#4B5563;padding:6px 14px 8px;border-top:1px solid #E5E7EB;line-height:1.45}
 #links{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible}
-#links text{font:500 13px 'Source Serif 4','Iowan Old Style',Georgia,serif;fill:#584E42}
-.hint{font-size:15px;color:#584E42;text-align:center;margin:8px 0 0}
+#links text{font:500 13px Inter,system-ui,sans-serif;fill:#4B5563}
+.hint{font-size:15px;color:#4B5563;text-align:center;margin:8px 0 0}
 @media(min-width:1180px){.hint{display:none}}
 .back{font-size:18px}
-footer{border-top:1px solid #CDBFA2;padding-top:20px;font-size:16px;line-height:1.6;color:#584E42;max-width:1040px}
-footer p{margin:0 0 10px;color:#584E42}
+footer{border-top:1px solid #D1D5DB;padding-top:20px;font-size:16px;line-height:1.6;color:#4B5563;max-width:1040px}
+footer p{margin:0 0 10px;color:#4B5563}
 @media (max-width:640px){body{font-size:17px}h1{font-size:38px}.lede{font-size:19px}.wrap{padding:0 18px}.panel{padding:18px}h2{font-size:24px}}
 /* classical theme */
-h1,h2,h3,h4,.brand,.ghead{font-family:'EB Garamond',Garamond,'Times New Roman',serif}
+h1,h2,h3,h4,.brand,.ghead{font-family:Inter,system-ui,sans-serif}
 h1{font-size:60px;font-weight:500;letter-spacing:0}
 h2,h3{font-weight:600;letter-spacing:.005em}
 .lede{font-style:italic}
-header.top{border-bottom:5px double #C2A061}
-header.top .brand{font-weight:600;font-size:29px;font-variant:small-caps;letter-spacing:.06em}
-header.top nav a{font-variant:small-caps;letter-spacing:.05em}
-.panel{background:#FFFDF7;border-color:#D6C8AA;box-shadow:0 1px 2px rgba(60,40,10,.08)}
-.listtop h2,.lhead h2,.how h2,.panel>h2{font-size:33px;border-bottom:1px solid #D6C8AA;padding-bottom:6px}
+header.top{border-bottom:5px double #F59E0B}
+header.top .brand{font-weight:600;font-size:29px;letter-spacing:.06em}
+header.top nav a{letter-spacing:.05em}
+.panel{background:#FFFFFF;border-color:#E5E7EB;box-shadow:0 1px 2px rgba(17,24,39,.08)}
+.listtop h2,.lhead h2,.how h2,.panel>h2{font-size:33px;border-bottom:1px solid #E5E7EB;padding-bottom:6px}
 .card h3{font-size:26px}
-.tag,.ct th,.ghead,.tile span:first-child,.fact span:first-child{font-variant:small-caps;letter-spacing:.04em}
+.tag,.ct th,.ghead,.tile span:first-child,.fact span:first-child{letter-spacing:.04em}
 .web-btn,.ev-btn,.more,.view{letter-spacing:.02em}
-footer{border-top:3px double #C2A061;font-style:italic}
+footer{border-top:3px double #F59E0B;font-style:italic}
 footer .legal{font-size:15px;line-height:1.5}
+/* same header as the spreadsheet pages */
+header.top{border-bottom:0}header.top .wrap{max-width:none;padding:0 14px;gap:0 16px;justify-content:flex-start}
+header.top .brand{font-size:17px;font-weight:700;letter-spacing:0}header.top nav{gap:0;font-size:15px}
+header.top nav a,header.top nav a[aria-current]{padding:12px 11px;letter-spacing:0;color:#D1D5DB;border:0}
+header.top nav a[aria-current]{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 #F59E0B}
+h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}.panel{border-radius:12px}footer{font-style:normal}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#">Watch WA Spend</a>
   <nav aria-label="Main">
-    <a href="index.html">Vendor payments</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html" aria-current="page">About the data</a>
+    <a href="index.html">Vendor payments</a><a href="contracts.html">Contracts</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html" aria-current="page">About the data</a>
   </nav>
 </div></header>
 
@@ -116,8 +122,8 @@ footer .legal{font-size:15px;line-height:1.5}
       <p>Each box is a dataset. Each line shows the field that links two of them, with a fork on the “many” end: one agency or vendor, many records.</p>
     </div>
     <div class="legend">
-      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#1E2B3C" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="14" stroke="#1E2B3C" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#1E2B3C" stroke-width="2" fill="none"/></svg>Linked by a published ID (exact)</span>
-      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#8A1C1C" stroke-width="2" stroke-dasharray="5 4"/><line x1="8" y1="2" x2="8" y2="14" stroke="#8A1C1C" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#8A1C1C" stroke-width="2" fill="none"/></svg>Linked by matching names (best guess)</span>
+      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#1A1D21" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="14" stroke="#1A1D21" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#1A1D21" stroke-width="2" fill="none"/></svg>Linked by a published ID (exact)</span>
+      <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/><line x1="8" y1="2" x2="8" y2="14" stroke="#B45309" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#B45309" stroke-width="2" fill="none"/></svg>Linked by matching names (best guess)</span>
       <span><span class="k no">NONE</span> key that can’t be used: missing on one side</span>
     </div>
     <div class="scroll">
@@ -184,7 +190,7 @@ footer .legal{font-size:15px;line-height:1.5}
     <h2 id="p3">How we link the records ourselves</h2>
     <dl>
       <dt>Agencies</dt><dd>Matched by the state’s agency number where the record has one: Open Checkbook and newer contract records. Older contract records and master-contract sales give only an agency name, which is matched to the closest Open Checkbook agency name. Matches we can’t be confident about are left out.</dd>
-      <dt>Vendors</dt><dd>Matched by name, after cleaning it up: capital letters, “&amp;” read as “and”, punctuation removed, and words like Inc, LLC, Corp and Company dropped. Two records link only when the cleaned-up names are identical.</dd>
+      <dt>Vendors</dt><dd>Matched by name, after cleaning it up: capital letters, “&amp;” read as “and”, punctuation removed, and words like Inc, LLC, Corp and Company dropped. Two records link when the cleaned-up names are identical, when Open Checkbook cut the name off at 32 letters, when the contract lists it as a trade name, or when the spelling is very close (90 or more out of 100). The sheets show the score.</dd>
       <dt>Payments and contracts</dt><dd>With no contract number in Open Checkbook, a payment is linked to a contract when the agency and the vendor are the same. Only spending types where a contract is normally expected are compared: personal service contracts, other contracted services, data processing and software.</dd>
     </dl>
   </section>
@@ -233,7 +239,7 @@ const draw=()=>{
   const fromLeft=a.startsWith('ag');
   const p=pt(a,fromLeft?'r':'l'),q=pt(b,fromLeft?'l':'r');
   const d=fromLeft?1:-1;
-  const col=kind==='id'?'#1E2B3C':'#8A1C1C',dash=kind==='id'?'':' stroke-dasharray="6 5"';
+  const col=kind==='id'?'#1A1D21':'#B45309',dash=kind==='id'?'':' stroke-dasharray="6 5"';
   const mx=(p.x+q.x)/2;
   out+='<path d="M'+p.x+' '+p.y+' C'+mx+' '+p.y+' '+mx+' '+q.y+' '+q.x+' '+q.y+'" fill="none" stroke="'+col+'" stroke-width="2"'+dash+'/>';
   const bx=p.x+d*10;

@@ -10,6 +10,8 @@ WHAT'S IN THIS FOLDER
   Check_Websites.bat   Double-click to look up vendor websites (see below).
   red_flags.py         The script that downloads the state data and runs the checks.
   contract_extras.py   Adds public records officers and agency websites to the flags.
+  matching.py          Scores vendor names on payments against names on contracts.
+  sheets.py            Writes the data files for the spreadsheet pages.
   cca.py               Downloads the Climate Commitment Act awards.
   agency_sites.py      Finds agency websites (used by the two scripts above).
   websites.py          Looks up vendor websites (see below).
@@ -17,21 +19,27 @@ WHAT'S IN THIS FOLDER
   docs                 Everything that goes on the web (see below).
 
 THE SITE FOLDER
-  index.html           The Red Flags page. Double-click it to open it in your browser.
-  climate_awards.html  The Climate awards page.
+  index.html           Vendor payments. Double-click it to open it in your browser.
+  contracts.html       State agency contracts.
+  vendor-alerts.html   Vendor alerts: contracts ending soon, by line of work.
+  climate_awards.html  Climate awards.
+  sheets.js, sheets.css  The spreadsheet these four pages share.
+  sheet_*.js           The data they show. Rebuilt by the update.
   data-problems.html   Problems with the state's spending data.
-  flags_data.js        The flagged spending the page shows (built from state data).
-  flags_data.json      The same data as JSON, for a web host or other tools.
+  flags_data.json      Every red flag as JSON, for the scripts and other tools.
   cca_data.js          The Climate awards the Climate page shows.
   cca_data.json        The same data as JSON.
 
 USING IT
   1. Double-click "index.html" in the docs folder. It works without the
      internet, except for the fonts.
-  2. Change the cut-offs at the top (the big money line starts at $1,000,000).
-     Your settings are remembered in that browser.
-  3. Pick a check in the menu on the left to see how it works, and click
-     "See evidence" on any flag to see the numbers and links to the state's records.
+  2. Pick filters on the left, or type in the boxes under the headings. The dollar
+     range starts at $1,000,000. Cut-offs for the red flags are under "Flag cut-offs".
+  3. Click a row, then use the buttons above the sheet: "See detail", "Investigate
+     with AI", "Discussion", "Records request" and so on. Your column layout and
+     cut-offs are remembered in that browser.
+  4. To test paid features, sign in on admin.html and use the test switch there. It
+     only changes what your own browser shows.
 
 UPDATING THE DATA
   Double-click "UpdateRedFlags.bat". It needs Python installed (python.org).

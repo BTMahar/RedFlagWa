@@ -1,0 +1,10 @@
+# Installed and built by npm; recreated with  npm install  and  npm run dev
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+# Secrets for Stripe, Supabase, Resend, Twilio: never commit these
+.env*.local
+# Contract data built from the state files; recreate with  npm run data  in the web folder
+web/data/*.json

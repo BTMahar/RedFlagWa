@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Agency Contracts | Watch WA Spend</title>
+<meta name="description" content="Washington State agency contracts in a sortable sheet: vendor, purpose, value, dates and amendments, with what each vendor was paid and how well the payments match.">
+<meta name="robots" content="index, follow">
+<!--seo-url-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Watch WA Spend">
+<meta property="og:title" content="State Agency Contracts | Watch WA Spend">
+<meta property="og:description" content="Washington State agency contracts in a sortable sheet: vendor, purpose, value, dates and amendments, with what each vendor was paid and how well the payments match.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="State Agency Contracts | Watch WA Spend">
+<meta name="twitter:description" content="Washington State agency contracts in a sortable sheet: vendor, purpose, value, dates and amendments, with what each vendor was paid and how well the payments match.">
+<meta name="theme-color" content="#1A1D21">
+<!--ads-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="discussion.css">
+<link rel="stylesheet" href="sheets.css">
+</head>
+<body>
+<div class="app" data-sheet="con">
+<header class="site"><a class="brand" href="index.html">Watch WA Spend</a>
+<nav aria-label="Main"><a href="index.html">Vendor payments</a><a href="contracts.html" aria-current="page">Contracts</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html">About the data</a></nav>
+<div class="r"><span id="ai-pick-slot"></span><button type="button" id="ftog" aria-expanded="true">Hide filters</button><button type="button" id="theme">Colors: Auto</button><button type="button" id="sub" hidden>Subscribe</button></div></header>
+</div>
+<main class="more" id="about">
+<h1>Washington State agency contracts</h1>
+<p>Contracts that state agencies reported to the Department of Enterprise Services, with what the same agency paid the vendor since July 2025. Open a contract to see how those payments line up with its dates.</p>
+<p><span data-asof></span></p>
+<p><a href="data-problems.html"><strong>The state doesn’t publish the keys that connect its own records.</strong> Read why that affects what you see here.</a></p>
+<h2>Using the sheet</h2>
+<ul>
+<li>Pick filters on the left, or type in the boxes under the headings. In dollar columns you can type something like <b>&gt;500k</b>.</li>
+<li>Click a heading to sort. Drag a heading to move the column, or its edge to resize it. This browser remembers your layout.</li>
+<li>Click a row to select it. The buttons above the sheet then work on that record. Arrow keys move, the right arrow opens a row, and Enter shows its detail.</li>
+<li>“Investigate with AI” opens an AI assistant in a new tab with a ready-made question. “Records request” writes a public records request you can send yourself. “Discussion” shows and adds public comments.</li>
+</ul><h2>How payments and contracts are matched</h2>
+<p>Washington publishes no key that ties a payment to a contract. Two columns show how sure each match is.</p>
+<dl>
+<dt>Name match</dt><dd>How alike the vendor’s name is on the payment and on the contract, out of 100, within one agency. 100 means the same name once “Inc”, “LLC” and punctuation are removed, the same name cut short (Open Checkbook keeps 32 letters), or the contract’s trade name. Scores from 90 to 99.9 are close spellings: likely the same vendor, but check. Below 90 counts as no contract found, and the detail shows the closest name.</dd>
+<dt>Date match</dt><dd>Open Checkbook gives one total per month. “One contract” means only one contract with that agency was open in the months paid. “Shared” means several were open, so there’s no telling which one the money was for, and it counts under each. “Outside dates” means no contract was open. “Mixed” is a combination.</dd>
+<dt>Vendor, agency, contract</dt><dd>Open a vendor to see the agencies that paid it, and an agency to see its contracts. Don’t add up contracts marked “Shared” or “Mixed”: the same payments can appear under more than one.</dd>
+</dl><h2>What’s in the list</h2><p>Every contract that is still open, plus ended ones for vendors paid since July 2025 and contracts with a red flag. A value of $0 is common for client services and often means the contract has no maximum.</p><h3>Red flags on contracts</h3>    <dl>
+      <dt>Many amendments</dt><dd>Contracts with at least the chosen number of amendments in the Agency Contracts data (fiscal years 2023–2026, the years that record amendment numbers), whose largest reported value is at least the smallest flag amount. An amendment reported again in a later year counts once. Each amendment is listed with the agency’s own note. Agencies report amendment amounts differently: some give the contract’s new total, some only the amount added, and some $0. So no growth percentage is calculated.</dd>
+      <dt>Vague purpose</dt><dd>Contracts in the fiscal year 2026 Agency Contracts data whose purpose is only a catch-all spending category starting with “Other” (such as “Other Contractual Services”), with no description of the work in any year reported, and a value of at least the smallest flag amount. Other large contracts with no description aren’t flagged; they get a “No description given” badge in the contract tables.</dd>
+    </dl>
+<footer>
+    <p><strong>Sources:</strong> <a href="https://fiscal.wa.gov/Spending/Checkbook">Washington Open Checkbook</a> (vendor payments, 2025–27 and 2023–25), <a href="https://data.wa.gov/d/sdx6-a8b8">agency contracts</a> reported to the Department of Enterprise Services (fiscal years 2019–2026), <a href="https://data.wa.gov/d/n8q6-4twj">master-contract sales</a> reported by vendors, the Code Reviser's <a href="https://leg.wa.gov/media/e2za2xis/prolist.htm">public records officer directory</a>, and the <a href="https://wa.gov/agency">WA.gov Government Agency Directory</a> for agency websites.</p>
+    <p class="legal">Payment data sourced from the Washington State Open Checkbook, maintained by the Office of Financial Management and the LEAP Committee, at <a href="https://fiscal.wa.gov">fiscal.wa.gov</a>. Derived from the state’s Agency and Financial Reporting System, unaudited, and excludes payments exempt from public disclosure. Republished under Washington’s Public Records Act as Category One public data. Note: this covers vendor payments only — state employee salaries and benefits are omitted entirely, even though they’re public records obtainable through a separate request. Any agency total you see here reflects what it paid outside contractors, not the full cost of running that agency.</p>
+    <p>Open Checkbook gives monthly totals, not single payments, and leaves out petty cash, purchase-card detail and some higher-education payments, so a missing payment proves nothing. Vendors are matched across datasets by name, which can miss a match when a company is spelled differently. The checks skip payments to other governments and internal state accounts.</p>
+    <p>Comments are posted by members of the public and are their own views, not ours. We don’t review them before they appear and aren’t responsible for what they say, and we may remove posts that break the discussion rules.</p>
+    <p>Found a mistake in a flag? <a href="#" data-feedback>Tell us</a> and we'll check it against the state's records.</p>
+    <!--privacy-->
+  </footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="ai_ask.js"></script>
+<script src="feedback.js"></script>
+<script src="field_help.js"></script>
+<script src="discussion.js"></script>
+<script src="sheets.js"></script>
+</body>
+</html>

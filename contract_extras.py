@@ -125,6 +125,7 @@ def page_agencies(out):
             names.update(r.get("agencies") or [])
     for by_ag in (out.get("contracts") or {}).values():
         names.update(by_ag.keys())
+    names.update((out.get("meta") or {}).get("agencies") or [])  # every agency on the spreadsheet pages
     return names
 
 
@@ -167,8 +168,10 @@ def main():
     out["agency_sites"] = agency_sites(names, data, "red_flags")
     text = json.dumps(out, separators=(",", ":"), default=str)
     f.write_text(text, encoding="utf-8")
-    (dest / "flags_data.js").write_text("window.FLAGS_DATA=" + text + ";\n", encoding="utf-8")
-    print(f"updated {f} and {dest / 'flags_data.js'}")
+    extras = {k: out[k] for k in ("records", "records_meta", "agency_sites")}
+    (dest / "sheet_extras.js").write_text("window.SHEET_EXTRAS=" + json.dumps(extras, ensure_ascii=False, separators=(",", ":"))
+                                          + ";\n", encoding="utf-8")
+    print(f"updated {f} and {dest / 'sheet_extras.js'}")
 
 
 if __name__ == "__main__":

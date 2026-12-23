@@ -7,39 +7,39 @@
 <title>Discussion admin | Watch WA Spend</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#F5EFE2;color:#1E2B3C;font-family:'Source Serif 4','Iowan Old Style',Georgia,serif;font-size:18px;line-height:1.45}
+body{margin:0;background:#F6F6F3;color:#1A1D21;font-family:Inter,system-ui,sans-serif;font-size:18px;line-height:1.45}
 main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
 h1{font-size:30px;margin:0 0 4px}
-.sub{color:#584E42;margin:0 0 18px}
-.panel{background:#fff;border:1px solid #D8CFC2;border-radius:6px;padding:16px 18px;margin-bottom:16px}
+.sub{color:#4B5563;margin:0 0 18px}
+.panel{background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:16px 18px;margin-bottom:16px}
 label{font-weight:600}
 input,select,button,textarea{font:inherit}
-input[type=email],input[type=password],input[type=search],select{padding:8px 10px;border:1px solid #B9AE9E;border-radius:4px;background:#fff;min-height:42px}
-button{min-height:42px;padding:0 16px;border-radius:4px;cursor:pointer;font-weight:600;border:1px solid #1F3A68;background:#fff;color:#1F3A68}
-button.pri{background:#1F3A68;color:#fff;border-color:#1F3A68}
-button.danger{border-color:#8A1C1C;color:#8A1C1C}
-button.danger.armed{background:#8A1C1C;color:#fff}
+input[type=email],input[type=password],input[type=search],select{padding:8px 10px;border:1px solid #9CA3AF;border-radius:4px;background:#fff;min-height:42px}
+button{min-height:42px;padding:0 16px;border-radius:4px;cursor:pointer;font-weight:600;border:1px solid #1D4ED8;background:#fff;color:#1D4ED8}
+button.pri{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+button.danger{border-color:#B45309;color:#B45309}
+button.danger.armed{background:#B45309;color:#fff}
 button:disabled{opacity:.55;cursor:wait}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .row > div{display:flex;flex-direction:column;gap:4px}
-.msg{margin-top:10px;font-weight:600}.msg.err{color:#8A1C1C}.msg.ok{color:#2E6B34}
+.msg{margin-top:10px;font-weight:600}.msg.err{color:#B45309}.msg.ok{color:#047857}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.count{color:#584E42}
-.post{background:#fff;border:1px solid #D8CFC2;border-left:5px solid #1F3A68;border-radius:6px;padding:12px 16px;margin-bottom:12px}
-.post.priv{border-left-color:#8A7D68;background:#FBF8F2}
-.meta{font-size:15px;color:#584E42;display:flex;flex-wrap:wrap;gap:4px 14px}
-.meta b{color:#1E2B3C}
-.rec{font-size:15px;margin:4px 0 6px;color:#8A1C1C;word-break:break-word}
-.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:#EFE7D8;color:#584E42}
-.badge.p{background:#584E42;color:#fff}
+.count{color:#4B5563}
+.post{background:#fff;border:1px solid #E5E7EB;border-left:5px solid #1D4ED8;border-radius:6px;padding:12px 16px;margin-bottom:12px}
+.post.priv{border-left-color:#9CA3AF;background:#FBF8F2}
+.meta{font-size:15px;color:#4B5563;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta b{color:#1A1D21}
+.rec{font-size:15px;margin:4px 0 6px;color:#B45309;word-break:break-word}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;background:#EFE7D8;color:#4B5563}
+.badge.p{background:#4B5563;color:#fff}
 .ttl{font-weight:700;margin:2px 0}
 .txt{white-space:pre-wrap;word-break:break-word;margin:4px 0 10px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 .acts button{min-height:36px;font-size:15px;padding:0 12px}
-.note{font-size:15px;color:#584E42}
+.note{font-size:15px;color:#4B5563}
 [hidden]{display:none!important}
-a{color:#1F5FA8}
+a{color:#1D4ED8}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -74,6 +74,12 @@ a{color:#1F5FA8}
 
   <section id="tools" hidden>
     <div class="panel">
+      <h2 style="margin:0 0 6px;font-size:20px">Paid features: test switch</h2>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="paid" style="width:20px;height:20px"> Paid features for subscribers only</label>
+      <p class="note" id="paidmsg" role="status"></p>
+      <p class="note">This only changes what you see, in this browser. Visitors aren’t affected, and no payment system is connected. When it’s on, the Subscribe button shows, and moving or resizing columns and saving alerts ask people to subscribe.</p>
+    </div>
+    <div class="panel">
       <form id="fform" class="bar">
         <div class="row">
           <div><label for="q">Search words, titles, authors or records</label><input type="search" id="q" size="32"></div>
@@ -97,6 +103,13 @@ a{color:#1F5FA8}
   var sb, me = null, admin = false, posts = [], page = 0, PAGE = 100;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fail(m) { $('err').textContent = m || ''; }
+  (function () {  // test switch for paid features; docs/sheets.js reads it (locked)
+    var KEY = 'wws_sheet_lock', box = $('paid');
+    function show() { $('paidmsg').textContent = box.checked ? 'On: this browser sees the site the way a non-subscriber would.' : 'Off: everything is free.'; }
+    try { box.checked = localStorage.getItem(KEY) === 'true'; } catch (e) {}
+    box.addEventListener('change', function () { try { localStorage.setItem(KEY, box.checked ? 'true' : 'false'); } catch (e) {} show(); });
+    show();
+  })();
   if (!window.supabase) { fail('Couldn’t load the Supabase library. Check your internet connection and reload.'); return; }
   sb = window.supabase.createClient(SB_URL, SB_KEY);
 

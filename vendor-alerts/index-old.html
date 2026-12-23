@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch WA Spend — Vendor Alert Profile Builder</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .field { margin-bottom: 14px; }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip input { margin: 0; accent-color: var(--accent); }
+    .trigger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .trigger-row label {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .trigger-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .trigger-sub select, .trigger-sub input {
+      width: auto;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-danger { background: #fee2e2; color: #991b1b; padding: 5px 10px; font-size: 0.78rem; }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      max-height: 280px;
+      margin: 0;
+    }
+    .profile-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .email-preview {
+      background: var(--surface-2);
+      color: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.85rem;
+    }
+    .email-preview h3 { margin: 0 0 8px; font-size: 0.95rem; color: #0f172a; }
+    .email-preview .meta { color: #64748b; font-size: 0.78rem; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .status { font-size: 0.82rem; color: var(--success); margin-left: 8px; }
+    .ms-wrap { position: relative; }
+    .ms-trigger {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 32px 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      position: relative;
+      font-weight: 400;
+    }
+    .ms-trigger::after {
+      content: "▾";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .ms-trigger:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .ms-pill {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .ms-placeholder { color: var(--muted); }
+    .ms-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      z-index: 50;
+      padding: 8px;
+    }
+    .ms-wrap.open .ms-panel { display: block; }
+    .ms-search {
+      width: 100%;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .ms-actions {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+    .ms-actions button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      padding: 2px 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .ms-options {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ms-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+    }
+    .ms-option:hover { background: var(--surface-2); }
+    .ms-option input { margin: 0; accent-color: var(--accent); }
+    /* Dual-handle range slider */
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .range-readout {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .range-wrap {
+      position: relative;
+      height: 28px;
+      margin-bottom: 14px;
+    }
+    .range-track {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+    }
+    .range-fill {
+      position: absolute;
+      top: 11px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .range-wrap input[type="range"] {
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: none;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .range-wrap input[type="range"]::-webkit-slider-thumb {
+      pointer-events: auto;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .range-wrap input[type="range"]::-moz-range-thumb {
+      pointer-events: auto;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    /* Hover tooltips */
+    .tip-label {
+      position: relative;
+      border-bottom: 1px dotted var(--muted);
+    }
+    .tip-box {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      width: 280px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 9px 11px;
+      border-radius: 7px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      z-index: 80;
+      pointer-events: none;
+    }
+    .tip-label:hover .tip-box { display: block; }
+    /* Modal window */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 { margin: 0; font-size: 1.05rem; color: var(--text); border: none; padding: 0; }
+    .modal-body { padding: 16px 20px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Watch WA Spend — Vendor Alert Profile Builder</h1>
+      <p>Configure specialty, contract size, and expiration triggers for automated vendor alerts</p>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="loadSampleBtn">Load Sample Vendor</button>
+      <button type="button" class="btn-secondary" id="resetBtn">Reset Form</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="alertForm">
+      <div class="card">
+        <h2>1. Specialty &amp; Target Agencies</h2>
+        <div class="field">
+          <label for="keywords">Plain-English Keywords / Capabilities</label>
+          <input type="text" id="keywords" placeholder="e.g., IT networking, cloud migration, cybersecurity, fiber" />
+          <div class="hint">Comma-separated terms matched against contract purposes and agency descriptions</div>
+        </div>
+
+        <div class="field">
+          <label>Target Agencies</label>
+          <div class="ms-wrap" id="agenciesSelect"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Spending Categories</label>
+            <div class="ms-wrap" id="categoriesSelect"></div>
+          </div>
+          <div class="field">
+            <label>Procurement Methods</label>
+            <div class="ms-wrap" id="procurementSelect"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Contract Size &amp; Alert Triggers</h2>
+        <div class="range-header">
+          <label style="margin:0;">Contract Size Range</label>
+          <span class="range-readout" id="contractRangeText">$50,000 – No max</span>
+        </div>
+        <div class="range-wrap">
+          <div class="range-track"></div>
+          <div class="range-fill" id="rangeFill"></div>
+          <input type="range" id="minContractRange" min="0" max="5000000" step="25000" value="50000" />
+          <input type="range" id="maxContractRange" min="0" max="5000000" step="25000" value="5000000" />
+        </div>
+
+        <div class="trigger-row">
+          <label>
+            <input type="checkbox" id="trigExpiring" checked />
+            <span class="tip-label">Expiring Contracts
+              <span class="tip-box">Alerts you when an existing state contract in your specialty is within your chosen number of months of its end date—giving you time to prepare before a replacement RFP hits WEBS.</span>
+            </span>
+          </label>
+          <div class="trigger-sub">
+            Notify
+            <select id="expiringMonths">
+              <option value="3">3 months</option>
+              <option value="6" selected>6 months</option>
+              <option value="9">9 months</option>
+              <option value="12">12 months</option>
+            </select>
+            before end date
+          </div>
+        </div>
+
+        <div class="trigger-row">
+          <label>
+            <input type="checkbox" id="trigAmended" checked />
+            <span class="tip-label">Contract Amendments
+              <span class="tip-box">Fires when an agency amends a contract and increases its dollar ceiling by at least this percentage—signaling expanding agency budget or scope growth.</span>
+            </span>
+          </label>
+          <div class="trigger-sub">
+            Value increase &ge;
+            <input type="number" id="amendPercent" value="20" min="1" max="500" style="width:70px" /> %
+          </div>
+        </div>
+
+        <div class="trigger-row">
+          <label>
+            <input type="checkbox" id="trigNewAwards" checked />
+            <span class="tip-label">New Awards / Competitors
+              <span class="tip-box">Tracks Open Checkbook payouts and new contract awards in your specialty that meet or exceed this dollar amount—so you can see who just won work and what agencies are paying them.</span>
+            </span>
+          </label>
+          <div class="trigger-sub">
+            Payments &ge; $
+            <input type="number" id="newAwardMin" value="100000" min="0" step="5000" style="width:105px" />
+          </div>
+        </div>
+
+        <div class="trigger-row">
+          <label>
+            <input type="checkbox" id="trigOffContract" checked />
+            <span class="tip-label">Off-Contract &amp; Master-Contract Activity
+              <span class="tip-box">Flags large Open Checkbook payments with no formal contract on file, plus DES statewide master-contract sales—revealing where agencies are buying outside normal WEBS bids.</span>
+            </span>
+          </label>
+          <div class="trigger-sub">No-contract payouts &amp; DES master sales</div>
+        </div>
+
+        <div class="trigger-row">
+          <label>
+            <input type="checkbox" id="trigClimate" />
+            <span class="tip-label">Climate Commitment Act Awards
+              <span class="tip-box">Includes matching Washington Climate Commitment Act (CCA) grants and awards so you can track clean-energy, resilience, and Tribal/community funding streams.</span>
+            </span>
+          </label>
+          <div class="trigger-sub">Include matching CCA grants</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Vendor &amp; Delivery Info</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="company">Company / Organization</label>
+            <input type="text" id="company" placeholder="e.g., Cascade Network Solutions LLC" required />
+          </div>
+          <div class="field">
+            <label for="contactName">Contact Name</label>
+            <input type="text" id="contactName" placeholder="e.g., Jordan Lee" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">Alert Email</label>
+            <input type="email" id="email" placeholder="alerts@company.com" required />
+          </div>
+          <div class="field">
+            <label for="frequency">Delivery Frequency</label>
+            <select id="frequency">
+              <option value="immediate">Immediate on state update</option>
+              <option value="weekly">Weekly digest</option>
+              <option value="monthly">Monthly summary</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button type="submit" class="btn-primary">Save Vendor Alert Profile</button>
+          <span class="status" id="saveStatus"></span>
+        </div>
+      </div>
+    </form>
+
+    <section>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 style="margin:0; border:none; padding:0;">Actions &amp; History</h2>
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" id="openProfilesModalBtn" style="padding:7px 12px; font-size:0.84rem;">Saved Profiles (<span id="profileCount">0</span>)</button>
+            <button type="button" class="btn-secondary" id="openAlertsModalBtn" style="padding:7px 12px; font-size:0.84rem;">Matched Alerts (<span id="alertCount">0</span>)</button>
+            <button type="button" class="btn-primary" id="runMatchBtn" style="padding:7px 14px; font-size:0.84rem;">Run Alert Match</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sample Alert Email Preview</h2>
+        <div class="email-preview" id="emailPreview"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="profilesModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profilesModalTitle">
+      <div class="modal-header">
+        <h2 id="profilesModalTitle">Saved Vendor Profiles</h2>
+        <button type="button" class="btn-secondary" id="closeProfilesModalBtn" style="padding:5px 10px; font-size:0.82rem;">Close</button>
+      </div>
+      <div class="modal-body" id="profilesList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="alertsModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="alertsModalTitle">
+      <div class="modal-header">
+        <h2 id="alertsModalTitle">Matched Alerts Log</h2>
+        <button type="button" class="btn-secondary" id="closeAlertsModalBtn" style="padding:5px 10px; font-size:0.82rem;">Close</button>
+      </div>
+      <div class="modal-body" id="alertsLog">
+        <p class="hint">Click "Run Alert Match" after saving a profile to test against WA contract data.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AGENCIES = [
+      "WaTech",
+      "WSDOT",
+      "DSHS",
+      "Ecology",
+      "Health Care Authority (HCA)",
+      "Department of Enterprise Services (DES)",
+      "Department of Corrections (DOC)",
+      "Department of Revenue (DOR)",
+      "Labor & Industries (L&I)",
+      "Department of Commerce",
+      "Employment Security Department (ESD)",
+      "Department of Health (DOH)",
+      "University of Washington (UW)",
+      "Washington State University (WSU)"
+    ];
+
+    const CATEGORIES = [
+      "IT & Telecom",
+      "Construction & Engineering",
+      "Consulting & Professional Services",
+      "Healthcare & Social Services",
+      "Facilities & Maintenance",
+      "Transportation & Fleet",
+      "Environment & Clean Energy"
+    ];
+
+    const PROCUREMENTS = [
+      "Competitive Bid",
+      "Non-Competitive / Sole Source",
+      "DES Master Contract",
+      "No-Contract Payments"
+    ];
+
+    const STORAGE_KEY = "wws_vendor_alert_profiles_v1";
+
+    function createMultiSelect(containerId, items, placeholder, defaultSelected = []) {
+      const wrap = document.getElementById(containerId);
+      let selected = [...defaultSelected];
+
+      wrap.innerHTML = `
+        <button type="button" class="ms-trigger"></button>
+        <div class="ms-panel">
+          <input type="text" class="ms-search" placeholder="Search..." />
+          <div class="ms-actions">
+            <button type="button" data-act="all">Select all</button>
+            <button type="button" data-act="clear">Clear</button>
+          </div>
+          <div class="ms-options"></div>
+        </div>
+      `;
+
+      const trigger = wrap.querySelector(".ms-trigger");
+      const search = wrap.querySelector(".ms-search");
+      const optionsEl = wrap.querySelector(".ms-options");
+
+      function renderTrigger() {
+        if (!selected.length) {
+          trigger.innerHTML = `<span class="ms-placeholder">${placeholder}</span>`;
+          return;
+        }
+        const pills = selected.slice(0, 3).map(v => `<span class="ms-pill">${v}</span>`).join("");
+        const extra = selected.length > 3 ? `<span class="ms-pill">+${selected.length - 3} more</span>` : "";
+        trigger.innerHTML = pills + extra;
+      }
+
+      function renderOptions(filterText = "") {
+        const q = filterText.trim().toLowerCase();
+        optionsEl.innerHTML = "";
+        items.filter(i => i.toLowerCase().includes(q)).forEach(item => {
+          const label = document.createElement("label");
+          label.className = "ms-option";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = item;
+          cb.checked = selected.includes(item);
+          cb.addEventListener("change", () => {
+            if (cb.checked) {
+              if (!selected.includes(item)) selected.push(item);
+            } else {
+              selected = selected.filter(v => v !== item);
+            }
+            renderTrigger();
+            updateOutputs();
+          });
+          label.appendChild(cb);
+          label.appendChild(document.createTextNode(item));
+          optionsEl.appendChild(label);
+        });
+      }
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasOpen = wrap.classList.contains("open");
+        document.querySelectorAll(".ms-wrap.open").forEach(el => el.classList.remove("open"));
+        if (!wasOpen) {
+          wrap.classList.add("open");
+          search.focus();
+        }
+      });
+
+      wrap.querySelector(".ms-panel").addEventListener("click", e => e.stopPropagation());
+      search.addEventListener("input", () => renderOptions(search.value));
+      wrap.querySelector('[data-act="all"]').addEventListener("click", () => {
+        selected = [...items];
+        renderOptions(search.value);
+        renderTrigger();
+        updateOutputs();
+      });
+      wrap.querySelector('[data-act="clear"]').addEventListener("click", () => {
+        selected = [];
+        renderOptions(search.value);
+        renderTrigger();
+        updateOutputs();
+      });
+
+      renderTrigger();
+      renderOptions();
+
+      return {
+        getValues: () => [...selected],
+        setValues: (vals) => {
+          selected = [...vals];
+          renderOptions(search.value);
+          renderTrigger();
+        }
+      };
+    }
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".ms-wrap.open").forEach(el => el.classList.remove("open"));
+    });
+
+    const agenciesMS = createMultiSelect("agenciesSelect", AGENCIES, "All agencies (click to select)");
+    const categoriesMS = createMultiSelect("categoriesSelect", CATEGORIES, "All categories", ["IT & Telecom"]);
+    const procurementMS = createMultiSelect("procurementSelect", PROCUREMENTS, "All methods", ["Competitive Bid", "DES Master Contract"]);
+
+    const minRangeEl = document.getElementById("minContractRange");
+    const maxRangeEl = document.getElementById("maxContractRange");
+    const rangeFillEl = document.getElementById("rangeFill");
+    const rangeTextEl = document.getElementById("contractRangeText");
+    const RANGE_MAX = 5000000;
+
+    function syncRangeSlider(changedEl) {
+      let minV = Number(minRangeEl.value);
+      let maxV = Number(maxRangeEl.value);
+      if (minV > maxV) {
+        if (changedEl === minRangeEl) maxV = minV;
+        else minV = maxV;
+        minRangeEl.value = minV;
+        maxRangeEl.value = maxV;
+      }
+      const leftPct = (minV / RANGE_MAX) * 100;
+      const rightPct = (maxV / RANGE_MAX) * 100;
+      rangeFillEl.style.left = leftPct + "%";
+      rangeFillEl.style.width = (rightPct - leftPct) + "%";
+      const maxLabel = maxV >= RANGE_MAX ? "No max" : fmtMoney(maxV);
+      rangeTextEl.textContent = `${fmtMoney(minV)} – ${maxLabel}`;
+    }
+
+    minRangeEl.addEventListener("input", () => { syncRangeSlider(minRangeEl); updateOutputs(); });
+    maxRangeEl.addEventListener("input", () => { syncRangeSlider(maxRangeEl); updateOutputs(); });
+
+    function readForm() {
+      const keywordsRaw = document.getElementById("keywords").value.trim();
+      const selectedAgencies = agenciesMS.getValues();
+      const minV = Number(minRangeEl.value) || 0;
+      const maxV = Number(maxRangeEl.value);
+      return {
+        vendor: {
+          company: document.getElementById("company").value.trim() || "(Unnamed Vendor)",
+          contactName: document.getElementById("contactName").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          deliveryFrequency: document.getElementById("frequency").value
+        },
+        filters: {
+          keywords: keywordsRaw ? keywordsRaw.split(",").map(s => s.trim()).filter(Boolean) : [],
+          spendingCategories: categoriesMS.getValues(),
+          targetAgencies: selectedAgencies.length ? selectedAgencies : ["All agencies"],
+          procurementMethods: procurementMS.getValues()
+        },
+        thresholds: {
+          minContractValue: minV,
+          maxContractValue: maxV >= RANGE_MAX ? null : maxV
+        },
+        triggers: {
+          expiringContracts: {
+            enabled: document.getElementById("trigExpiring").checked,
+            leadMonths: Number(document.getElementById("expiringMonths").value)
+          },
+          contractAmendments: {
+            enabled: document.getElementById("trigAmended").checked,
+            minIncreasePercent: Number(document.getElementById("amendPercent").value) || 0
+          },
+          newAwards: {
+            enabled: document.getElementById("trigNewAwards").checked,
+            minPaymentAmount: Number(document.getElementById("newAwardMin").value) || 0
+          },
+          offContractAndMasterSales: document.getElementById("trigOffContract").checked,
+          climateCommitmentActAwards: document.getElementById("trigClimate").checked
+        }
+      };
+    }
+
+    function fmtMoney(n) {
+      return "$" + Number(n || 0).toLocaleString("en-US");
+    }
+
+    function updateOutputs() {
+      const data = readForm();
+      const jsonOut = document.getElementById("jsonOutput");
+      if (jsonOut) jsonOut.textContent = JSON.stringify(data, null, 2);
+
+      const kw = data.filters.keywords.length ? data.filters.keywords.join(", ") : "your specialty";
+      const agencies = data.filters.targetAgencies.join(", ");
+      const maxStr = data.thresholds.maxContractValue ? fmtMoney(data.thresholds.maxContractValue) : "No max";
+      const triggers = [];
+      if (data.triggers.expiringContracts.enabled) {
+        triggers.push(`Expiring within ${data.triggers.expiringContracts.leadMonths} months`);
+      }
+      if (data.triggers.contractAmendments.enabled) {
+        triggers.push(`Amendments >= ${data.triggers.contractAmendments.minIncreasePercent}%`);
+      }
+      if (data.triggers.newAwards.enabled) {
+        triggers.push(`New awards >= ${fmtMoney(data.triggers.newAwards.minPaymentAmount)}`);
+      }
+      if (data.triggers.offContractAndMasterSales) {
+        triggers.push("Off-contract & master-contract sales");
+      }
+      if (data.triggers.climateCommitmentActAwards) {
+        triggers.push("Climate Commitment Act awards");
+      }
+
+      document.getElementById("emailPreview").innerHTML = `
+        <div class="meta">
+          <strong>To:</strong> ${data.vendor.email || "vendor@example.com"} &nbsp;|&nbsp;
+          <strong>Subject:</strong> WA Opportunity Alert: ${kw} (${agencies})
+        </div>
+        <h3>New Washington State Intelligence for ${data.vendor.company}</h3>
+        <p>Hi ${data.vendor.contactName || "there"},</p>
+        <p>Here is what changed in Washington State spending matching your specialty (<strong>${kw}</strong>, ${fmtMoney(data.thresholds.minContractValue)} – ${maxStr}):</p>
+        <ul style="padding-left:18px; margin:8px 0;">
+          <li style="margin-bottom:6px;">
+            <strong>Upcoming Re-Compete (Ending in ${data.triggers.expiringContracts.leadMonths} Months):</strong><br/>
+            <strong>Agency:</strong> WaTech &nbsp;|&nbsp; <strong>Incumbent:</strong> Example Vendor Inc.<br/>
+            <strong>Contract Value:</strong> $1,250,000 &nbsp;|&nbsp; <strong>Paid to Date:</strong> $980,000<br/>
+            <em>Why it matters:</em> Time to position your team and reach out before the replacement RFP hits WEBS.
+          </li>
+          ${data.triggers.offContractAndMasterSales ? `
+          <li>
+            <strong>Off-Contract Spend Signal:</strong><br/>
+            $185,000 paid in your category over the last 90 days without a formal agency contract on file—potential direct-buy or master-contract opportunity.
+          </li>` : ""}
+        </ul>
+        <p style="margin-top:10px; margin-bottom:0; color:#475569; font-size:0.8rem;">
+          <strong>Active alerts:</strong> ${triggers.length ? triggers.join(" • ") : "None selected"}<br/>
+          Watch WA Spend • Updated automatically as Washington publishes new data.
+        </p>
+      `;
+    }
+
+    let apiAvailable = false;
+
+    async function loadProfiles() {
+      try {
+        const res = await fetch("/api/profiles");
+        if (res.ok) {
+          apiAvailable = true;
+          const json = await res.json();
+          return json.profiles || [];
+        }
+      } catch {}
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    async function renderProfiles() {
+      const profiles = await loadProfiles();
+      document.getElementById("profileCount").textContent = profiles.length;
+      const list = document.getElementById("profilesList");
+      if (!profiles.length) {
+        list.innerHTML = `<p class="hint">No profiles saved yet. Fill out the form and click "Save Vendor Alert Profile".</p>`;
+        return;
+      }
+      list.innerHTML = "";
+      profiles.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = "profile-item";
+        div.innerHTML = `
+          <div class="profile-header">
+            <div>
+              <strong>${p.vendor.company}</strong>
+              <div class="hint">${p.vendor.email} • ${p.vendor.deliveryFrequency}</div>
+            </div>
+            <div class="btn-row">
+              <span class="badge">${fmtMoney(p.thresholds.minContractValue)}+</span>
+              <button type="button" class="btn-danger">Delete</button>
+            </div>
+          </div>
+          <div class="hint" style="margin-top:6px;">
+            Keywords: ${p.filters.keywords.join(", ") || "All"} | Agencies: ${p.filters.targetAgencies.join(", ")}
+          </div>
+        `;
+        div.querySelector("button").addEventListener("click", async () => {
+          if (apiAvailable && p.id) {
+            await fetch(`/api/profiles/${p.id}`, { method: "DELETE" });
+          } else {
+            const updated = (await loadProfiles()).filter((_, i) => i !== idx);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          }
+          renderProfiles();
+        });
+        list.appendChild(div);
+      });
+    }
+
+    async function renderAlerts(alerts) {
+      if (!alerts) {
+        try {
+          const res = await fetch("/api/alerts");
+          if (res.ok) alerts = (await res.json()).alerts || [];
+        } catch { alerts = []; }
+      }
+      alerts = alerts || [];
+      document.getElementById("alertCount").textContent = alerts.length;
+      const container = document.getElementById("alertsLog");
+      if (!alerts.length) {
+        container.innerHTML = `<p class="hint">No matched alerts yet. Save a profile and click "Run Alert Match".</p>`;
+        return;
+      }
+      container.innerHTML = alerts.slice(0, 20).map(a => {
+        const cleanTitle = (a.subject || "").replace(/^WA Opportunity Alert:\s*/i, "");
+        return `
+          <div class="profile-item">
+            <strong>${cleanTitle}</strong>
+            <div class="hint">To: ${a.email || a.toEmail} • Trigger: ${a.trigger_type || a.triggerType}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    const alertsModal = document.getElementById("alertsModal");
+    const profilesModal = document.getElementById("profilesModal");
+    function openAlertsModal() { alertsModal.classList.add("open"); }
+    function closeAlertsModal() { alertsModal.classList.remove("open"); }
+    function openProfilesModal() { profilesModal.classList.add("open"); }
+    function closeProfilesModal() { profilesModal.classList.remove("open"); }
+
+    document.getElementById("openAlertsModalBtn").addEventListener("click", () => {
+      renderAlerts();
+      openAlertsModal();
+    });
+    document.getElementById("closeAlertsModalBtn").addEventListener("click", closeAlertsModal);
+    alertsModal.addEventListener("click", (e) => {
+      if (e.target === alertsModal) closeAlertsModal();
+    });
+
+    document.getElementById("openProfilesModalBtn").addEventListener("click", () => {
+      renderProfiles();
+      openProfilesModal();
+    });
+    document.getElementById("closeProfilesModalBtn").addEventListener("click", closeProfilesModal);
+    profilesModal.addEventListener("click", (e) => {
+      if (e.target === profilesModal) closeProfilesModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeAlertsModal();
+        closeProfilesModal();
+      }
+    });
+
+    document.getElementById("alertForm").addEventListener("input", updateOutputs);
+    document.getElementById("alertForm").addEventListener("change", updateOutputs);
+
+    document.getElementById("alertForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = readForm();
+      try {
+        const res = await fetch("/api/profiles", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("API unavailable");
+        apiAvailable = true;
+      } catch {
+        const profiles = await loadProfiles();
+        profiles.unshift(payload);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
+      }
+      await renderProfiles();
+      const status = document.getElementById("saveStatus");
+      status.textContent = "Saved!";
+      setTimeout(() => { status.textContent = ""; }, 2000);
+    });
+
+    document.getElementById("runMatchBtn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/run-match", { method: "POST" });
+        if (!res.ok) throw new Error("Run server.py to match against SQLite");
+        const data = await res.json();
+        await renderAlerts(data.alerts);
+        openAlertsModal();
+      } catch {
+        document.getElementById("alertsLog").innerHTML = `<p class="hint">Start <code>python server.py</code> and open <code>http://127.0.0.1:8765</code> to run matching against SQLite.</p>`;
+        openAlertsModal();
+      }
+    });
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      document.getElementById("company").value = "Sound IT & Network Services";
+      document.getElementById("contactName").value = "Alex Rivera";
+      document.getElementById("email").value = "bids@sounditnetwork.com";
+      document.getElementById("frequency").value = "immediate";
+      document.getElementById("keywords").value = "network infrastructure, firewall, cloud migration, managed IT";
+      agenciesMS.setValues(["WaTech", "DSHS", "WSDOT"]);
+      minRangeEl.value = 100000;
+      maxRangeEl.value = 5000000;
+      syncRangeSlider(minRangeEl);
+      categoriesMS.setValues(["IT & Telecom", "Consulting & Professional Services"]);
+      procurementMS.setValues(PROCUREMENTS);
+      updateOutputs();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("alertForm").reset();
+      agenciesMS.setValues([]);
+      categoriesMS.setValues([]);
+      procurementMS.setValues([]);
+      minRangeEl.value = 50000;
+      maxRangeEl.value = 5000000;
+      syncRangeSlider(minRangeEl);
+      updateOutputs();
+    });
+
+    syncRangeSlider(minRangeEl);
+    updateOutputs();
+    renderProfiles();
+    renderAlerts();
+  </script>
+</body>
+</html>

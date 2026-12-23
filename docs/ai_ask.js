@@ -17,16 +17,16 @@
 
   var css =
     '.ai-pick{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:inherit}' +
-    '.ai-pick select{font:inherit;font-weight:400;font-size:16px;min-height:38px;padding:4px 8px;border:1px solid #B9AE9E;border-radius:4px;background:#fff;color:#1E2B3C}' +
-    '.ai-menu{position:absolute;z-index:80;background:#fff;color:#1E2B3C;border:1px solid #D8CFC2;border-top:4px solid #1F3A68;border-radius:6px;box-shadow:0 10px 28px rgba(40,30,20,.22);padding:12px 14px;width:min(340px,calc(100vw - 24px));font-size:16px;line-height:1.4}' +
+    '.ai-pick select{font:inherit;font-weight:400;font-size:16px;min-height:38px;padding:4px 8px;border:1px solid #9CA3AF;border-radius:12px;background:#fff;color:#1A1D21}' +
+    '.ai-menu{position:absolute;z-index:80;background:#fff;color:#1A1D21;border:1px solid #E5E7EB;border-top:4px solid #1D4ED8;border-radius:6px;box-shadow:0 10px 28px rgba(17,24,39,.22);padding:12px 14px;width:min(340px,calc(100vw - 24px));font-size:16px;line-height:1.4}' +
     '.ai-menu p{margin:0 0 8px}.ai-menu .ai-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}' +
-    '.ai-menu button{font:inherit;font-weight:600;min-height:38px;padding:0 14px;border:1px solid #1F3A68;border-radius:4px;background:#fff;color:#1F3A68;cursor:pointer}' +
-    '.ai-menu button:hover{background:#EEF2F8}.ai-menu label{display:flex;gap:8px;align-items:center;font-size:15px;color:#584E42}' +
-    '.ai-menu button:focus-visible,.ai-pick select:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}' +
-    '.ai-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;max-width:min(560px,calc(100vw - 32px));background:#2B241C;color:#fff;padding:12px 16px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:16px;line-height:1.4}' +
+    '.ai-menu button{font:inherit;font-weight:600;min-height:38px;padding:0 14px;border:1px solid #1D4ED8;border-radius:12px;background:#fff;color:#1D4ED8;cursor:pointer}' +
+    '.ai-menu button:hover{background:#EFF6FF}.ai-menu label{display:flex;gap:8px;align-items:center;font-size:15px;color:#4B5563}' +
+    '.ai-menu button:focus-visible,.ai-pick select:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}' +
+    '.ai-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;max-width:min(560px,calc(100vw - 32px));background:#1A1D21;color:#fff;padding:12px 16px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:16px;line-height:1.4}' +
     '.ai-toast[hidden]{display:none}' +
-    '.ai-btn-sm{font:inherit;font-size:14px;font-weight:600;min-height:30px;padding:2px 10px;border:1px solid #1F3A68;border-radius:14px;background:#fff;color:#1F3A68;cursor:pointer;white-space:nowrap}' +
-    '.ai-btn-sm:hover{background:#EEF2F8}.ai-btn-sm:focus-visible{outline:3px solid #E9C46A;outline-offset:2px}';
+    '.ai-btn-sm{font:inherit;font-size:14px;font-weight:600;min-height:30px;padding:2px 10px;border:1px solid #1D4ED8;border-radius:14px;background:#fff;color:#1D4ED8;cursor:pointer;white-space:nowrap}' +
+    '.ai-btn-sm:hover{background:#EFF6FF}.ai-btn-sm:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function pickerHTML() {

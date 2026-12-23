@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contracts ending soon</title>
+<meta name="claude:search" content="A spreadsheet-style browser of Washington State agency contracts. Pick alert signals such as expiring contracts, amendments, new awards, master-contract activity and Climate Commitment Act awards, filter by spending category, agency, procurement method and value, search contract descriptions, and open a detail view of every field on a contract.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F6F3,#121417);--card:light-dark(#fff,#1C1F23);--ink:light-dark(#1A1D21,#ECEDEF);--muted:light-dark(#4B5563,#A1A7B0);--line:light-dark(#C9CDD2,#3A3F46);--soft:light-dark(#E8EAED,#2A2E34);--blue:light-dark(#1D4ED8,#7AA2FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.app{height:100vh;display:flex;flex-direction:column}
+header{flex:none;background:#1A1D21;color:#fff;padding:6px 14px;font-weight:700;font-size:16px;display:flex;align-items:baseline;gap:12px}
+header span{font-weight:400;color:#9CA3AF;font-size:13px}
+.f{flex:none;padding:3px 12px 0;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:14px}
+.f label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;min-height:30px}
+.f input[type=checkbox]{width:16px;height:16px;accent-color:#1D4ED8;margin:0}
+.k{color:var(--muted);font-size:13px}
+.f select{border:0;border-bottom:1px solid var(--line);background:none;padding:2px;font-size:14px;cursor:pointer;margin-left:-10px}
+.ms{position:relative}
+.ms>button{border:0;border-bottom:1px solid var(--line);background:none;padding:2px 18px 2px 2px;min-height:30px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;text-align:left}
+.ms>button::after{content:"▾";position:absolute;right:2px;color:var(--muted)}
+.ms>button b{font-weight:600}
+.pn{display:none;position:absolute;top:100%;left:0;z-index:20;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.18);padding:6px;width:330px;max-height:380px;flex-direction:column}
+.ms.open .pn{display:flex}
+.pn input[type=search]{border:0;border-bottom:1px solid var(--line);background:none;padding:4px;margin-bottom:4px;font-size:14px}
+.pn .acts{display:flex;gap:10px;font-size:13px;margin-bottom:4px}
+.pn .acts button{border:0;background:none;color:var(--blue);cursor:pointer;padding:2px}
+.pn .opts{overflow:auto}
+.pn .opts label{display:flex;gap:6px;align-items:center;min-height:28px;padding:0 4px;font-size:14px;cursor:pointer}
+.pn .opts label:hover{background:var(--soft)}
+.val{display:inline-flex;align-items:center;gap:8px}
+.val output{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;min-width:150px}
+.dual{position:relative;width:300px;height:22px}
+.dual .track,.dual .fill{position:absolute;top:9px;height:4px;border-radius:2px}
+.dual .track{left:8px;right:8px;background:var(--line)}
+.dual .fill{background:#B45309}
+.dual input{position:absolute;left:0;top:0;width:100%;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:none;height:22px}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid #B45309;margin-top:3px;cursor:grab}
+.dual input::-moz-range-track{background:none}
+.dual input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid #B45309;cursor:grab}
+.dual input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--blue);outline-offset:2px}
+.ticks{position:relative;width:300px;height:13px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.vbox{display:flex;flex-direction:column}
+#theme{margin-left:auto;border:1px solid #4B5563;background:none;color:#D1D5DB;font-size:12px;padding:2px 10px;border-radius:4px;cursor:pointer}
+#theme:hover{color:#fff;border-color:#9CA3AF}
+th.drag{opacity:.4}th.over{box-shadow:inset 3px 0 0 #1D4ED8}
+#q{border:0;border-bottom:1px solid var(--line);background:none;padding:3px 2px;width:260px;font-size:14px}
+#q:focus,.f select:focus,.ms>button:focus{outline:none;border-bottom:2px solid var(--blue)}
+.sum{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.sum b{color:var(--ink)}
+.tw{flex:1;margin:4px 12px 0;background:var(--card);border:1px solid #9CA3AF;overflow:auto}
+table{border-collapse:collapse;font-size:14px;table-layout:fixed}
+th,td{padding:3px 8px;text-align:left;white-space:nowrap;border:1px solid var(--line);overflow:hidden;text-overflow:ellipsis}
+th{position:sticky;top:0;z-index:1;background:var(--soft);font-size:12.5px;font-weight:600;cursor:pointer;user-select:none;overflow:visible}
+th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+th.x{cursor:default}
+td.rn{background:light-dark(#F1F2F4,#24282E);color:var(--muted);text-align:right;font-size:12px}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+td.b{padding:1px 4px;text-align:center}
+td.b button{border:1px solid var(--line);background:var(--card);border-radius:3px;font-size:12px;padding:1px 6px;cursor:pointer;color:var(--blue)}
+td.b button:hover{border-color:var(--blue)}
+tbody tr:nth-child(even) td:not(.rn){background:light-dark(#FAFAF8,#202328)}
+tbody tr:hover td:not(.rn){background:light-dark(#EEF4FF,#23304A)}
+.rz{position:absolute;top:0;right:-4px;width:9px;height:100%;cursor:col-resize;z-index:2}
+.rz:hover,.rz.on{background:#1D4ED8;opacity:.5}
+.note{flex:none;margin:3px 12px 5px;font-size:11.5px;color:var(--muted)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0;width:min(760px,94vw);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dh{display:flex;justify-content:space-between;gap:12px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+dialog h2{margin:0;font-size:18px}
+.dh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.dh button{border:1px solid var(--line);background:var(--card);padding:5px 12px;cursor:pointer;border-radius:4px}
+dialog dl{margin:0;padding:6px 16px 14px;display:grid;grid-template-columns:minmax(150px,230px) 1fr;font-size:14px}
+dialog dt,dialog dd{padding:5px 0;border-bottom:1px solid light-dark(#EEF0F2,#2A2E34);margin:0}
+dialog dt{color:var(--muted);padding-right:12px}
+dialog dd{overflow-wrap:anywhere}
+.sig{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px;background:light-dark(#FEF3C7,#3B2F0E);color:light-dark(#92400E,#FCD34D);margin:0 4px 2px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header>Contracts ending soon <span>Washington State agency contracts · FY2025 filings</span><button type="button" id="theme" title="Switch light or dark colors">Colors: Auto</button></header>
+
+<div class="f">
+  <span class="k">Show:</span>
+  <label><input type="checkbox" id="s_exp" checked>Expiring contracts</label>
+  <select id="mo" aria-label="Expiring within"><option value="3">within 3 months</option><option value="6">within 6 months</option><option value="9">within 9 months</option><option value="12">within 12 months</option></select>
+  <label title="Active contracts amended at least once"><input type="checkbox" id="s_amd">Contract amendments</label>
+  <label title="Contracts that started in the last 12 months"><input type="checkbox" id="s_new">New awards / competitors</label>
+  <label title="Active statewide and DES master contracts. Off-contract payments come from Open Checkbook and aren't in this view yet."><input type="checkbox" id="s_mst">Off-contract &amp; master-contract activity</label>
+  <label title="Vendor's name also appears as a recipient in the state's Climate Commitment Act FY26 report"><input type="checkbox" id="s_cca">Climate Commitment Act awards</label>
+</div>
+<div class="f">
+  <div class="ms" id="m_cat"></div>
+  <div class="ms" id="m_ag"></div>
+  <div class="ms" id="m_pr"></div>
+  <span class="val" role="group" aria-label="Contract value range"><span class="k">Value</span><span class="vbox"><span class="dual"><span class="track"></span><span class="fill" id="vfill"></span><input id="vmin" type="range" min="0" max="1000" step="1" aria-label="Lowest contract value"><input id="vmax" type="range" min="0" max="1000" step="1" aria-label="Highest contract value"></span><span class="ticks" aria-hidden="true"><span style="left:0">$0</span><span style="left:20%">$10K</span><span style="left:40%">$100K</span><span style="left:60%">$1M</span><span style="left:80%">$10M</span><span style="left:100%">No max</span></span></span><output id="vout"></output></span>
+  <input id="q" type="search" placeholder="Search contract descriptions…" aria-label="Search contract descriptions">
+  <span class="sum" id="sum">Loading…</span>
+</div>
+
+<div class="tw"><table><colgroup></colgroup><thead><tr></tr></thead><tbody id="list"></tbody></table></div>
+<p class="note">Source: data.wa.gov agency contracts, FY2025 filings. Shows active contracts (or ones started in the last year) with a reported value above $0. Checked signals combine with "or". Spending category is grouped from the state's object code. End dates are the latest on file, so later extensions may not show.</p>
+</div>
+
+<dialog id="dlg"><div class="dh"><div><h2 id="dT"></h2><p id="dS"></p></div><button type="button" id="dX">Close</button></div><dl id="dL"></dl></dialog>
+
+<script>
+{
+const LO=1e3,DEC=5,ST=1000;
+const posToVal=p=>{if(p<=0)return 0;if(p>=ST)return Infinity;const v=LO*Math.pow(10,DEC*p/ST),m=Math.pow(10,Math.floor(Math.log10(v))-1);return Math.round(v/m)*m;};
+const IND=0,END=1,VAL=2,AG=3,NO=4,VEN=5,OBJ=6,DESC=7,PROC=8,ROWS=9,START=10,CMIN=11,CCA=12,EXTRA=13;
+const COLS=[{t:"",w:62,x:1},{t:"#",w:48,x:1},{t:"Object (spending category)",c:OBJ,w:280},{t:"Contract description",c:DESC,w:320},{t:"Current vendor",c:VEN,w:260},{t:"Amount",c:VAL,w:130,n:1},{t:"Agency",c:AG,w:280},{t:"Ends",c:END,w:104,n:1}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n===Infinity?"no max":n>=1e6?"$"+(n/1e6).toLocaleString("en-US",{maximumFractionDigits:1})+"M":n>=1e3?"$"+Math.round(n/1e3)+"K":"$"+n;
+const usd=n=>n==null?"":"$"+Math.round(n).toLocaleString("en-US");
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const now=new Date(),today=ds(now);
+const addM=n=>{const d=new Date(now);d.setMonth(d.getMonth()+n);return ds(d);};
+const yearAgo=addM(-12);
+let rows=[],hits=[],sc=VAL,sd=-1,lastRz=0;
+const MS={};
+
+function multi(id,label,items,search){
+  const el=$(id),sel=new Set();
+  el.innerHTML=`<button type="button"></button><div class="pn">${search?'<input type="search" placeholder="Find…">':""}<div class="acts"><button type="button" data-a="all">Select all</button><button type="button" data-a="none">Clear</button></div><div class="opts"></div></div>`;
+  const btn=el.querySelector("button"),opts=el.querySelector(".opts"),find=el.querySelector("input[type=search]");
+  const draw=()=>{const q=(find?.value||"").toLowerCase();opts.innerHTML=items.filter(i=>i.toLowerCase().includes(q)).map(i=>`<label><input type="checkbox" value="${esc(i)}" ${sel.has(i)?"checked":""}>${esc(i)}</label>`).join("");};
+  const head=()=>{btn.innerHTML=`<span class="k">${label}:</span> <b>${!sel.size?"All":sel.size===1?esc([...sel][0]):sel.size+" selected"}</b>`;btn.title=[...sel].join(", ");};
+  btn.onclick=e=>{e.stopPropagation();const o=el.classList.contains("open");document.querySelectorAll(".ms.open").forEach(m=>m.classList.remove("open"));if(!o){el.classList.add("open");draw();find?.focus();}};
+  el.querySelector(".pn").addEventListener("click",e=>e.stopPropagation());
+  opts.addEventListener("change",e=>{const v=e.target.value;e.target.checked?sel.add(v):sel.delete(v);head();apply();});
+  el.querySelector(".acts").onclick=e=>{const a=e.target.dataset.a;if(!a)return;sel.clear();if(a==="all")items.forEach(i=>sel.add(i));draw();head();apply();};
+  find?.addEventListener("input",draw);
+  head();MS[id]=sel;
+}
+document.addEventListener("click",()=>document.querySelectorAll(".ms.open").forEach(m=>m.classList.remove("open")));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ms.open").forEach(m=>m.classList.remove("open"));});
+
+const isExp=(r,until)=>r[END]>=today&&r[END]<=until;
+const isAmd=r=>r[ROWS]>1&&(r[END]>=today||!r[END]);
+const isNew=r=>r[START]&&r[START]>=yearAgo&&r[START]<=today;
+const isMst=r=>r[PROC]==="Statewide / master contract"&&(r[END]>=today||!r[END]);
+const isCca=r=>!!r[CCA];
+function signals(r,until){const s=[];if(isExp(r,until))s.push("Expiring");if(isAmd(r))s.push("Amended");if(isNew(r))s.push("New award");if(isMst(r))s.push("Master contract");if(isCca(r))s.push("CCA recipient");return s;}
+
+function apply(){
+  let a=+$("vmin").value,b=+$("vmax").value;
+  if(a>b){if(document.activeElement===$("vmin"))$("vmin").value=a=b;else $("vmax").value=b=a;}
+  $("vmin").style.zIndex=a>ST*.9?3:2;
+  const f=$("vfill");f.style.left=`calc(8px + (100% - 16px) * ${a/ST})`;f.style.width=`calc((100% - 16px) * ${(b-a)/ST})`;
+  const lo=posToVal(a),hi=posToVal(b);$("vout").textContent=`${lo?usd(lo):"$0"} – ${hi===Infinity?"no max":usd(hi)}`;
+  const until=addM(+$("mo").value),q=$("q").value.trim().toLowerCase();
+  const on={exp:$("s_exp").checked,amd:$("s_amd").checked,nw:$("s_new").checked,mst:$("s_mst").checked,cca:$("s_cca").checked};
+  const any=Object.values(on).some(Boolean);
+  const cat=MS.m_cat,ag=MS.m_ag,pr=MS.m_pr;
+  if(!cat)return;
+  hits=rows.filter(r=>{
+    if(r[VAL]<lo||r[VAL]>hi)return false;
+    if(cat.size&&!cat.has(r[IND]))return false;
+    if(ag.size&&!ag.has(r[AG]))return false;
+    if(pr.size&&!pr.has(r[PROC]))return false;
+    if(q&&!String(r[DESC]).toLowerCase().includes(q))return false;
+    if(!any)return r[END]>=today||!r[END];
+    return (on.exp&&isExp(r,until))||(on.amd&&isAmd(r))||(on.nw&&isNew(r))||(on.mst&&isMst(r))||(on.cca&&isCca(r));
+  });
+  hits.sort((x,y)=>{const p=x[sc]??"",q2=y[sc]??"";return (p<q2?-1:p>q2?1:0)*sd;});
+  const tot=hits.reduce((s,r)=>s+r[VAL],0);
+  $("sum").innerHTML=`<b>${hits.length.toLocaleString()}</b> contracts · <b>${usd(tot)}</b>`;
+  $("list").innerHTML=hits.map((r,i)=>"<tr>"+ORDER.map(ci=>{const c=COLS[ci];if(ci===0)return `<td class="b"><button type="button" data-i="${i}">Detail</button></td>`;if(ci===1)return `<td class="rn">${i+1}</td>`;const v=c.c===VAL?usd(r[VAL]):r[c.c];return `<td${c.n?' class="n"':""} title="${esc(v)}">${esc(v)}</td>`;}).join("")+"</tr>").join("");
+}
+
+$("list").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const r=hits[+b.dataset.i];const until=addM(+$("mo").value);
+  $("dT").textContent=r[VEN];$("dS").innerHTML=signals(r,until).map(s=>`<span class="sig">${esc(s)}</span>`).join("")+esc(r[AG]);
+  const growth=r[CMIN]&&r[VAL]>r[CMIN]?` (up ${Math.round((r[VAL]/r[CMIN]-1)*100)}% from ${usd(r[CMIN])})`:"";
+  const F=[["Current vendor",r[VEN]],["Agency",r[AG]],["Agency contract number",r[NO]],["Object (spending category)",r[OBJ]],["Industry group",r[IND]],["Contract description",r[DESC]],["Contract value",usd(r[VAL])+growth],["Start date",r[START]],["End date",r[END]],["Procurement method",r[PROC]],["Filings on record (original + amendments)",r[ROWS]],["Climate Commitment Act",r[CCA]?"Vendor name also appears as a CCA recipient":"No match"]];
+  Object.entries(r[EXTRA]||{}).forEach(([k,v])=>F.push([k,typeof v==="number"?usd(v):v]));
+  $("dL").innerHTML=F.filter(([,v])=>v!==""&&v!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  $("dlg").showModal();});
+$("dX").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close();});
+
+const KEY="wws_colw_v2",OKEY="wws_colorder_v1";let W=COLS.map(c=>c.w),ORDER=COLS.map((c,i)=>i);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===W.length)W=s;}catch{}
+try{const o=JSON.parse(localStorage.getItem(OKEY));if(Array.isArray(o)&&o.length===ORDER.length&&[...o].sort((a,b)=>a-b).every((v,i)=>v===i))ORDER=o;}catch{}
+const cg=document.querySelector("colgroup"),hr=document.querySelector("thead tr"),tb=document.querySelector("table");
+const fit=()=>{tb.style.width=W.reduce((a,b)=>a+b,0)+"px";};
+const saveW=()=>{try{localStorage.setItem(KEY,JSON.stringify(W));}catch{}};
+function buildHead(){
+  cg.innerHTML=ORDER.map(ci=>`<col style="width:${W[ci]}px">`).join("");
+  hr.innerHTML=ORDER.map(ci=>{const c=COLS[ci];return `<th class="${c.x?"x":""} ${c.n?"n":""}" data-ci="${ci}" ${c.c!=null?`data-c="${c.c}" draggable="true" title="Drag to move, click to sort"`:""} ${c.c===sc?`aria-sort="${sd>0?"ascending":"descending"}"`:""}>${esc(c.t)}</th>`;}).join("");
+  const cols=cg.querySelectorAll("col");fit();
+  hr.querySelectorAll("th").forEach((th,k)=>{const ci=+th.dataset.ci;if(COLS[ci].x)return;
+    const h=document.createElement("span");h.className="rz";h.title="Drag to resize, double-click to reset";th.appendChild(h);
+    h.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();th.draggable=false;h.setPointerCapture(e.pointerId);h.classList.add("on");const x0=e.clientX,w0=W[ci];
+      const mv=ev=>{W[ci]=Math.max(50,w0+ev.clientX-x0);cols[k].style.width=W[ci]+"px";fit();};
+      const up=()=>{h.classList.remove("on");th.draggable=true;h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);lastRz=Date.now();saveW();};
+      h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);});
+    h.addEventListener("dblclick",e=>{e.stopPropagation();W[ci]=COLS[ci].w;cols[k].style.width=W[ci]+"px";fit();saveW();});
+    th.addEventListener("dragstart",e=>{dragCi=ci;th.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(ci));}catch{}});
+    th.addEventListener("dragend",()=>{th.classList.remove("drag");hr.querySelectorAll(".over").forEach(x=>x.classList.remove("over"));dragCi=null;});
+    th.addEventListener("dragover",e=>{if(dragCi==null||dragCi===ci)return;e.preventDefault();hr.querySelectorAll(".over").forEach(x=>x.classList.remove("over"));th.classList.add("over");});
+    th.addEventListener("drop",e=>{e.preventDefault();if(dragCi==null||dragCi===ci)return;const from=ORDER.indexOf(dragCi);ORDER.splice(from,1);ORDER.splice(ORDER.indexOf(ci),0,dragCi);try{localStorage.setItem(OKEY,JSON.stringify(ORDER));}catch{}lastRz=Date.now();buildHead();apply();});
+  });
+}
+let dragCi=null;buildHead();
+hr.addEventListener("click",e=>{const th=e.target.closest("th[data-c]");if(!th||e.target.closest(".rz")||Date.now()-lastRz<300)return;const c=+th.dataset.c;sd=c===sc?-sd:(c===VAL?-1:1);sc=c;buildHead();apply();});
+
+$("vmin").value=0;$("vmax").value=ST;
+const TH=["auto","light","dark"],TKEY="wws_theme";let tm="auto";try{tm=localStorage.getItem(TKEY)||"auto";}catch{}
+const setTheme=()=>{if(tm==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",tm);$("theme").textContent="Colors: "+tm[0].toUpperCase()+tm.slice(1);};
+if(tm!=="auto")setTheme();else $("theme").textContent="Colors: Auto";$("theme").onclick=()=>{tm=TH[(TH.indexOf(tm)+1)%3];try{localStorage.setItem(TKEY,tm);}catch{}setTheme();};
+["s_exp","s_amd","s_new","s_mst","s_cca","mo","vmin","vmax"].forEach(i=>$(i).addEventListener("input",apply));
+let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(apply,200);});
+fetch("contracts.json").then(r=>r.json()).then(d=>{rows=d;
+  const u=i=>[...new Set(d.map(r=>r[i]))].filter(Boolean).sort();
+  multi("m_cat","Spending categories",u(IND));multi("m_ag","Agencies",u(AG),true);multi("m_pr","Procurement methods",u(PROC));
+  apply();}).catch(()=>{$("sum").textContent="Couldn't load the contract data.";});
+}
+</script>
+</body>
+</html>

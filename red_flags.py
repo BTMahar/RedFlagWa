@@ -14,8 +14,9 @@ Each flag also carries, for the page's filters and contract panel:
 and the output has a "contracts" lookup: the Agency Contracts records for
 every flagged vendor, grouped by agency.
 
-Output: docs/flags_data.json  (and docs/flags_data.js, the same data as a script,
-so the page also works when opened straight from disk)
+Output: docs/flags_data.json, and docs/sheet_pay.js, sheet_contracts.js and
+sheet_detail.js, which the spreadsheet pages load (scripts, so the pages also
+work when opened straight from disk). See sheets.py and matching.py.
 
 Needs, in data/ (--fetch downloads all of them; fetch_wa_spending.py also
 makes the first two):
@@ -41,6 +42,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+
+import sheets
+from matching import HOW, MATCH_AT, match_vendors
 
 # ---------------------------------------------------------------- settings
 # Floors for what gets kept as a candidate. The page's sliders can't go lower
@@ -453,8 +457,16 @@ def build(data):
     months = sorted(cb["ym"].unique())
     out = {"checks": {}}
 
-    # contract-type spending, by agency + vendor
-    ct = biz[biz["Category"].isin(CONTRACT_CATS) | biz["SubCategory"].isin(CONTRACT_SUBCATS)]
+    # Which contract vendor each paid vendor is, with a score (matching.py)
+    pairs = biz.groupby(["Agy", "vkey"])["Vendor"].first().reset_index()
+    match = match_vendors(zip(pairs["Agy"], pairs["Vendor"], pairs["vkey"]), con, con_rows, norm)
+    out["match_counts"] = [sum(1 for m in match.values() if m[1] == i) for i in range(len(HOW))]
+
+    # contract-type spending, by agency + vendor. A payment is filed under the name on the matched
+    # contract, so checks 1-3 see a vendor's contracts even when the two names are spelled differently.
+    ct = biz[biz["Category"].isin(CONTRACT_CATS) | biz["SubCategory"].isin(CONTRACT_SUBCATS)].copy()
+    ct["vkey"] = [m[2] if m[0] >= MATCH_AT else k for m, k in
+                  ((match[int(a), k], k) for a, k in zip(ct["Agy"], ct["vkey"]))]
     pair_pay = ct.groupby(["Agy", "vkey"]).agg(vendor=("Vendor", "first"), paid=("Amount", "sum")).reset_index()
     pair_con = con.groupby(["agy", "vkey"]).agg(
         value=("cost", "sum"), n=("agency_contract_no", "nunique"), end=("end", "max"),
@@ -579,6 +591,9 @@ def build(data):
         "people_shown": int(cb.loc[cb["person"], "Vendor"].nunique()) if SHOW_INDIVIDUALS else 0,
         "contract_datasets": CONTRACT_DATASETS,
     }
+    # the spreadsheet pages' files (sheets.py); the agency list tells contract_extras.py which to look up
+    out["sheets"] = sheets.build(out, biz, con, match, agency_name, FLOOR, _text, _agname)
+    out["meta"]["agencies"] = sorted(out["sheets"]["pay"]["t"]["ag"])
     return out
 
 
@@ -896,15 +911,17 @@ def main():
     out = build(Path(a.data))
     dest = Path(a.out)
     dest.mkdir(parents=True, exist_ok=True)
+    sheets.write(dest, out.pop("sheets"))
+    counts = out.pop("match_counts")
     text = json.dumps(out, separators=(",", ":"), default=str)
     (dest / "flags_data.json").write_text(text)
-    (dest / "flags_data.js").write_text("window.FLAGS_DATA=" + text + ";\n")
     seo(dest, a.site_url, out["meta"]["built_at"][:10])
     ads(dest, a.adsense_id, a.contact_email, out["meta"]["built_at"][:10])
     for k, v in out["checks"].items():
         print(f"check {k}: {'not run' if v is None else str(len(v)) + ' candidates'}")
     n_con = sum(g["n"] for v in out["contracts"].values() for g in v.values())
     print(f"contracts attached for {len(out['contracts']):,} flagged vendors ({n_con:,} contract records)")
+    print("vendor names matched to contracts: " + "; ".join(f"{h.lower()} {n:,}" for h, n in zip(HOW, counts)))
     print(f"individual payees shown: {out['meta']['people_shown']:,}, hidden: {out['meta']['people_hidden']:,}; wrote {dest / 'flags_data.json'} ({len(text) / 1e6:.1f} MB)")
 
 
