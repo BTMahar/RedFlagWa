@@ -13,7 +13,8 @@ WHAT'S IN THIS FOLDER
   matching.py          Scores vendor names on payments against names on contracts.
   sheets.py            Writes the data files for the spreadsheet pages.
   cca.py               Downloads the Climate Commitment Act awards.
-  agency_sites.py      Finds agency websites (used by the two scripts above).
+  agency_sites.py      Finds agency websites (used by cca.py and contract_extras.py).
+  law_check.py         Compares them with the law. cca.py runs it for you.
   websites.py          Looks up vendor websites (see below).
   data                 The downloaded state files. Made the first time you update.
   docs                 Everything that goes on the web (see below).
@@ -23,6 +24,8 @@ THE SITE FOLDER
   contracts.html       State agency contracts.
   vendor-alerts.html   Vendor alerts: contracts ending soon, by line of work.
   climate_awards.html  Climate awards.
+  climate_law.html     How climate spending compares with the shares in the law.
+                       Needs climate_law.js, climate_law.css and law_data.js.
   sheets.js, sheets.css  The spreadsheet these four pages share.
   sheet_*.js           The data they show. Rebuilt by the update.
   data-problems.html   Problems with the state's spending data.
@@ -33,8 +36,8 @@ THE SITE FOLDER
 USING IT
   1. Double-click "index.html" in the docs folder. It works without the
      internet, except for the fonts.
-  2. Pick filters on the left, or type in the boxes under the headings. The dollar
-     range starts at $1,000,000. Cut-offs for the red flags are under "Flag cut-offs".
+  2. Pick filters on the left, including dates. The dollar range starts at
+     $1,000,000. Cut-offs for the red flags are under "Flag cut-offs".
   3. Click a row, then use the buttons above the sheet: "See detail", "Investigate
      with AI", "Discussion", "Records request" and so on. Your column layout and
      cut-offs are remembered in that browser.

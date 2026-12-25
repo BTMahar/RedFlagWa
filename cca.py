@@ -59,6 +59,7 @@ import pandas as pd
 import requests
 
 from agency_sites import agency_sites, match
+import law_check
 from red_flags import SHOW_INDIVIDUALS, is_individual, load_checkbook, norm
 
 LAYER = "https://services.arcgis.com/bCYnGqM4FMTBSjd1/arcgis/rest/services/CCA2527/FeatureServer/0"
@@ -279,6 +280,7 @@ def main():
     (dest / "cca_data.json").write_text(s, encoding="utf-8")
     (dest / "cca_data.js").write_text("window.CCA_DATA=" + s + ";\n", encoding="utf-8")
     link_pages(dest)
+    law_check.write(dest, data)
     m = out["meta"]
     print(f"{m['records']:,} CCA records, ${m['total']:,} total; individual payees shown: {m['people_shown']:,}, hidden: {m['people_hidden']:,}")
     print(f"wrote {dest / 'cca_data.js'} ({len(s) / 1e6:.1f} MB)")

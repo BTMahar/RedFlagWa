@@ -2,7 +2,8 @@
    FieldHelp.apply(root) finds the field names (fact labels and table headings)
    inside root, underlines the ones with a description, and shows the
    description in a small box when the mouse points at the name or it gets
-   keyboard focus. Used by index.html and climate_awards.html. */
+   keyboard focus. The filter headings in the left menu use the same box: sheets.js
+   gives them data-fh (the text) and data-beside (show it next to the menu). */
 (function () {
   var D = {
     // ---- the spreadsheet pages: columns and match fields
@@ -15,6 +16,8 @@
     'Paid since Jul 2025': 'What Open Checkbook shows this vendor was paid since July 2025, in every spending category.',
     'Red flags': 'Checks this record set off. A flag means worth a closer look, not proof of wrongdoing.',
     'What it’s for': 'The agency’s description of the work, or its spending category when no description was given.',
+    'Payments': 'How these payments line up with this contract’s dates.',
+    'Months paid': 'How many months had a payment. Open Checkbook gives one total per month.',
     // ---- vendor payments: the flag's facts
     'Total paid, 2025–27': 'What Open Checkbook shows this agency paid this vendor since July 2025 (the 2025–27 budget period), counting the payment types this check looks at.',
     'Reported contract value': 'The total value of this agency’s contracts with this vendor, as the agency reported them in the Agency Contracts data on data.wa.gov.',
@@ -129,23 +132,31 @@
     for (var i = 0; i < RX.length; i++) if (RX[i][0].test(label)) return RX[i][1];
     return '';
   }
-  var tip;
+  var tip, on = null, keys = false;   // on = the name whose box is showing, keys = it got there by keyboard
   function show(el) {
+    on = el;
     if (!tip) { tip = document.createElement('div'); tip.className = 'fh-tip'; tip.id = 'fh-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
-    tip.textContent = el.getAttribute('data-fh');
+    tip.textContent = el.getAttribute('data-fh'); tip.classList.toggle('beside', el.hasAttribute('data-beside'));
     tip.style.display = 'block';
     var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     var x = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), y = r.bottom + 6;
     if (y + h > window.innerHeight - 8) y = r.top - h - 6;
+    if (el.hasAttribute('data-beside')) {   // a filter heading: put the box next to the menu, so it doesn't cover the choices
+      var right = (el.closest('#side') || el).getBoundingClientRect().right + 8;
+      if (right + w <= window.innerWidth - 8) { x = right; y = r.top; }
+      y = Math.max(8, Math.min(y, window.innerHeight - h - 8));
+    }
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
     el.setAttribute('aria-describedby', 'fh-tip');
   }
-  function hide(el) { if (tip) tip.style.display = 'none'; if (el) el.removeAttribute('aria-describedby'); }
-  document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('[data-fh]'); if (el) show(el); });
+  function hide(el) { on = null; if (tip) tip.style.display = 'none'; if (el) el.removeAttribute('aria-describedby'); }
+  document.addEventListener('mouseover', function (e) { var el = e.target.closest && e.target.closest('[data-fh]'); if (el && el.getAttribute('data-fh')) { keys = false; show(el); } });
   document.addEventListener('mouseout', function (e) { var el = e.target.closest && e.target.closest('[data-fh]'); if (el && !el.contains(e.relatedTarget)) hide(el); });
-  document.addEventListener('focusin', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-fh')) show(e.target); });
-  document.addEventListener('focusout', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-fh')) hide(e.target); });
-  window.addEventListener('scroll', function () { hide(); }, { passive: true });
+  // the name itself, or the one inside a drop-down heading reached with the keyboard
+  function named(t) { return !t.matches ? null : t.matches('[data-fh]') ? t : t.matches('.ms>button:focus-visible') ? t.querySelector('[data-fh]') : null; }
+  document.addEventListener('focusin', function (e) { var el = named(e.target); if (el && el.getAttribute('data-fh')) { keys = true; show(el); } });
+  document.addEventListener('focusout', function (e) { if (on && e.target.contains(on)) hide(on); });
+  window.addEventListener('scroll', function () { if (on) { if (keys) show(on); else hide(on); } }, { passive: true, capture: true });
   window.FieldHelp = {
     describe: find,
     apply: function (root) {

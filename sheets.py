@@ -2,6 +2,7 @@
 
   docs/sheet_pay.js        vendors, the agencies that paid them, match scores and red flag figures
   docs/sheet_contracts.js  contracts, with what was paid while each one was open
+  docs/sheet_months.js     what was paid each month, for the "Dates paid" filter; loaded when it is used
   docs/sheet_detail.js     amendment lists and contract-by-contract figures; loaded when a detail opens
 
 Rows are lists and repeated text is numbered (the tables in "t") to keep the files small. sheets.js
@@ -80,7 +81,7 @@ def build(out, biz, con, match, agency_name, floor, text, agname):
         if round(x, 2):
             by_pair[int(a), k].append((_idx(ym), float(x)))
 
-    vendors, where, shared = [], {}, defaultdict(lambda: [0.0, 0, 0.0, 0])
+    vendors, monthly, where, shared = [], [], {}, defaultdict(lambda: [0.0, 0, 0.0, 0])
     tied = defaultdict(list)                          # agency + contract vendor -> payment rows that match it
     start = _idx(FROM)
     for a, vendor, k, paid, kd, cats in out["payees"]:   # biggest first
@@ -109,9 +110,12 @@ def build(out, biz, con, match, agency_name, floor, text, agname):
             where[k] = len(vendors)
             site = out["websites"].get(vendor, "")
             vendors.append([vendor, k, kind(kd), site, []])
+            monthly.append([])
         v = vendors[where[k]]
         v[4].append([ag(a), paid, [cat(c) for c in cats], score, how, cname if cname.upper() != vendor.upper() else "", split,
                      ids, len(live), {str(c): f for c, f in figures.get((a, k), {}).items()}])
+        by = {m - start: round(x) for m, x in by_pair[n, k] if round(x)}   # [months after FROM, amount, amount, ...]
+        monthly[where[k]].append([min(by), *(by.get(i, 0) for i in range(min(by), max(by) + 1))] if by else [])
         if rows:
             tied[n, ck].append((where[k], len(v[4]) - 1))
     paid_through = _idx(meta["payments_through"])
@@ -138,7 +142,7 @@ def build(out, biz, con, match, agency_name, floor, text, agname):
     pay["t"]["ag"] = lists(ag)                        # last: contracts add agencies too
     detail = {"amend": {f'{r["agency"]}|{r["no"]}': r["rows"] for r in chk["12"]},
               "per": {f'{r["agency"]}|{r["vk"]}': r["per"] for r in chk["1"] if r["per"]}}
-    return {"pay": pay, "contracts": conf, "detail": detail}
+    return {"pay": pay, "contracts": conf, "months": {"from": FROM, "rows": monthly}, "detail": detail}
 
 
 def write(dest, data):

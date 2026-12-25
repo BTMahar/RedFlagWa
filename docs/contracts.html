@@ -24,19 +24,19 @@
 <body>
 <div class="app" data-sheet="con">
 <header class="site"><a class="brand" href="index.html">Watch WA Spend</a>
-<nav aria-label="Main"><a href="index.html">Vendor payments</a><a href="contracts.html" aria-current="page">Contracts</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html">About the data</a></nav>
-<div class="r"><span id="ai-pick-slot"></span><button type="button" id="ftog" aria-expanded="true">Hide filters</button><button type="button" id="theme">Colors: Auto</button><button type="button" id="sub" hidden>Subscribe</button></div></header>
+<nav aria-label="Main"><a href="index.html">Vendor payments</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html">About the data</a></nav>
+<div class="r"><span id="ai-pick-slot"></span><button type="button" id="ftog" aria-expanded="true">Hide filters</button><label>Colors <select id="theme"></select></label><button type="button" id="sub" hidden>Subscribe</button></div></header>
 </div>
 <main class="more" id="about">
 <h1>Washington State agency contracts</h1>
-<p>Contracts that state agencies reported to the Department of Enterprise Services, with what the same agency paid the vendor since July 2025. Open a contract to see how those payments line up with its dates.</p>
+<p>Contracts that state agencies reported to the Department of Enterprise Services, listed when the same agency paid the vendor during the contract’s dates, since July 2025. Open a contract to see how those payments line up with its dates.</p>
 <p><span data-asof></span></p>
 <p><a href="data-problems.html"><strong>The state doesn’t publish the keys that connect its own records.</strong> Read why that affects what you see here.</a></p>
 <h2>Using the sheet</h2>
 <ul>
-<li>Pick filters on the left, or type in the boxes under the headings. In dollar columns you can type something like <b>&gt;500k</b>.</li>
+<li>Pick filters on the left. Point at a filter’s name to see what it does. They follow the same order as the columns. “Dates” finds contracts by when they start, end or are open.</li>
 <li>Click a heading to sort. Drag a heading to move the column, or its edge to resize it. This browser remembers your layout.</li>
-<li>Click a row to select it. The buttons above the sheet then work on that record. Arrow keys move, the right arrow opens a row, and Enter shows its detail.</li>
+<li>Click a row to select it and open what’s inside. Click it again to close it. The buttons above the sheet then work on that record. Arrow keys move, the right arrow opens a row, and Enter shows its detail.</li>
 <li>“Investigate with AI” opens an AI assistant in a new tab with a ready-made question. “Records request” writes a public records request you can send yourself. “Discussion” shows and adds public comments.</li>
 </ul><h2>How payments and contracts are matched</h2>
 <p>Washington publishes no key that ties a payment to a contract. Two columns show how sure each match is.</p>
@@ -44,7 +44,7 @@
 <dt>Name match</dt><dd>How alike the vendor’s name is on the payment and on the contract, out of 100, within one agency. 100 means the same name once “Inc”, “LLC” and punctuation are removed, the same name cut short (Open Checkbook keeps 32 letters), or the contract’s trade name. Scores from 90 to 99.9 are close spellings: likely the same vendor, but check. Below 90 counts as no contract found, and the detail shows the closest name.</dd>
 <dt>Date match</dt><dd>Open Checkbook gives one total per month. “One contract” means only one contract with that agency was open in the months paid. “Shared” means several were open, so there’s no telling which one the money was for, and it counts under each. “Outside dates” means no contract was open. “Mixed” is a combination.</dd>
 <dt>Vendor, agency, contract</dt><dd>Open a vendor to see the agencies that paid it, and an agency to see its contracts. Don’t add up contracts marked “Shared” or “Mixed”: the same payments can appear under more than one.</dd>
-</dl><h2>What’s in the list</h2><p>Every contract that is still open, plus ended ones for vendors paid since July 2025 and contracts with a red flag. A value of $0 is common for client services and often means the contract has no maximum.</p><h3>Red flags on contracts</h3>    <dl>
+</dl><h2>What’s in the list</h2><p>Contracts with at least one month, since July 2025, when the agency paid the vendor while the contract was open. Contracts with no payment on record are left out unless you check “Include contracts with no payments” on the left. That includes every contract of the state’s public universities, community colleges and technical colleges, because Open Checkbook doesn’t publish their payments, and most agreements between governments, because those payments are left out here. A blank doesn’t mean nothing was paid. A value of $0 is common for client services and often means the contract has no maximum.</p><h3>Red flags on contracts</h3>    <dl>
       <dt>Many amendments</dt><dd>Contracts with at least the chosen number of amendments in the Agency Contracts data (fiscal years 2023–2026, the years that record amendment numbers), whose largest reported value is at least the smallest flag amount. An amendment reported again in a later year counts once. Each amendment is listed with the agency’s own note. Agencies report amendment amounts differently: some give the contract’s new total, some only the amount added, and some $0. So no growth percentage is calculated.</dd>
       <dt>Vague purpose</dt><dd>Contracts in the fiscal year 2026 Agency Contracts data whose purpose is only a catch-all spending category starting with “Other” (such as “Other Contractual Services”), with no description of the work in any year reported, and a value of at least the smallest flag amount. Other large contracts with no description aren’t flagged; they get a “No description given” badge in the contract tables.</dd>
     </dl>

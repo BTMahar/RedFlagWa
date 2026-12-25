@@ -87,13 +87,14 @@ header.top .brand{font-size:17px;font-weight:700;letter-spacing:0}header.top nav
 header.top nav a,header.top nav a[aria-current]{padding:12px 11px;letter-spacing:0;color:#D1D5DB;border:0}
 header.top nav a[aria-current]{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 #F59E0B}
 h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}.panel{border-radius:12px}footer{font-style:normal}
+.k.dt{color:#1D4ED8;border-color:#1D4ED8}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#">Watch WA Spend</a>
   <nav aria-label="Main">
-    <a href="index.html">Vendor payments</a><a href="contracts.html">Contracts</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html" aria-current="page">About the data</a>
+    <a href="index.html">Vendor payments</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html" aria-current="page">About the data</a>
   </nav>
 </div></header>
 
@@ -124,6 +125,7 @@ h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}
     <div class="legend">
       <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#1A1D21" stroke-width="2"/><line x1="8" y1="2" x2="8" y2="14" stroke="#1A1D21" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#1A1D21" stroke-width="2" fill="none"/></svg>Linked by a published ID (exact)</span>
       <span><svg width="64" height="16" aria-hidden="true"><line x1="6" y1="8" x2="58" y2="8" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/><line x1="8" y1="2" x2="8" y2="14" stroke="#B45309" stroke-width="2"/><path d="M46 8 L58 2 M46 8 L58 8 M46 8 L58 14" stroke="#B45309" stroke-width="2" fill="none"/></svg>Linked by matching names (best guess)</span>
+      <span><svg width="54" height="16" viewBox="0 0 54 16" aria-hidden="true"><path d="M5 8H49" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><circle cx="5" cy="8" r="4" fill="#1D4ED8"/><circle cx="49" cy="8" r="4" fill="#1D4ED8"/></svg>Compared by date (narrows the guess)</span>
       <span><span class="k no">NONE</span> key that can’t be used: missing on one side</span>
     </div>
     <div class="scroll">
@@ -147,7 +149,8 @@ h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}
                 <li data-a="c-ag"><span class="k fk">FK</span>Agency number (newer years)</li>
                 <li data-a="c-v"><span class="k nm">NAME</span>Contractor name</li>
                 <li class="dead"><span class="k no">NONE</span>Statewide vendor number</li>
-                <li>Start and end dates, value, how it was bought</li>
+                <li data-a="c-d"><span class="k dt">DATE</span>Start and end dates</li>
+                <li>Value, how it was bought</li>
               </ul>
               <div class="note">Older years give the agency only as a name, matched to the closest agency name.</div>
             </div>
@@ -157,7 +160,8 @@ h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}
                 <li data-a="p-ag"><span class="k fk">FK</span>Agency number</li>
                 <li data-a="p-v"><span class="k nm">NAME</span>Vendor name</li>
                 <li class="dead"><span class="k no">NONE</span>Contract number: not published</li>
-                <li>Month, spending category, amount</li>
+                <li data-a="p-d"><span class="k dt">DATE</span>Month paid</li>
+                <li>Spending category, amount</li>
               </ul>
               <div class="note">No ID of its own. Each row is a monthly total for one agency, vendor and spending category.</div>
             </div>
@@ -191,7 +195,7 @@ h1{font-weight:700;letter-spacing:-.02em;font-size:38px}.lede{font-style:normal}
     <dl>
       <dt>Agencies</dt><dd>Matched by the state’s agency number where the record has one: Open Checkbook and newer contract records. Older contract records and master-contract sales give only an agency name, which is matched to the closest Open Checkbook agency name. Matches we can’t be confident about are left out.</dd>
       <dt>Vendors</dt><dd>Matched by name, after cleaning it up: capital letters, “&amp;” read as “and”, punctuation removed, and words like Inc, LLC, Corp and Company dropped. Two records link when the cleaned-up names are identical, when Open Checkbook cut the name off at 32 letters, when the contract lists it as a trade name, or when the spelling is very close (90 or more out of 100). The sheets show the score.</dd>
-      <dt>Payments and contracts</dt><dd>With no contract number in Open Checkbook, a payment is linked to a contract when the agency and the vendor are the same. Only spending types where a contract is normally expected are compared: personal service contracts, other contracted services, data processing and software.</dd>
+      <dt>Payments and contracts</dt><dd>Open Checkbook has no contract number, so we take three steps. The agency must be the same. The vendor’s name must score 90 or more. Then the month paid is compared with each contract’s start and end dates. If one contract was open that month, the payment is shown with it (“One contract”). If several were open, it’s shown with each of them (“Shared”), because the records don’t say which one it was for. If none was open, it’s “Outside dates”. The sheets count every kind of spending with that vendor. Three red flags (paid more than the contract, paid after the contract ended, and big payments with no contract) count only spending where a contract is normally expected: personal service contracts, other contracted services, data processing and software.</dd>
     </dl>
   </section>
 
@@ -248,6 +252,10 @@ const draw=()=>{
   out+='<path d="M'+fx+' '+q.y+' L'+q.x+' '+(q.y-7)+' M'+fx+' '+q.y+' L'+q.x+' '+q.y+' M'+fx+' '+q.y+' L'+q.x+' '+(q.y+7)+'" stroke="'+col+'" stroke-width="2" fill="none"/>';
   if(label)out+='<text x="'+(q.x-d*22)+'" y="'+(q.y-9)+'" text-anchor="'+(fromLeft?'end':'start')+'">'+label+'</text>';
  }
+ // the date step: a contract's start and end dates against the month paid
+ const s=pt('c-d','r'),t=pt('p-d','r'),bow=Math.max(s.x,t.x)+64;
+ out+='<path d="M'+s.x+' '+s.y+' C'+bow+' '+s.y+' '+bow+' '+t.y+' '+t.x+' '+t.y+'" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>';
+ for(const e of[s,t])out+='<circle cx="'+e.x+'" cy="'+e.y+'" r="4.5" fill="#1D4ED8"/>';
  svg.innerHTML=out;
 };
 const ro=new ResizeObserver(draw);ro.observe(canvas);

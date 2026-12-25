@@ -1,0 +1,37 @@
+/* climate_law.html only. Colors come from the themes in sheets.css. */
+.law{--c1:var(--blue);--c2:color-mix(in oklab,var(--blue) 48%,var(--card));--c3:var(--muted);padding-top:36px}
+.law>p,.law>ul{max-width:72ch}.law .asof,.law .note{color:var(--muted);font-size:15px}.law .note strong{color:var(--ink)}
+.law .tw{overflow-x:auto;margin:20px 0 8px}
+.law table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.law th,.law td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.law thead th{background:var(--l1);font-weight:600}
+.score td:last-child{min-width:150px;font-weight:600}
+.law .yr{list-style:none;margin:0;padding:0}.law .yr li{margin:0}
+.low{color:var(--amber)}.ok{color:var(--green)}
+.law figure{margin:14px 0 8px;padding:16px 18px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.law figcaption{font-weight:600;margin-bottom:2px}.law .sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 8px;padding:0;list-style:none}
+.law .keys li{margin:0;display:flex;align-items:center;gap:6px}.keys i{width:12px;height:12px;border-radius:3px}
+.plot{display:grid;grid-template-columns:minmax(110px,230px) 1fr;column-gap:12px;font-size:14px}
+.plot .nm{padding:7px 0;text-align:right;line-height:1.25;align-self:center}
+.plot .nm small{display:block;color:var(--muted);font-size:13px}
+.plot .tr{position:relative;min-height:38px;border-left:1px solid var(--edge)}
+.plot .bar{position:absolute;left:0;top:50%;height:20px;margin-top:-10px;display:flex;gap:2px;align-items:center}
+.plot .bar i{height:20px;display:block}.plot .bar i:last-of-type{border-radius:0 4px 4px 0}
+.plot .bar b{position:absolute;left:100%;margin-left:7px;font-weight:600;white-space:nowrap;background:var(--card);padding:0 3px;z-index:2}
+.plot .ln{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--muted)}
+.plot .hd{position:relative;height:42px}.plot .hd span{position:absolute;bottom:2px;transform:translateX(-50%);white-space:nowrap;color:var(--muted);font-size:13px}
+.plot .hd span.up{bottom:21px}
+.plot .tr:hover,.plot .tr:focus-visible{background:var(--hov)}
+.law .c1{background:var(--c1)}.law .c2{background:var(--c2)}.law .c3{background:var(--c3)}
+.law .law-row{background:repeating-linear-gradient(45deg,var(--muted) 0 2px,transparent 2px 6px);outline:1.5px solid var(--muted);outline-offset:-1.5px}
+.law details{margin-top:8px;font-size:14px}.law details summary{cursor:pointer;color:var(--blue)}.law details table{margin-top:8px;font-size:14px}
+.law details .num{text-align:right;font-variant-numeric:tabular-nums}.law details div{overflow-x:auto}
+.flow{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+.law .flow li{counter-increment:s;position:relative;margin:0 0 22px;padding:12px 16px 12px 52px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.flow li::before{content:counter(s);position:absolute;left:14px;top:13px;width:25px;height:25px;border-radius:50%;background:var(--act);color:#fff;font-size:14px;font-weight:600;display:grid;place-items:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;left:26px;top:100%;height:22px;border-left:2px solid var(--edge)}
+.flow b{display:block}
+#tip{position:fixed;z-index:80;max-width:280px;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.2);pointer-events:none;white-space:pre-line}
+@media(max-width:600px){.plot{grid-template-columns:104px 1fr;font-size:13px}.law figure{padding:14px 12px 10px}.law .tw{overflow:visible}.score,.score tbody,.score tr,.score td{display:block}.score thead{display:none}.score td{border:0;padding:3px 12px}.score tr{border-bottom:1px solid var(--line);padding:9px 0}}
+@media(forced-colors:active){.law .c1,.law .c2,.law .c3,.law .law-row{forced-color-adjust:none}}

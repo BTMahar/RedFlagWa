@@ -27,8 +27,8 @@
 <body>
 <div class="app" data-sheet="pay">
 <header class="site"><a class="brand" href="index.html">Watch WA Spend</a>
-<nav aria-label="Main"><a href="index.html" aria-current="page">Vendor payments</a><a href="contracts.html">Contracts</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html">About the data</a></nav>
-<div class="r"><span id="ai-pick-slot"></span><button type="button" id="ftog" aria-expanded="true">Hide filters</button><button type="button" id="theme">Colors: Auto</button><button type="button" id="sub" hidden>Subscribe</button></div></header>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Vendor payments</a><a href="vendor-alerts.html">Vendor alerts</a><a href="climate_awards.html">Climate awards</a><a href="data-problems.html">About the data</a></nav>
+<div class="r"><span id="ai-pick-slot"></span><button type="button" id="ftog" aria-expanded="true">Hide filters</button><label>Colors <select id="theme"></select></label><button type="button" id="sub" hidden>Subscribe</button></div></header>
 </div>
 <main class="more" id="about">
 <h1>Vendor payments with contracts and red flags</h1>
@@ -37,9 +37,9 @@
 <p><a href="data-problems.html"><strong>The state doesn’t publish the keys that connect its own records.</strong> Read why that affects what you see here.</a></p>
 <h2>Using the sheet</h2>
 <ul>
-<li>Pick filters on the left, or type in the boxes under the headings. In dollar columns you can type something like <b>&gt;500k</b>.</li>
+<li>Pick filters on the left. Point at a filter’s name to see what it does. They follow the same order as the columns. “Dates paid” shows only what was paid in the months you pick.</li>
 <li>Click a heading to sort. Drag a heading to move the column, or its edge to resize it. This browser remembers your layout.</li>
-<li>Click a row to select it. The buttons above the sheet then work on that record. Arrow keys move, the right arrow opens a row, and Enter shows its detail.</li>
+<li>Click a row to select it and open what’s inside. Click it again to close it. The buttons above the sheet then work on that record. Arrow keys move, the right arrow opens a row, and Enter shows its detail.</li>
 <li>“Investigate with AI” opens an AI assistant in a new tab with a ready-made question. “Records request” writes a public records request you can send yourself. “Discussion” shows and adds public comments.</li>
 </ul><h2>How payments and contracts are matched</h2>
 <p>Washington publishes no key that ties a payment to a contract. Two columns show how sure each match is.</p>

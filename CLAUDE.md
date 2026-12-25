@@ -17,6 +17,11 @@ pages read. Not a git repo. Windows; users run things via the `.bat` files.
   Known sites can be added by hand in `data/vendor_sites_overrides.csv` (vendor,website).
 - `cca.py` — Climate Commitment Act awards → `cca_data.json/.js` for
   `climate_awards.html`. Run after `red_flags.py`; `--offline` rebuilds from `data/`.
+- `law_check.py` — run by `cca.py`: adds the awards up against the shares in RCW 70A.65 → `docs/law_data.js`
+  for `climate_law.html` (+ `climate_law.js/.css`). Tests spending shares only, one fiscal
+  year at a time (the law says "each year" until July 2027); the data has no deposits. The formal-resolution
+  split is typed in for FY2024-25 and read from `data/raw/2614103other*.xlsx` for FY2026; a year is dropped if
+  it stops matching the dashboard. The law's percentages and yearly auction totals are typed into `climate_law.js`.
 - `docs/` — the only output folder and everything that gets uploaded: the pages
   (`index.html` = the Red Flags page, `climate_awards.html`, `data-problems.html`),
   their generated data (`flags_data.*`, `cca_data.*`) and,
